@@ -14,6 +14,7 @@ nori-discord channel-history --around <thread-id>  # parent channel around where
 nori-discord channel-history --limit 20    # newest parent-channel messages; page with --before/--after (see tips)
 nori-discord get-message --message https://discord.com/channels/<server>/<channel>/<message>  # a pasted link, or an id
 nori-discord react --message <message-id> --emoji 👀
+nori-discord emoji                     # custom emoji to react with, then standard ones
 nori-discord post --text "Extra update" --reply-to <message-id>
 nori-discord post --text-file ./summary.md # long text is split into Discord-sized messages
 nori-discord upload --file ./report.pdf --comment "Q3 report"
@@ -24,6 +25,7 @@ nori-discord download --message <message-id> --attachment <attachment-id> --outp
 - `channel-history` refused with `parent_not_readable` means the bot lacks access to that channel; tell the user rather than retrying.
 - `history` lists each message's attachments by `id`; pass that id and the message id to `download`. Do not fetch Discord CDN links directly; they expire.
 - To mention someone, write `<@USER_ID>` with an id from `history` or `participants`. Posts never ping `@everyone`, `@here`, or roles.
-- For a custom emoji, pass `name:id` (for example `jiro:123456789012345678`). Use only emoji already shown in the thread or that someone named.
+- For a custom emoji, pass `name:id` (for example `jiro:123456789012345678`). `nori-discord emoji` lists the server's custom emoji with that value, then a few standard emoji.
+- To react instead of replying to the message you were sent, end with only `<no-response emoji="EMOJI"/>`, using a Unicode emoji or a custom emoji's `name:id`. Nori adds that reaction in place of its usual quiet reaction, and falls back to the quiet reaction when the emoji is not a Unicode emoji or one of this server's custom emoji. Prefer the server's custom emoji.
 - Uploads go up to 10 MB, the limit of a server without boosts.
 - A `503` means Discord is not connected to Nori right now; tell the user rather than retrying in a loop. Do not ask the user for a Discord bot token.
