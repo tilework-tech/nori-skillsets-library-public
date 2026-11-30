@@ -153,6 +153,14 @@ initial prompt into the title. Keep the complete task instructions in the
 objective. Give automation proposals similarly descriptive names; their sessions
 inherit those names while the automation prompt retains the instructions.
 
+For blind tests, adversarial runs, or comparing drafts, limit what a
+subworker can see with `--context docs` (project docs only, no
+org memory) or `--context none` (neither). The broker refuses the reads the run
+was not given, and such a run cannot delegate, retry, or resume work. The limit
+is not airtight: a `none` run can still see the project's work list, so keep
+secrets out of other runs' objectives. `--context docs` and `--context none`
+cannot be combined with `--into-channel`.
+
 A subworker's machine is released and wiped as soon as it finishes, so anything
 left only on that machine is lost. Objectives must name where the worker stores
 its outputs (a feature branch or pull request in a named repository, a Google
