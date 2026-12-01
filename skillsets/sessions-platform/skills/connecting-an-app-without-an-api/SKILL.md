@@ -28,7 +28,7 @@ description: Use when the user wants the agent to act on their behalf in a consu
 - Use the connection for the work they actually asked for.
 </required>
 
-<system-note> See also: `{{skills_dir}}/authenticating-a-service-for-one-session/SKILL.md` </system-note>
+<system-note> See also: `{{skills_dir}}/getting-access/SKILL.md` </system-note>
 
 # Hosting the private browser (mechanism)
 
