@@ -44,7 +44,7 @@ description: Use when inspecting / changing global, fleet- and org-wide state â€
   - `factory` - the org's saved Factory assessment of how it ships software (`factory get`); `save` is reserved for the factory-discovery automation run
   - `suggestions` - the personal suggestions shown under the web composer; `save` is reserved for each person's own suggestions research run
   - `one-connect` - personal and shared app connections through One, where the org has it (`status`, `authorize`, `disconnect`, `catalog`; `share-apps` needs admin)
-  - `tours`, `set-pieces`, `scripted-onboarding`, `onboarding-v3` - internal to Nori's onboarding flows; use them only when an onboarding skill tells you to
+  - `set-pieces`, `onboarding-v3` - internal to Nori's onboarding flows; use them only when an onboarding skill tells you to
   - `e2e` - Nori-internal end-to-end testing utilities; refused unless the deployment enables them
 - To link the user to this chat in the dashboard, run `nori-sessions transcripts resolve-session --self` and post `$NORI_SESSIONS_URL/chat/<transcriptId>` with both parts resolved.
 - To shut yourself down when the user asks you to stop, end, or turn yourself off, run `nori-sessions sessions release --self --reason agent_requested`. In Slack, web chat, and the Nori CLI, Nori waits for your current reply to reach the user, then releases the machine and marks the conversation ended; in Discord the release happens immediately. Always pass `--reason`; a bare release tears the machine down mid-turn and drops your answer.
