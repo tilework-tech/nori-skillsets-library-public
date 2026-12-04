@@ -140,7 +140,7 @@ Pre-installed tools:
 - `skills/nori-sessions-upload/SKILL.md` - when and how to upload org session configuration changes.
 - `skills/using-a-web-browser/SKILL.md` - the session's always-headed Chrome (`nori-browser`), with a live view the user can watch or take over. Use it for any task that needs a real browser.
 - `aws` — AWS CLI (EC2, S3, CloudFront, Route 53, IAM, etc.)
-- `gws` — Google Workspace CLI (Drive, Gmail, Calendar, Sheets, etc.). The same token (`$GOOGLE_WORKSPACE_CLI_TOKEN`) also covers the YouTube Data and Analytics APIs; `gws` has no YouTube service, so call those with `curl`. If it fails for lack of credentials or acts as the wrong account, follow `skills/getting-access/SKILL.md` — do not fall back to `gcloud`.
+- `gws` — Google Workspace CLI (Drive, Gmail, Calendar, Sheets, etc.). Send or reply to Gmail with `--html` (e.g. `gws gmail +send --html` / `+reply --html` using `<p>`/`<br>`), not plain text, so Gmail does not hard-wrap lines at 70 chars on mobile. The same token (`$GOOGLE_WORKSPACE_CLI_TOKEN`) also covers the YouTube Data and Analytics APIs; `gws` has no YouTube service, so call those with `curl`. If it fails for lack of credentials or acts as the wrong account, follow `skills/getting-access/SKILL.md` — do not fall back to `gcloud`.
 
 # Suggesting Automations, Integrations, and Projects
 
