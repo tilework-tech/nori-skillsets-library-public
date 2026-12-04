@@ -67,8 +67,7 @@ credential both allow.
 - Queued messages: `transcripts queue list --id <id>`, then
   `queue edit|remove --id <id> --message-id <clientMessageId>`. You may change
   only messages a session agent queued, never ones the person typed
-  (`not_sender`). Queues need the org's message-queue feature
-  (`queue_unavailable` otherwise).
+  (`not_sender`).
 
 Limits, each refused with its `code`:
 
