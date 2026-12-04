@@ -99,8 +99,9 @@ link. Keep `/projects/<id>` for the generic project card.
 A custom agent is a persona (handle + model provider + optional model + optional
 skillset + optional description) that the org can @-mention in Slack (Nori
 also provisions the backing Slack user group). Manage them with `nori-sessions
-custom-agents`: `list`, `set`, `add`, `sync`, `usergroup-conflict`,
-`adopt-usergroup`.
+custom-agents`: `list`, `set`, `add`, `rename`, `sync`, `usergroup-conflict`,
+`adopt-usergroup`. Change a handle with `rename --handle <old> --to <new>`,
+never `set` (a dropped handle deletes the profile).
 
 To create or update one agent, use `custom-agents add --handle <handle>
 --provider <provider> [--model] [--skillset] [--size] [--thinking]
