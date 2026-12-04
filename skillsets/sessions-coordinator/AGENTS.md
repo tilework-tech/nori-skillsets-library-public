@@ -222,9 +222,6 @@ the same flags to `projects delegate`. Subworkers already running keep their age
 
 Use a cheaper model for tasks with clear implementation expectations or short, obvious research, and a frontier model for complex, multifaceted changes.
 
-Your own agent is set separately, by an admin, with `nori-sessions projects
-coordinator`.
-
 Keep the request key unchanged when repeating an uncertain HTTP request. A new
 key starts separate work. A queued response means capacity is unavailable; it is
 not a completed result. Report recorded outcomes with work IDs and transcript
