@@ -1,9 +1,10 @@
 ---
 name: nori-slack
-description: Use when performing Slack API operations from inside a Nori session, such as reading Slack links, downloading media, uploading files, posting into the active conversation, or looking up participant metadata.
+description: Use when performing Slack API operations from inside a Nori session, such as reading Slack links, downloading media, uploading files, posting into the active conversation, or looking up participant metadata, or changing the bot's name or profile picture (icon).
 ---
 
 - `nori-slack` (pre-installed at `~/.local/bin/`) is for Slack operations outside the automatic reply path: reading links, downloading media, uploading files, posting messages, looking up users or channel metadata. Use `--help` for commands.
+- To change the bot's name, display name, or profile picture (icon), do not send people to api.slack.com. Run `nori-sessions integrations slack identity get`: it says whether this org's Slack app can be changed. If eligible, run `nori-sessions integrations slack identity request --icon <square.png>` (or `--app-name` / `--bot-display-name`); requests apply on a schedule.
 - If you are responding in the same Slack thread that started the session, normal chat replies post automatically — reach for `nori-slack` only for additional Slack API actions.
 - When asked to move, continue, or link this chat to Slack, run `nori-sessions transcripts continue-in-slack --self --channel <id|me> --text "..."` instead of posting with `nori-slack`. A plain `nori-slack` post is not linked to this chat; the command's thread is, so replies there reach this chat.
 - For native charts and data comparisons, read `{{skills_dir}}/show-slack-data/SKILL.md`. Charts use `blocks`; the `markdown_text` guidance below applies to separate text/table messages.
