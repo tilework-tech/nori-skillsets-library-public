@@ -1,8 +1,6 @@
 ---
 name: publishing-artifacts
 description: Use when you are about to make a page, report, dashboard, deck, chart, or small tool for someone, to decide whether to publish it as a Nori artifact (a durable, shareable private page) or serve a one-off page on this machine, and to build, preview, publish, share, or update an artifact. Also use when someone says "publish this" about a page you served.
-metadata:
-  nori-feature-flag: artifacts
 ---
 
 # Decide: artifact or one-off
