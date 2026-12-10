@@ -24,6 +24,10 @@ CRITICAL Add these steps to your todo list:
 - **Reminder**: one time, at a set moment.
 - **Webhook**: proactive sessions. An external system (Sentry, Grafana, Alertmanager, CI) POSTs and the agent reacts in seconds, with the payload appended to the prompt.
 - Any trigger's prompt may call another trigger's webhook URL, e.g. a nightly poll that fires a triage trigger per finding.
+- **System hook** (`--type system-hook`): fires on an event Nori already receives. Not for personal or coordinator-delivered automations.
+  - After another automation: `--hook-source trigger.finished --source-trigger-id <id> --source-event completed|succeeded|failed`. The upstream run's output is passed to the prompt as untrusted data.
+  - On GitHub pull requests: `--hook-source github --repo <owner/name>` (repeatable; the GitHub app must be installed on it), optional repeatable `--event pull_request.<action>` (default: opened, synchronize, reopened) and `--base-branch <name>`. Each matching event becomes a turn in that PR's Nori conversation (the same one `@nori` mentions use), run as the automation's author, and the reply posts on the PR. It steers a running turn when the agent supports it, otherwise queues; it never cancels one. Bursts collapse to the newest event. Drafts and Nori's own events are skipped, hook runs cannot push commits, and nothing fires unless the org's GitHub event routing is on. There is no `triggers test`; open or update a PR to try it.
+  - `--type internal-event` is the old name of an after-another-automation hook and still works.
 
 Use IANA zones (`America/New_York`), never abbreviations or offsets. Cron is wall-clock time and follows daylight saving. With no zone given, propose one (e.g. from the requester's Slack profile) and confirm. A trigger with no stored zone is legacy and fires in UTC; say so.
 
@@ -36,7 +40,7 @@ Pick exactly one:
 
 Automations run with org-wide credentials (plus the custom agent's) by default, not the requester's. If the job must read the requester's own personal integrations (their inbox, calendar, personal MCP servers), add `--personal true`:
 - Cron or reminder only, standalone only (no `--channel-id` / `--thread-id`; have the prompt post with the Slack CLI instead), not with `--run-as-admin true`, and not in a project (`--personal true` skips the session's default project). Refused when the org has access control off.
-- It runs as its author. Only the author can change it, test it, turn personal off, or chain an internal-event automation off it; anyone else can only pause it, and only the author sees its last-run output. If the author leaves the org, runs fail rather than fall back to org credentials.
+- It runs as its author. Only the author can change it, test it, turn personal off, or point a system hook at it; anyone else can only pause it, and only the author sees its last-run output. If the author leaves the org, runs fail rather than fall back to org credentials.
 
 When conversational scoping is on (`nori-sessions credentials list` shows `"conversationalScoping": true`), each run gets the org's and its custom agent's credentials, read at run time, plus the credentials attached with `--credential <name>` (repeatable; `update --no-credentials` detaches all). Runs never request more.
 - You can attach only credentials a person gave this conversation (`nori-sessions credentials list` shows them as held). A person can see what they could attach with `triggers attachable-credentials`.

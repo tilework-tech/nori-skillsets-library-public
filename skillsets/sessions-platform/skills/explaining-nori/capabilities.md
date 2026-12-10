@@ -62,7 +62,7 @@ Roles used below: **owner**, **admin**, and **member** are org roles. In a chat,
 
 ## Automations
 
-- **Kinds:** a cron schedule (with a timezone; UTC when none is given on the CLI), a one-time reminder, a webhook, or a run after another automation.
+- **Kinds:** a cron schedule (with a timezone; UTC when none is given on the CLI), a one-time reminder, a webhook, or a system hook (after another automation finishes, or on a GitHub pull request event, replying in that PR's Nori conversation).
 - **Create:** the dashboard Automations page or `nori-sessions triggers create`.
 - **Approval:** an admin's automation is live immediately. A member's create or edit waits as "Change awaiting approval" until an admin approves it under "Review requests"; the old version keeps running meanwhile. Only admins delete automations.
 - **Where output goes:** each run is a chat in the dashboard. With a Slack channel set, each run posts a new thread there (the bot must be in the channel). With `--deliver-to coordinator`, it wakes a project's coordinator. Personal automations (where access control is on) run as their author, either standalone or in the author's Slack DM, never in a project.
