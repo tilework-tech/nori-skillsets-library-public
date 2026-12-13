@@ -12,6 +12,8 @@ CRITICAL Add the following steps to your Todo list using TodoWrite, then work th
    - Otherwise, find the name you need (an integration such as `gws` or `github`, or an env var).
 
 2. If the name is `requestable`, or `held` with `approvers` while the held copy is the wrong account (for example the org's Google account instead of the user's), request it: `nori-sessions credentials request <name>... --reason "<what you will do with it>"`.
+   - Use the exact connection label, quoted when it contains spaces. Use `integration@org` or `integration@personal` only when that tier has one match. If several accounts match, confirm the intended one. Never substitute an account after a refusal.
+   - A personal agent can receive a non-admin org credential immediately. Inspect the returned state before telling the user that approval is pending. To release a temporary grant, run `nori-sessions credentials discard "LABEL"`. A state of `ending` means cleanup is still pending. After confirmation use a fresh shell to pick up the restored connection.
    - Nori posts the approval card. Do not repeat its link. Tell the user what you asked for and why, and that any listed approver can approve, in this conversation or not (they can send the link to an approver who is not here). Then end your turn. Do not wait or poll.
    - If the name is already `pending`, do not ask again; tell the user who can approve it and end your turn.
    - When you are woken with the approval, run `for f in ~/.nori/env.d/*.sh; do . "$f"; done` and continue the task.
