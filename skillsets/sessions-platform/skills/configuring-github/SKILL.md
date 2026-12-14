@@ -35,6 +35,14 @@ If GitHub still refuses after `!admin` approval, the org's GitHub App installati
 
 The elevation is temporary. If the user prefers not to elevate, push the rest of the change, and give them the workflow file diff to commit themselves.
 
+# Recover from a rejected GitHub App token
+
+On HTTP 401 or `Bad credentials` from GitHub with the machine's App token, run `nori-sessions integrations github refresh` on the affected machine. Nori updates the existing credentials in place and returns status only. If a shell reads the managed `GITHUB_TOKEN` directly, run `source "$HOME/.nori/env.d/github.sh"` there before retrying.
+
+Retry a failed read, fetch or clone once after success. Check the clone destination first and preserve any existing work. Do not repeat a write without checking whether it succeeded. The current `nori-git` helper and noninteractive `gh api <path>` without flags already attempt one refresh for a rejected App token. If the tool already retried, the command reports a recent refresh, or the retry fails, stop retrying and check the installation below.
+
+Refresh cannot grant access to another repository or renew a personal token. For a 403 or 404, check the specific permission or repository access instead. If the machine lacks the refresh command, check the installation below and report that this machine needs updated tools.
+
 # GitHub access stopped working
 
 If git operations that previously worked start failing with authentication errors or `Repository not found`, the GitHub App may have been uninstalled or suspended on GitHub's side. Run `nori-sessions onboarding status` and check `.github.installationProblem`:
