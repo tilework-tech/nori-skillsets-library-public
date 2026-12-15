@@ -137,7 +137,9 @@ Match provisioning when choosing paths. The org script runs after cloning.
      something already exists.
    - Use no prompts. Make it fail loudly (it runs under `set -eEuo pipefail`).
    - Put no secrets, tokens, or credentials in the script. If a build needs
-     one, tell the team instead.
+     one, tell the team instead. Secret-free OIDC helper commands
+     (`nori-sessions oidc setup-*`) or cloud CLI installs are fine, or configure
+     AWS (OIDC) / Google Cloud (OIDC) under Integrations.
    - Install toolchains and dependencies only. Never run builds or test
      suites: every new session pays for them. End by checking that each tool
      you installed responds (for example `node --version`).

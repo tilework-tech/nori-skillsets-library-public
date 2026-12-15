@@ -50,6 +50,7 @@ Check the effective agent and assignments. Where access follows agents, unassign
 - Only on older fleets with conversational scoping, use repeated `--credential <name>` for the full attachment list. An agent can attach only grants given to this conversation. A signed-in person can inspect `nori-sessions triggers attachable-credentials`. A lost required attachment can fail a run. Existing-thread delivery does not import extra attachments.
 - Personal attachments require the personal schedule and destination restrictions above. While retaining another person’s personal credential, limit changes to pausing or editing attachments. For personal runs or runs carrying personal credentials, only the author may test. They must own **every** personal attachment and cannot override the thread. Check access to the selected agent too. Visibility alone cannot authorize a test.
 - Unattended runs cannot request access. Report missing access and stop. Never substitute a different account after refusal.
+- For unattended AWS, Google Cloud, Vault, or JFrog access when `sessionOidcTokens` is on, prefer short-lived OIDC workload identity (`{{skills_dir}}/using-oidc/SKILL.md`) over long-lived static keys.
 
 ## Where
 
