@@ -1,0 +1,16 @@
+# Compose with evergreen and bug-responder using the same project key and channel.
+version: 1
+automations:
+  incident-intake:
+    name: Incident triage
+    enabled: false
+    on: { webhook: true }
+    project: topic
+    agent: bug-responder
+    destination: { client: slack, channelId: CHANNEL_ID }
+    threadHeader: agent
+    prompt: |
+      Triage the alert and check for an existing investigation.
+      Report impact, owner if known and next action in the incident thread.
+      Reproduce the issue safely and propose a tested fix. Open a PR when appropriate.
+      Report meaningful changes and close with the evidence for resolution.

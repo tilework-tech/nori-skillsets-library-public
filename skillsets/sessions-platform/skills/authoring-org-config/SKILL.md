@@ -1,18 +1,28 @@
 ---
 name: authoring-org-config
-description: Use when exporting, editing, validating, or applying organization configuration YAML with nori-sessions config, or when tracking settings and automations in Git.
+description: Use for Nori configuration YAML, settings backups or drift, ongoing Slack projects, bug responders, on-call alerts, and recurring CI or platform health checks.
 ---
 
 # Authoring organization configuration
 
-<required>
+## Match the request
 
-1. Confirm the target Nori organization and configuration directory. Use the CLI version that ships with that organization.
-2. Export live configuration to a temporary file. Review the fields you intend to track before committing them.
-3. Validate your YAML and review the preview with `nori-sessions config diff`.
-4. When authorized to apply the preview, run `nori-sessions config apply`. Re-run `config diff` to verify the result.
+Offer the workflow in the user's words. Load only the starting points you need from `templates/<name>/config.yml` beside this file or run `nori-sessions config skill --starter <name>`. Adapt the YAML once. The resulting settings belong to the team.
 
-</required>
+- **evergreen** — “Have someone own security in this channel.” Choose a shared project key and replace `topic`, `TOPIC` and `CHANNEL_ID` consistently. Confirm the bot is a member and check existing bindings. The org default agent and coordinator defaults handle every top-level Slack message. Binding the channel also allows delegated posts there. Keep substantive work in the request thread. Offer a heartbeat only for proactive work.
+- **bug-responder** — “Give us a bug investigator.” Reuse a suitable agent or select the repository and diagnostic connection IDs this responder needs alongside Slack. Replace `github:ACCOUNT_ID` with the actual selection or remove it when GitHub access is inherited. Verify access as that agent.
+- **on-call** — “Triage alerts in our on-call channel.” Combine evergreen, bug-responder and on-call in one preview. Use the same project key, agent key and channel throughout. The webhook starts a responder thread per incident. In the coordinator instructions, direct manual bug reports to the same responder. Confirm the alert source, who receives results and how to connect the webhook privately.
+- **health-repair** — “Keep CI green.” Tailor the first sentence to the requested repositories, open PRs, nightly fuzzing, E2E suites, Nori health or a combination. Check for existing managed checks. Start with ordinary access. Offer standalone admin execution only for a verified need.
+- **config-drift** — “Back up our settings in Git.” Confirm the private repository, org and tracked directory. Replace `PRIVATE_REPO`, `TARGET_ORG` and `CONFIG_DIR`. Establish a reviewed baseline first. Explain the admin access required to read config and confirm PR publication separately.
+
+## Preview and apply
+
+1. Check the organization and matching CLI version. Use a private temporary directory. Offer Git storage only when the user asks for configuration as code, persistence or backup.
+2. With admin access, inspect `nori-sessions config export` privately. Preserve existing keys and unrelated settings. Choose unused keys for new resources. Replace all placeholders. For automations, follow `{{skills_dir}}/configuring-triggered-runs/SKILL.md` and check for duplicates and pending proposals. Set the intended enabled state, timing and destination before preview. Examples start paused.
+3. Run `nori-sessions config diff -f <directory>`. Show the concrete changes, access, warnings and expected effects. Get approval for this preview.
+4. Run `nori-sessions config apply -f <directory>` with the approved inputs. Repeat the diff and check for zero changes and warnings. If the preview changes, review it again.
+
+Project `coordinatorInstructions` guide each coordinator turn. Omit the field to preserve it or set it to `null` to clear it. Keep evolving notes in project Docs.
 
 ## Connect editor validation
 

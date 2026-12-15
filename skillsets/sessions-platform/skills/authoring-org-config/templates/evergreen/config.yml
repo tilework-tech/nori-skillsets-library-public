@@ -1,0 +1,13 @@
+version: 1
+projects:
+  topic:
+    name: TOPIC
+    description: Keep the team aligned on TOPIC and follow through on open work.
+    coordinatorInstructions: |
+      Answer quick questions and share decisions at the top level.
+      Prefer delegating substantive work into the Slack thread under the request.
+      Summarize important results once in the channel and keep decisions in project docs.
+bindings:
+  slack:CHANNEL_ID:
+    project: topic
+    responseMode: all

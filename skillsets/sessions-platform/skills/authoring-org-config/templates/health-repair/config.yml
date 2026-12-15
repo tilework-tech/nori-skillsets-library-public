@@ -1,0 +1,11 @@
+version: 1
+automations:
+  health-repair:
+    name: Health and repair
+    enabled: false
+    on: { cron: "0 9 * * *", timezone: Etc/UTC }
+    prompt: |
+      Check repository CI and Nori platform health for new failures since the last run.
+      Group failures by cause, verify what still fails and skip issues already covered.
+      Test a focused fix and open a PR where appropriate. If blocked, hand off the
+      evidence and next action once. Stay quiet when nothing changed.

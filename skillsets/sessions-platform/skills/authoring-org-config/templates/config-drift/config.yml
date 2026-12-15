@@ -1,0 +1,15 @@
+version: 1
+automations:
+  config-drift:
+    name: Nightly configuration drift
+    enabled: false
+    runAsAdmin: true
+    on: { cron: "0 22 * * *", timezone: Etc/UTC }
+    prompt: |
+      Compare TARGET_ORG with CONFIG_DIR on the default branch of PRIVATE_REPO.
+      Confirm the organization and private repository first. Use read-only config commands.
+      Run config diff and compare a private temporary export against tracked fields
+      and resource keys to catch additions and removals. Stay quiet if unchanged.
+      Validate a sanitized snapshot with config diff. Stop on warnings, pending changes
+      or possible secrets. Open or update one review PR and report its link and counts.
+      Keep raw exports, credentials and private text out of Git, logs and messages.

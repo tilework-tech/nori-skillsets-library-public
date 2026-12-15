@@ -55,6 +55,10 @@ If someone else saved first, reconcile your edits with the latest version.
 **History** lets you restore a revision as a new one. An entry in Docs
 doesn't authorize a release.
 
+An admin can set `coordinatorInstructions` in a shared project's YAML to
+guide the assistant on every turn, for example to delegate investigations
+into the original Slack thread. Updates preserve **Docs** and chat history.
+
 Ask the assistant to delegate, or open **Work** → **Start a project run**.
 Name the task, where to save the result and where to stop. For example,
 “Check the checkout tests for commit 2a7c91. In the run outcome, link
