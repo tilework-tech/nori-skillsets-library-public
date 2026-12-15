@@ -42,6 +42,13 @@ latest ten builds on the shop repository's main branch. List each
 failure with its commit and build link. Distinguish no builds from
 no failures. If you can't read the builds, say so. Make no changes.”
 
+## Can another service start Nori work?
+
+Yes. A **From a webhook** automation is how another service, script or
+alerting tool starts work: it sends an HTTP request to the automation's
+URL, and the request text reaches the agent as data. Admins and agents
+script everything else with the `nori-sessions` CLI.
+
 ## Choose the account and audience
 
 Under **Run with**, choose an agent that can read the builds.
@@ -109,3 +116,21 @@ you created the automation, which can differ from the result destination.
 The dashboard sets no failure channel by default. Consecutive failures
 don't repeat the notice. A busy thread, a busy coordinator or a lack
 of capacity can prevent a run without sending a notice.
+
+## Keep automations and settings in YAML
+
+Admins can manage automations, agents, projects, channel bindings and
+fleet, workspace and chat defaults as `version: 1` YAML files, for
+example in a private Git repository.
+
+- `nori-sessions config export` writes the current configuration.
+- `nori-sessions config diff -f <directory>` validates the files and
+  previews every change, access warning and conflict.
+- `nori-sessions config apply -f <directory>` shows the same preview and
+  asks for confirmation before writing.
+- `nori-sessions config skill --starter <name>` prints a starting point:
+  `evergreen`, `bug-responder`, `on-call`, `config-drift` or
+  `health-repair`.
+
+A resource you leave out of the files stays in place. Credentials,
+webhook secrets and run history stay in Nori.
