@@ -52,11 +52,17 @@ The trial lasts 30 days and needs no card. A Developer trial runs five
 machines; after the trial it bills for three.
 
 If the trial ends with no payment method, the subscription pauses.
-Everyone sees **Your free trial has ended**. New sessions can't start,
-and running ones finish normally. Admins and owners get an **Add payment
-method** button; members are asked to contact them. After adding a card,
-run `nori-sessions billing refresh` to re-read billing right away
-instead of waiting for the hourly refresh.
+New sessions can't start, and running ones finish normally. If you're
+an admin or owner, follow these steps. Otherwise, ask one to activate
+the subscription.
+
+1. Choose **Activate subscription** on the **Your free trial has ended**
+   banner or in **Fleet settings → Billing**.
+2. In Stripe, choose **Start subscription**, add a payment method if
+   needed, and confirm payment. Saving a card alone leaves the subscription
+   paused.
+3. Return to Billing. Nori checks the subscription status with Stripe.
+   To check again before the hourly refresh, run `nori-sessions billing refresh`.
 
 ## Check the subscription
 
@@ -115,9 +121,7 @@ during the switch ends the trial early and requires a payment method.
 For recurring shortages, an owner can choose **Change machine capacity**
 or switch plans where offered. Review the amount due now, renewal price
 and trial end date before confirming. Check **Machine capacity** again
-afterward. Lowering capacity lets active work finish. If a trial ends
-without a payment method, the subscription pauses. An admin or owner
-can choose **Add payment method** on the trial-ended banner.
+afterward. Lowering capacity lets active work finish.
 
 ## Decide whether to pay for occasional peaks
 
