@@ -1,18 +1,14 @@
 ---
 name: configuring-claude
-description: Use when setting up or verifying Claude provider credentials for Nori, including API key handoff, Claude Code OAuth credential handoff, or skipping Claude credential persistence during onboarding.
+description: Use for Claude subscriptions, setup tokens, API keys, skipped onboarding or a Claude account that needs reconnecting.
 ---
 
 <required>
-CRITICAL Add the following steps to your Todo list using TodoWrite:
 
-- Ask the user which credential they want to connect: a Claude subscription through a browser sign-in, or an API key. The user can decline.
-- For a subscription, prefer the browser connect, which needs no secret file:
-  1. Run `nori-sessions integrations claude connect-start`. It returns `authorizeUrl` and `state`. Add `--scope personal` for the person's own account, or `--scope agent --agent HANDLE` for one custom agent, where the org has access control; from a session those two scopes also need an approved `!admin` request (ask the user to reply `!admin`, end your turn, then re-source `$HOME/.nori/env.d/broker-auth.sh`). The default is the org, which needs an admin (from a session, the same approved `!admin` request).
-  2. Give the user `authorizeUrl`, ask them to approve and reply with the code the page shows, and end your turn.
-  3. Within 10 minutes, run `nori-sessions integrations claude connect-finish --state <state> --code <code>`.
-  - `integrations claude setup-token-start` / `setup-token-finish` is the same flow for a long-lived setup token.
-- For an API key or an existing `~/.claude/.credentials.json`: if the user is communicating through slack/discord/not the terminal, read and follow `{{skills_dir}}/receiving-secrets-from-chat/SKILL.md`, and explain how to get either (an API key from platform.claude.com, or the credentials file after `claude /login`, including the macOS keychain steps). Then run `nori-sessions onboarding handoff-provider --provider claude --type api-key --api-key <key>` or `--type oauth-json --credentials-file <path>`.
-- If this is first-run onboarding, confirm that the skillset has uploaded successfully and `nori-sessions onboarding complete` has returned `{"onboarded":true}`.
-- Verify with `nori-sessions onboarding status` (`.claude.configured` should be `true` unless the user skipped) or `nori-sessions integrations accounts list --all-scopes`. `nori-sessions integrations credential-health` lists credentials that expired and need reconnecting; reconnect a saved account in place with `connect-start --account-id <id>`.
+1. Check `nori-sessions integrations accounts list --all-scopes`. Ask which account, who should use it, and subscription or API billing. Accept a skipped connection. Confirm the scope and cost first. Never share personal credentials to solve an access problem.
+2. Prefer sign-in from the private Integrations page. Inspect `nori-sessions integrations claude connect-start --help` for scope options. Choose personal explicitly where allowed. Service defaults are org-wide. Check `nori-sessions config features`. With `agentFirstAccess` assign an eligible personal or org connection. New agent credentials are rejected even for admins. Maintain existing ones in their original scope by account ID. For a machine needing elevation, have the person request `!admin`, end the turn and reload `$HOME/.nori/env.d/broker-auth.sh` after approval. Use `--account-id` for reconnects.
+3. Have the person open the official authorization URL privately. The matching `connect-finish` needs the same state and code within ten minutes. CLI finish requires code arguments. Complete sign-in in the private browser instead. Never relay codes through chat or logs. A long-lived setup token has its own `setup-token-start` and `setup-token-finish`. Use `nori-sessions integrations claude setup-token-cancel` to abandon that flow.
+4. For an API key or existing Claude Code credentials prefer the private form. Follow `{{skills_dir}}/receiving-secrets-from-chat/SKILL.md` before any file handoff. Only for an approved **org** onboarding upload use `nori-sessions onboarding handoff-provider --provider claude --type oauth-json --credentials-file <private-file>`. It has no scope selector or API key file option. Delete the temporary file. Never paste a key or credentials JSON.
+5. Verify the saved account and `nori-sessions integrations credential-health`. Try a minimal authorized turn with that account. During onboarding filter `nori-sessions onboarding status` to `claude.configured` and `onboarded` before display. Raw output can contain secret install links. Check `state.setup.phase` separately with `nori-sessions onboarding start get` for guided setup.
+
 </required>

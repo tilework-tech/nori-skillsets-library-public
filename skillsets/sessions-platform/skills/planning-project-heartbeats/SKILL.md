@@ -3,17 +3,19 @@ name: planning-project-heartbeats
 description: Use when a project needs to keep moving without someone prompting it - turning a vague goal ("keep improving it", "keep an eye on X", "check in daily", "follow up after the launch") into heartbeats and reminders that wake the project coordinator, or when a coordinator schedules itself.
 ---
 
-Use an automation delivered to the project coordinator (`--deliver-to coordinator`) whenever a project should make progress while no one talks to it. Each run wakes the coordinator conversation and gives it one AUTOMATION turn. The coordinator then plans, delegates to subworkers, and reports from the project's goal, instructions, and recent work.
+Use an automation delivered to the project coordinator (`--deliver-to coordinator`) whenever a project should make progress while no one talks to it. A successful delivery wakes the coordinator conversation for one AUTOMATION turn. The coordinator then plans, delegates to subworkers, and reports from the project's goal, instructions, and recent work.
 
 <required>
+
 CRITICAL Add these steps to your todo list:
 
-- Read the project goal and docs.md (`nori-sessions projects get`, `nori-sessions projects docs get`) and the project's automations (`nori-sessions triggers list --project "$NORI_PROJECT_ID"`).
+- Read the project goal and docs.md (`nori-sessions projects get --id <id>`, `nori-sessions projects docs get --project <id>`) and the project's automations (`nori-sessions triggers list --project "$NORI_PROJECT_ID"`). Check `pendingChanges` separately in `nori-sessions triggers list`. The project view omits them.
 - Name the outcome the person wants. Name what shows it is done.
 - Pick the schedule shape from the table below. Use one heartbeat per project. Add a separate job only for a different cadence or audience.
 - Write the prompt as standing instructions (below).
 - Confirm four things with the person: the cadence in plain words, the IANA timezone, the first run time, and when to review or stop it.
-- Save it with the commands below. Report the approval status.
+- Save it with the commands below. Report the approval status. Promise a follow-up only after verifying an active schedule.
+
 </required>
 
 ## Choose the shape
@@ -48,15 +50,16 @@ Write standing instructions, not a one-time task. Cover:
 From the project's coordinator, a one-time reminder takes effect at once if all of these hold:
 
 - It is between one hour and 14 days out.
-- The coordinator has fewer than 3 reminders waiting.
-- It is at least an hour from each waiting reminder.
+- The project has fewer than 3 enabled future coordinator reminders.
+- It is at least an hour from each such coordinator reminder.
+- Leave the failure destination unspecified. Setting or explicitly clearing it removes the exception. Normal admin rules then apply.
 
 ```bash
 nori-sessions triggers create --type reminder --deliver-to coordinator \
   --scheduled-at "<ISO time with offset>" --name "<short name>" --prompt "<what to check and do>"
 ```
 
-A recurring heartbeat, and every other reminder, waits for admin approval:
+Other reminders and recurring schedules follow normal approval. Admin changes can take effect immediately.
 
 ```bash
 nori-sessions triggers create --type cron --deliver-to coordinator \
@@ -67,12 +70,12 @@ nori-sessions triggers create --type cron --deliver-to coordinator \
 - Outside a project session, add `--project PROJECT_ID`.
 - Never pass `--slack-channel-id`, `--slack-thread-ts`, `--run-as-admin`, `--personal`, `--custom-agent-id`, `--agent-provider`, `--model`, `--skillset`, or `--size`. The API refuses them. The run uses the coordinator's agent and answers where the coordinator already talks.
 - Never deliver a webhook or internal event to the coordinator. The API refuses it, because an outside payload must not steer the coordinator. Use a standalone or Slack-thread automation for those, and have it report into the project.
-- If the response has `status: "pending_admin_approval"`, give the person the `approvalUrl`. Tell them the heartbeat is not active until an admin approves it.
+- If the response has `status: "pending_admin_approval"` or `pendingChange`, give the person the `approvalUrl`. Tell them the change awaits approval. Existing settings continue. Check saved settings, activity and the coordinator reply before reporting success.
 - To stop a heartbeat, run `nori-sessions triggers update --id TRIGGER_ID --enabled false`. Never clear `--deliver-to` to stop one: each run would then start a standalone project session.
 
 ## What a run does
 
-- If the coordinator is not running, Nori restores its conversation on a machine. Otherwise the run joins it.
+- If the coordinator is not running, Nori tries to restore its conversation. Check Recent activity if that fails. Otherwise the run joins it.
 - If the coordinator is busy (a person's turn, a work update, or another automation), the run waits up to 15 minutes from claiming it. Then it fails as `coordinator_busy`. It never interrupts.
 - Nori records the run on the automation (last run status and the coordinator's reply), not as project work. The run never reports itself back to the coordinator.
 - A coordinator bound to a Slack channel answers there. A reply of `<no-response/>` posts nothing.

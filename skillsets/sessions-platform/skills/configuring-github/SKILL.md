@@ -1,56 +1,21 @@
 ---
 name: configuring-github
-description: Use when installing, verifying, or troubleshooting the Jiro (by Nori) GitHub app - including pushes rejected for a missing `workflows` permission and GitHub access that stopped working because the app was uninstalled on GitHub.
+description: Use for GitHub App and PAT routing, missing repository access, workflow refusals and GitHub event checks in Nori.
 ---
 
 <required>
-CRITICAL Add the following steps to your Todo list using TodoWrite:
 
-- Check `nori-sessions onboarding status`: `.github.installAvailable` is `true` when an org admin can install the app here. If `.github.managedByOrg` is set, that parent org's admins manage the install instead.
-- Have an org admin install the app: either from the dashboard's Integrations page (GitHub card, **Install GitHub App**), or with a link from `nori-sessions integrations github add-url` (the `url` field). Only an org admin's session can create the link, and only an org admin should open it. The link works once and expires after 10 minutes, so create it right before handing it over and create a new one if it expires or was already used. There is no token to paste back — GitHub's install page handles everything.
-- Verify by running `nori-sessions onboarding status`. The `.github` object should show `installed: true, configured: true`.
+1. Inspect only the GitHub fields of `nori-sessions onboarding status` for parent management, installation problems and missing repositories. A configured PAT can hide an App warning. Check `nori-sessions config features`. With `multipleGithubAccounts` use `nori-sessions integrations github list` and `nori-sessions integrations github health --account <id>`. Otherwise listing returns 404. Check the onboarding account and `nori-sessions integrations github health`. Confirm read access with `git ls-remote origin HEAD` in the intended checkout. A personal attribution login is separate. Before GitHub writes follow `making-github-prs-user-attributable`. If absent during onboarding, defer writes to the full platform.
+
+   If GitHub rejects this machine's App token with HTTP 401 or `Bad credentials`, run `nori-sessions integrations github refresh` on the affected machine. This updates existing credentials in place and returns status only. In a shell using the managed `GITHUB_TOKEN` directly, run `source "$HOME/.nori/env.d/github.sh"` before retrying. Never print tokens.
+
+   After success retry the failed read, fetch or clone once. Check the clone destination first and preserve existing work. Verify the outcome before repeating any write. Current `nori-git` and noninteractive `gh api <path>` without flags already attempt one refresh. If the tool already retried, the command reports a recent refresh or the retry fails, stop retrying and check the installation. If the command is missing, check the installation and report that the machine needs updated tools.
+
+   Refresh cannot renew personal tokens or grant repository access. For 403, 404 or “Resource not accessible”, check permissions and the repository route. Never switch accounts or credentials to bypass a refusal.
+
+2. For a new installation check installAvailable and warn before replacing a single account. With approval have the managing org admin use the GitHub card or open the one-use URL from `nori-sessions integrations github add-url` privately within ten minutes. A suspended installation needs its GitHub owner. For an uninstalled App use Reinstall after confirming the diagnosis. A 404 alone cannot distinguish these from a wrong account, restricted grant or missing repository.
+3. Check agent scope, default and repository routing. For ordinary claims a matching owner PAT takes precedence over a wildcard PAT and the App. Resolve missingWorkspaceRepos in the App installation before provisioning. Verify installed and configured in onboarding status. A shared personal access token acts as its owner. Confirm audience, expiry and minimum repositories and permissions. Use the private integration form. Never put tokens in remotes, shell history or setup. Never silently substitute a PAT for the App.
+4. For a workflows refusal check whether the claim is restricted to a PR repository. A pinned PR token is confined to that repository and cannot gain workflow access even with elevation. Stop and offer a separate diff. After migration the starter’s admin role alone cannot authorize workflow edits. For ordinary claims check the organization’s “Allow admin sessions to edit GitHub Actions workflows” setting, admin authorization and accepted installation permissions. A GitHub organization owner must accept any pending permission update. A person can request `!admin` where allowed. After approval source `$HOME/.nori/env.d/github.sh` with the retry. Never recommend reinstalling just for a workflow refusal.
+5. Recheck installation status and repository read. Verify the remote branch and PR head after authorized writes. For GitHub event delivery inspect `nori-sessions integrations github-events status`. Use `nori-sessions github-pr publish --help` only for an explicitly requested fix in the PR conversation. Respect the captured head and instruction evidence. Review hooks cannot push.
+
 </required>
-
-<system-reminder> Repository access is managed by the GitHub App installation settings, not a Nori allowlist. If `.github.missingWorkspaceRepos` is present in the status output, the user must add those repos to the app installation before provisioning sessions that need them. </system-reminder>
-
-# Editing GitHub Actions workflow files
-
-A push that creates or changes anything under `.github/workflows/` fails with:
-
-```
-refusing to allow a GitHub App to create or update workflow `.github/workflows/<file>` without `workflows` permission
-```
-
-`nori-git publish` reports the same refusal as ``GitHub refused .github/workflows/<file>: this token lacks the `workflows` permission``. Before a plain `git push` of such a change, the pre-push hook warns ``nori-git: this push changes .github/workflows/<file>, which needs the `workflows` permission``; the push still runs, and GitHub decides.
-
-This is deliberate, not a broken install. A pushed workflow runs with the repository's secrets, so only admin sessions (started by an admin or approved with `!admin`) can get the `workflows` permission. Reinstalling the app or editing its permissions on GitHub does not change this.
-
-To push the change:
-
-1. **Allow admin sessions to edit GitHub Actions workflows** must be on in Settings › Security on the Nori dashboard. It is on by default for organizations created after the setting was added; older organizations have it off until an org admin turns it on. Without this setting, admin escalation does not add the permission.
-2. The user replies `!admin` in the thread and an admin approves the request. You cannot trigger this yourself; ask and end your turn.
-3. Approval re-issues this session's git token with the elevated permissions, but an already-running shell may still hold the old one. Run `source "$HOME/.nori/env.d/github.sh"`, then retry the push.
-
-If GitHub still refuses after `!admin` approval, the org's GitHub App installation has not accepted the `workflows` permission. A GitHub organization owner must accept the app's updated permissions on GitHub.
-
-The elevation is temporary. If the user prefers not to elevate, push the rest of the change, and give them the workflow file diff to commit themselves.
-
-# Recover from a rejected GitHub App token
-
-On HTTP 401 or `Bad credentials` from GitHub with the machine's App token, run `nori-sessions integrations github refresh` on the affected machine. Nori updates the existing credentials in place and returns status only. If a shell reads the managed `GITHUB_TOKEN` directly, run `source "$HOME/.nori/env.d/github.sh"` there before retrying.
-
-Retry a failed read, fetch or clone once after success. Check the clone destination first and preserve any existing work. Do not repeat a write without checking whether it succeeded. The current `nori-git` helper and noninteractive `gh api <path>` without flags already attempt one refresh for a rejected App token. If the tool already retried, the command reports a recent refresh, or the retry fails, stop retrying and check the installation below.
-
-Refresh cannot grant access to another repository or renew a personal token. For a 403 or 404, check the specific permission or repository access instead. If the machine lacks the refresh command, check the installation below and report that this machine needs updated tools.
-
-# GitHub access stopped working
-
-If git operations that previously worked start failing with authentication errors or `Repository not found`, the GitHub App may have been uninstalled or suspended on GitHub's side. Run `nori-sessions onboarding status` and check `.github.installationProblem`:
-
-- `uninstalled` — the app was removed on GitHub. Have the user open the dashboard's Integrations page and click **Reinstall GitHub App**, or give an org admin a fresh one-use link from `nori-sessions integrations github add-url`. If `.github.managedByOrg` is set, that parent org's admins must reinstall it instead.
-- `suspended` — a GitHub organization owner must unsuspend the installation on GitHub.
-- absent — Nori checks the installation periodically and whenever the Integrations page opens. If the user confirms they removed the app, ask them to open the Integrations page, then check the status again.
-
-Do not send the user to an **Update repository access** link for an uninstalled app; it points at the deleted installation and returns a 404 on GitHub. Verify the fix with `nori-sessions onboarding status` as above.
-
-A GitHub personal access token configured as an integration keeps git working in the meantime, but it does not repair the app installation.

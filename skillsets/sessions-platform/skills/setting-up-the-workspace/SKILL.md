@@ -28,7 +28,7 @@ Add these to your TODO list:
 1. Preflight: read what is already set up and what the team told you (section 1).
 2. Choose the repositories (section 2).
 3. Draft the setup script and verify it on this machine (section 3).
-4. Save both right away (section 4).
+4. Verify the save and mark completion separately (section 4).
 5. Tell the team what you saved and ask for changes (section 5).
 6. Close the conversation and release this machine (section 6).
 </required>
@@ -45,7 +45,7 @@ clearly expert. Do your homework and respect their time.
   or "prompt" to the team.
 
 <good-example>
-Every new session now starts with:
+After provisioning, new machines will have:
 
 - `api` and `web`: where nearly all of last month's work landed
 - `infra`: you deploy from it, so I'd keep it handy
@@ -59,30 +59,27 @@ Proposed workspaceRepos: [12 URLs]. Proposed org script (148 lines) below: ...
 
 ## 1. Preflight
 
-Bring the organization's instructions up to date before you read them. The
-team's account of how they ship was saved after this machine started.
+Read the existing `~/org/sessions/AGENTS.md`, including "How this team
+ships". To check for newer instructions, download the org profile into
+a private staging directory only if the installed client supports an
+isolated destination with authorized access. Check success, org, profile
+name and a readable, nonempty AGENTS.md before comparing the files.
+Never unlink, delete or overwrite the local profile or unsaved changes.
+On failure keep the local copy, flag stale context and resolve any
+differences with the owner before relying on them.
+
+Keep setup output private. Run these commands in one shell and stop on
+failure. Inspect the saved mode, repositories and script locally.
 
 ```bash
-profile="$HOME/.nori/profiles/$NORI_ORG/sessions"
-[ ! -L "$profile" ] || rm "$profile"
-sks download "$NORI_ORG/sessions" --non-interactive
-[ -d "$profile" ] && [ ! -L "$profile" ] && rm -rf "$HOME/org/sessions" \
-  && mv "$profile" "$HOME/org/sessions" \
-  && sks link "$HOME/org/sessions" --name "$NORI_ORG/sessions"
-```
-
-Then read what is already set up and what the team told you:
-
-```bash
-nori-sessions fleet get-setup --org-script-out /tmp/current-org-script.sh
-cat ~/org/sessions/AGENTS.md 2>/dev/null
+umask 077
+work=$(mktemp -d) || exit 1
+nori-sessions fleet get-setup --org-script-out "$work/current.sh" >"$work/setup.json" || exit 1
 nori-sessions memories search --query 'how the team ships: repos, deploys, build, test' --limit 3
 ```
 
-Note the current workspace mode, repositories, and org script. Build on all
-three. Do not replace them. Read the "How this team ships" section and any
-repository memories. They say which repositories the team works in and deploys
-from, and how the team builds and tests.
+Preserve all three settings. Use the team's deployment, build and test
+notes when choosing additions.
 
 In a Slack or Discord thread, a note in this run's instructions names the owner, who signed up,
 as `<@USER_ID>`. Tag them. If there is no such note, greet the team, and never
@@ -111,24 +108,30 @@ agrees to drop it. Then consider additions. Leave out archived repositories
 and forks. Add only active ones: two or more contributors and a commit in the
 last 3 months (`gh api 'repos/OWNER/REPO/commits?since=DATE' --jq
 '.[].author.login'`), plus two or more PRs or merged commits this month, or a
-push this week. If none qualify, use the most recently pushed. Rank them by
-recent activity. Move up the ones the team named
-as where they work or deploy from. Add at most 10. Every session clones all of
-them. Choose a short list of repositories people actually use over a complete
-one. If the workspace is already in `monorepo` mode, only its first repository
-is cloned. In that case, keep it, add none, and tell the team.
+push this week. If none qualify, consider the most recent eligible push.
+Rank by activity and the team's priorities. Add at most 10. If discovery
+fails, stop. An empty result never authorizes clearing a saved list.
 
 ## 3. Draft and verify the setup script
 
-The org setup script runs on every fresh machine after the chosen repositories
-are cloned into `~/org/workspace/<name>`. The script does not clone them
-itself.
+Match provisioning when choosing paths. The org script runs after cloning.
+
+- `monorepo` clones only the first nonempty URL directly into
+  `~/org/workspace`. Keep the first repo and order. Add none if configured. With no selection,
+  agree on one repo or leave it empty. Never test in a nested clone.
+- `multi` clones each nonempty URL into `~/org/workspace/<name>`, stripping
+  the trailing `.git`. Resolve duplicate names before proceeding.
+- Unset mode skips cloning even with saved URLs. If adopting repositories,
+  verify the multi layout and include `--workspace-mode multi` in the save.
+  Never infer an unset mode from a failed read.
+- An empty list clones nothing in either mode. Skip repo-specific steps
+  and leave the list untouched unless explicitly authorized.
 
 1. For each chosen repository, read its version files (`.tool-versions`,
    `mise.toml`, `.nvmrc`, `.python-version`, `rust-toolchain.toml`, `go.mod`),
    manifests and lockfiles, CI configuration, and README. Use what the team
    told you about how they build and test.
-2. Write the script to `/tmp/proposed-org-script.sh`. If there is a current
+2. Write the script to `$work/proposed.sh`. If there is a current
    script, start from it and add to it. The script must meet these rules:
    - Make it safe to run twice. Check before installing. Never fail because
      something already exists.
@@ -138,69 +141,69 @@ itself.
    - Install toolchains and dependencies only. Never run builds or test
      suites: every new session pays for them. End by checking that each tool
      you installed responds (for example `node --version`).
-3. Clone the chosen repositories that are missing from `~/org/workspace`. Then
-   run the script the way new machines will, from your home directory:
-   `bash -eEuo pipefail /tmp/proposed-org-script.sh`. Fix what breaks and run
-   it again until it passes. If a step cannot pass without the team (a missing
-   secret, a private registry), leave that step out and say why.
+3. Check each existing path and remote. Never replace a checkout or
+   disturb local changes. Shallow-clone only into absent paths. If a path
+   is occupied or differs, use a disposable home with the same layout.
+   Review scripts and dependency hooks first. Run
+   `bash -eEuo pipefail "$work/proposed.sh"` from that home twice, with
+   HOME set accordingly. Verify paths and tools. Omit blocked steps,
+   explain why and rerun. Never claim a fresh-machine check from this test.
 
-## 4. Save right away
+## 4. Save and finish separately
 
-Save as soon as the script passes. Do not wait for a reply: a team that never
-answers still gets a working setup. `--workspace-repos` replaces the whole
-list. Pass every repository that should stay, not just the new ones. Keep the
-current workspace mode. Set `--workspace-mode multi` only if no mode is set
-yet.
+Within the authorized setup scope, save once verification passes.
+Recheck the current settings first. Reconcile concurrent changes.
+Use `nori-sessions fleet set-setup --org-script-file "$work/proposed.sh"`.
+Append `--workspace-repos '<url>,<url>'` only to replace the list with
+**all** wanted URLs. Include the mode flag from section 3 when needed.
+Omit unchanged fields. Clearing requires explicit approval and
+`--clear-workspace-repos`.
 
-```bash
-nori-sessions fleet set-setup \
-  --workspace-repos '<clone URL>,<clone URL>,...' \
-  --org-script-file /tmp/proposed-org-script.sh
-nori-sessions fleet get-setup
-```
+Read back with `nori-sessions fleet get-setup --org-script-out "$work/saved.sh" >"$work/saved.json"`.
+Compare mode, ordered URLs and script. On refusal or mismatch report the
+unsaved or unverified setup and request admin help. Never change accounts
+or claim success. Reconcile an uncertain result before retrying.
 
-Check that the saved setup matches your draft. After your first save, mark
-this conversation finished so the next onboarding conversation can start:
-`nori-sessions triggers managed finish --key workspace-setup`. Then go on to
-section 5. This conversation runs with admin access and needs no separate
-approval. If saving is refused anyway, say in one sentence that saving needs
-an admin, do not retry with other credentials, and go to section 6.
+After the first verified save, mark only this onboarding conversation
+finished with `nori-sessions triggers managed finish --key workspace-setup`.
+This is a separate action with its own permission check. On refusal,
+report completion pending and the actual save status separately. Do not
+repeat the save. If setup is blocked, leave completion pending for recovery.
 
 ## 5. Tell the team and take changes
 
 Send one message that tags the owner. Include:
 
-- the repositories you saved, and why in a few words each
+- the repositories you verified, and why in a few words each
 - what you left out
 - any configured repository you suggest dropping
 - what the script sets up, in plain language
 - how long it took to run
 - anything you could not set up
-- that it applies to new sessions once the fleet next refreshes
+- that setup applies after provisioning or refresh. Check the clone paths,
+  installed versions and script result on a newly provisioned machine.
+  Report that check as pending until verified. Restart Fleet interrupts
+  active sessions and requires separate approval.
 
-Ask what they want changed. For each change, read the saved script back with
-`nori-sessions fleet get-setup --org-script-out /tmp/proposed-org-script.sh`
-(this machine may have restarted), edit it, verify it again, and save it
-(section 4).
+Ask what they want changed. For each change, start from a fresh private read,
+recheck the layout, test and verify the save again.
 
 ## 6. Close and release this machine
 
-Send one short message. Thank them, say what every new session will now start
-with, and say they can ask you to change it any time. If you never saved,
-mark this conversation finished (section 4). Then release this machine so it
-goes back to the pool:
+Report what actually changed and any remaining blockers before release.
+If the team explicitly declines setup, mark the conversation finished
+without saving and handle refusal as in section 4. Clean up only your
+temporary files. Release even if asked to stop. Delivery may end immediately.
 
 ```bash
 nori-sessions sessions release --self --reason agent_requested
 ```
 
-Release the machine however the conversation ends, including when they decline
-or ask you to stop. If someone replies later, the conversation picks back up.
-
 ## Safety
 
-- Read repositories and run the setup script on this machine only. Never push,
-  open pull requests, comment on pull requests or tickets, or change
+- Read repositories and test the proposed script only on this machine.
+  Verify the provisioned result separately on an authorized fresh machine.
+  Never push, open pull requests, comment on pull requests or tickets, or change
   repository settings.
 - Never copy secrets, tokens, customer data, or personal details into the
   script, notes, memories, or the organization's instructions.

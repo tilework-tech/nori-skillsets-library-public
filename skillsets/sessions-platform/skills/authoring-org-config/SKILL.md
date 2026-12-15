@@ -6,10 +6,12 @@ description: Use when exporting, editing, validating, or applying organization c
 # Authoring organization configuration
 
 <required>
+
 1. Confirm the target Nori organization and configuration directory. Use the CLI version that ships with that organization.
 2. Export live configuration to a temporary file. Review the fields you intend to track before committing them.
 3. Validate your YAML and review the preview with `nori-sessions config diff`.
 4. When authorized to apply the preview, run `nori-sessions config apply`. Re-run `config diff` to verify the result.
+
 </required>
 
 ## Connect editor validation

@@ -9,7 +9,7 @@ description: Use when opening a GitHub pull request or acting on GitHub for some
 - If `GH_TOKEN` is now set, the session's person connected their GitHub account. Plain `gh` commands act as `$NORI_GITHUB_USER_LOGIN` with the Jiro (by Nori) app badge. Open PRs with every value passed, so `gh` never prompts, pushes, or forks:
   `gh pr create --head "$BRANCH" --base "$BASE" --title "$TITLE" --body-file "$BODY_FILE"`
 - Otherwise, if `NORI_USER_GITHUB_TOKEN` is set, use it for the PR only: check it with `GH_TOKEN="$NORI_USER_GITHUB_TOKEN" gh api -i user`, then run `GH_TOKEN="$NORI_USER_GITHUB_TOKEN" gh pr create ...`. Never export it or use it for anything but `gh pr create`.
-- If a `gh` call fails with `401`, `403`, `404`, or "Resource not accessible", run `unset GH_TOKEN` and retry once with the app token. Tell the user what happened and that the result is bot-authored.
+- Keep the same identity after a refusal. For a `401` or `Bad credentials` from the machine's App token, follow `configuring-github` for refresh and retry limits. For a personal token check the connection. For `403`, `404` or “Resource not accessible”, check repository access and permissions. Verify the outcome before repeating a write. Never switch accounts to retry.
 - With neither set, act with the app token. When a person is reading, run `nori-sessions integrations github-user status` once:
   - `available` and not `connected`: share its `connectUrl` so they can connect their GitHub account.
   - `needsReconnect`: say GitHub stopped accepting their connection and share `connectUrl`.
