@@ -1,6 +1,6 @@
 ---
 name: sessions-conversations-and-collaboration
-description: Use when someone wants to find, steer, share or resume a Nori conversation, work together in a thread, or understand who can read and reply.
+description: Use when someone wants to find, steer, share or resume a Nori conversation, work together in a thread, or understand who can read and reply. Also use to connect Slack or Discord to Nori, explain thread commands such as !done, !tagonly, !btw and !resume, reply mode, channel mode, reactions, Slack Connect, web chat and its side panel, side questions, the conversation list, catch-up and Multiplex, the phone app and push notifications, the dashboard pages, or custom home page views.
 ---
 
 # Conversations and collaboration
@@ -10,6 +10,85 @@ direct the agent together, start in a Slack or Discord thread where both
 can use Nori. To send a teammate the result, choose **Copy link** in the
 web chat header. They'll need permission to read the conversation.
 
+Every conversation has its own web URL (`/chat/<id>`), whether it
+started in web chat, Slack, Discord, GitHub, the CLI or an automation.
+All of them run on your organization's one fleet of machines.
+
+## Connect Slack
+
+An org admin installs the app from the Slack card on **Integrations**,
+or runs `nori-sessions onboarding slack install` and opens the returned
+link. Check the result with `nori-sessions onboarding slack readiness`.
+Then invite the bot to each channel it should use.
+
+| App | Notes |
+|---|---|
+| Shared Nori app | **Install @Jiro**. People mention it as `@Jiro` |
+| Dedicated app | For fleets with the dedicated Slack app entitlement. It uses its own name. Admins can request a new name and picture under **Integrations → Slack → Agent identity**; changes apply overnight, then reinstall the app |
+
+If the workspace is already connected to another Nori organization, an
+admin of this organization can **Approve transfer** or **Deny transfer**
+on the Slack card.
+
+Admins choose who the bot answers (**Open**, **Guarded** or
+**Restricted**) under **Settings → Security → Inbound access**. See
+[access control](../sessions-access-control/SKILL.md). **Settings →
+Security → Slack features** turns DMs and group DMs, file uploads and
+file downloads on or off; all are on by default.
+
+The bot works in Slack Connect channels too. People from the other
+organization are admitted by the inbound access mode and appear under
+**Settings → Users → Outside users**. Agents can't post into other
+Slack Connect channels outside the current conversation, even with
+temporary admin access.
+
+## Connect Discord
+
+Keep the bot token private. Never put it in chat or in command
+arguments.
+
+1. The Discord app owner creates a bot in the Discord Developer Portal.
+2. An org admin pastes the token in **Integrations → Discord** and saves
+   it. Leave **Server ID (optional)** blank for guided setup, which
+   checks the token, turns on **Message Content** and sets install
+   defaults. Nori doesn't save a token Discord rejects.
+3. Under **Bot install**, a server admin chooses **Add to server**.
+
+The bot answers in exactly one saved server and ignores other servers
+and direct messages. Nori saves the server automatically when the bot
+is in only one. If it is in several, confirm the server and ID, then
+pick it under **Bot install** or run
+`nori-sessions integrations set-discord-server --guild-id <id>`.
+
+If the bot doesn't answer, run `nori-sessions integrations
+discord-install` (or **Check again**). It changes nothing and lists the
+saved server and missing permissions, with a **Re-authorize with every
+permission** link. The bot needs View Channels, Send Messages, Send
+Messages in Threads, Create Public and Private Threads, Manage Threads,
+Manage Channels, Read Message History, Add Reactions and Attach Files.
+`integrations discord-configure` reapplies the app settings with the
+saved token. **Remove credentials** disconnects the bot.
+
+**Who the bot answers** is **Open** (anyone in the server, the default)
+or **Members only** (`nori-sessions fleet set-setup
+--discord-access-mode open|members`). Developer is always members only.
+To link your account, choose **Link my Discord account**, send
+`!link <code>` to the bot within 10 minutes, then **Confirm** the
+username and ID in Nori within 10 minutes. `!unlink` removes it.
+
+Onboarding conversations open in Discord as private threads that only
+admins and owners with a confirmed link can drive. Other messages there
+are kept as context. Elsewhere, linked Discord users never get admin
+rights; use `!admin`.
+
+Discord differs from Slack:
+
+- No `!model`, `!provider`, `!resume`, `!catchup`, `!project`, DMs,
+  channel mode or link cards. Change model and provider on the web.
+- Only image attachments reach the agent, up to 20 MB each.
+- Replies over 2,000 characters are split into several messages.
+- Threads that run a restricted agent take no prompts from Discord.
+
 ## Work together in a thread
 
 Mention your team's bot in a connected channel. Give it the task and say
@@ -17,14 +96,117 @@ where to stop. For example, “Find the first failing test in this build.
 Wait for Maya to confirm the expected behavior before editing anything.”
 Maya can reply in the thread with the missing detail and mention the bot
 to continue. Each person needs permission to use the bot and the chosen
-agent.
+agent. To start with a custom agent, mention its Slack user group or put
+`+handle` right after the bot mention.
 
-In Slack channels, ordinary replies can also prompt the agent. The
-`!tagonly` command toggles whether a mention is required in that thread.
-Check the bot's confirmation. It can still use untagged replies as context.
-If you open a live Slack or Discord conversation on the web,
-your message and the reply can appear in the original thread too.
-Keep private discussions elsewhere.
+**Settings → Security → Conversation reply mode** applies to Slack and
+Discord threads (`nori-sessions fleet set-setup --slack-response-mode
+all|mentions`):
+
+| Mode | Behavior |
+|---|---|
+| All thread replies (default) | Every plain reply is a prompt |
+| Tag only | Only mentions are prompts. Other replies are kept as context. Commands still work |
+
+`!tagonly` toggles the mode for one thread. A reply that mentions
+another person, a group, `@here` or `@channel` never wakes the agent.
+In a 1:1 DM, reply mode has no effect. If you open a live Slack or
+Discord conversation on the web, your message and the reply can appear
+in the original thread too. Keep private discussions elsewhere.
+
+While it works, the thread shows a progress card that updates every 10
+seconds. Its activity line names what is happening now, such as the
+running command. The card's **⋯** menu offers **Thoughts** (a live view
+of the turn's steps and thinking, refreshed every 5 seconds until the
+turn ends), **Web**, **Shell**, **Help** and, while the agent works,
+**Cancel**. Nori reacts to the
+message that started each turn: 👋 starting, ⏳ queued, 👀 working,
+✅ replied, 🤐 no reply needed, 🛑 stopped, 🏁 released. Admins can change
+each emoji, including custom ones, under **Settings → Sessions →
+Reaction emoji** (`fleet set-settings --reaction-overrides`). **Settings
+→ Sessions → Thread startup card** can show the provider, model,
+skillset, agent and transcript link at the top of new threads; it is
+off for new organizations.
+
+## Thread commands
+
+Slack reserves `/`, so thread commands start with `!`.
+
+| Command | What it does |
+|---|---|
+| `!help`, `!status` | List commands; show state, elapsed time, context use and errors |
+| `!shell`, `!chat`, `!urls` | Links into the running machine |
+| `!cancel` | Stop the current turn |
+| `!interrupt <prompt>` | Stop the current turn and start a new prompt |
+| `!compact [instructions]` | Compact the agent's context |
+| `!thoughts` | Snapshot of the turn in progress |
+| `!restart` | Restart the session without releasing the machine |
+| `!skillsets`, `!model`, `!provider` | Browse or switch for this thread (Slack only for model and provider) |
+| `!tagonly [message]` | Toggle tag-only replies for this thread |
+| `!btw <question>` | Ask a side question |
+| `!resume`, `!catchup` | Continue one of your past conversations here; replay this one here (Slack) |
+| `!project [name]` | Turn the thread into a project (Slack) |
+| `!admin` | Request admin elevation; an admin approves with a link valid for 30 minutes |
+| `!done` (`!release`) | End the conversation and release the machine |
+| `!fleet-status`, `!free-oldest` | Fleet capacity; free the oldest idle machine |
+
+`!provider` moves the thread to a fresh machine with only a summary and
+the last 12,000 characters of thread messages. Push your work to a remote
+branch first. `!catchup` replays the last 40 turns. In Slack, replies over
+12,000 characters are split, and the agent can download attached files up
+to 100 MB each.
+
+## Bind a Slack channel
+
+Channel mode makes a channel's top level one ongoing conversation with
+an agent or a project coordinator. Threads still get their own
+sessions. Admins set it up under **Integrations → Slack → Channel
+bindings** (or `nori-sessions channels bind`), choose **An agent** or
+**A project coordinator**, and choose **Mentions only** or **Every
+message**. The bot must already be in the channel. `!project` turns a
+single thread into a project; **Settings → Security → Slack !project
+command** sets who can run it. Channel mode and `!project` may not be
+enabled for every organization yet.
+
+## Chat on the web
+
+Web chat is the dashboard home page. Type to start. The **+** drawer
+holds **Attach files**, **Commands**, the skillset, **Effort** and
+**Machine size**. Press **Ctrl+.** (⌘.) or type `/` in an empty
+message to search every setting and command. Attach by drag, paste or
+**Attach files**: 25 MB per file; pastes over 4,000 characters become a
+file. Changing the model to another provider or account restarts the
+agent on the same machine with the history; files stay.
+
+Each message's **More actions** menu has **Edit**, **Regenerate**,
+**View raw prompt** and **Fork from here**. Edit and Regenerate don't
+undo file changes or the agent's memory. A fork starts your own new
+chat from that point, with the files as they were then.
+
+**Panel** (Ctrl/⌘+Alt+B) opens the side panel:
+
+| Tab | Shows |
+|---|---|
+| Chat Artifacts | Code, tables, images, files and PR links from replies |
+| Preview, Browser, Shell | The served app, the live browser, a terminal |
+| File | Files the agent links to, read-only, under the workspace, up to 512 KiB; secrets are blocked |
+| Export | The conversation as Markdown |
+| Side | Side questions |
+| Credentials | Credential names this conversation can use, and open requests |
+
+In chat **Settings**, **Completion alerts** play a sound and **Push
+notifications** notify this device when a turn finishes and is still
+unread 10 seconds later. Press **?** for keyboard shortcuts.
+
+## Use Nori on your phone
+
+The dashboard installs as an app. On iPhone, use **Add to Home Screen**
+from Safari or Chrome. On Android Chrome, use **Install**. On desktop,
+use **Install app** in the menu from your name. On iPhone and iPad, push
+notifications work only in the installed app. Swipe right for the
+conversation list, left in a chat for the side panel, and left on the
+home screen for Multiplex. The app reconnects live chats when you
+return.
 
 ## Give feedback while work is running
 
@@ -32,16 +214,26 @@ Open the conversation in **Chat** and check the send button before
 sending a correction.
 
 - **Steer this turn** sends the message into the work in progress.
+  Admins can make all mid-turn messages queue with
+  `nori-sessions fleet set-settings --mid-turn-messages queue`.
 - **Queue after this turn** saves it for later.
 - **Stop** interrupts the current turn. Remove unwanted queued messages
   first. Pending messages can run as soon as the turn stops or return to
   the message box unsent. Check before sending again.
 
+In Slack, `!cancel` or Slack's **Stop** ends the turn; `!interrupt
+<prompt>` replaces it.
+
 Where side questions are available, try `/btw What does that test cover?`
-on the web. The exchange starts unshared. You, organization admins and
-owners, and authorized Nori staff can see it. Sharing lets other readers
-see it too. **In Slack and Discord, `!btw` starts shared.** The answer
-appears in the thread.
+on the web. The agent answers from the conversation without
+interrupting the turn, and the exchange is never added to the
+conversation. A side question can read files and run read-only commands
+but can't edit, and stops after 3 minutes. Follow up, **Share** or
+**Close side thread** in the **Side** tab. The exchange starts unshared.
+You, organization admins and owners, and authorized Nori staff can see
+it. Sharing lets other readers see it too. **In Slack and Discord, `!btw`
+starts shared.** The answer appears in the thread. CLI:
+`nori-sessions transcripts side-threads --id <id>`.
 
 ## Why can someone read but not reply?
 
@@ -69,18 +261,72 @@ allowed to bring into this conversation.
 
 ## Come back later
 
-Search the sidebar by title or first prompt. Load more conversations if
-the one you need is missing. **Yours** shows conversations you started.
-Try **Following** for one you joined. Check **Archived** if it has
-disappeared. **Unfollow** stops your updates.
-**Archive** hides the conversation from everyone's usual list.
+Search the sidebar (Ctrl+K) by title or first prompt. Load more
+conversations if the one you need is missing. **Yours** shows
+conversations you started. Try **Following** for one you joined. Check
+**Archived** if it has disappeared. **Unfollow** stops your updates and
+push notifications. **Archive** hides the conversation from everyone's
+usual list.
+The **Type** filter hides automation runs, project runs and artifact
+chats by default; choose **Show all** to see them.
+
+| Action | Who |
+|---|---|
+| Pin, Follow, Mark read | Participants |
+| Rename, Move to project | Contributors |
+| Archive, Release | Contributors, admins and owners |
+| Delete (permanent) | Admins and owners |
+
+A mark on a row shows the latest turn: a spinner while **Working**, `?`
+for **Waiting on you**, `!` for **Error**, a check for **Done**, a dot
+for unread. To tell **Waiting on you** from **Done**, Nori asks a small
+model about the end of the final reply. For Claude and Codex
+conversations this runs on the conversation's own machine with the
+agent's credentials, including a Claude or ChatGPT subscription. If the
+machine is released or the command fails, Nori falls back to an API key
+or token connection the person who prompted the turn may use, billed as
+usual. Without either, finished turns show the plain dot. Project worker
+runs are never marked **Waiting on you**; their coordinator asks you
+instead. When a conversation you follow starts waiting on you, a **needs
+you** toast shows the question and an **Open** button (opens a new tab),
+unless the conversation is already on screen.
+
+**Catch up** deals your unread conversations as cards to read, skip or
+answer: conversations waiting on you first, with a **Waiting on you**
+chip, then the rest, each group newest first. **Multiplex** shows every live conversation as a
+tile with its own composer. When the fleet is full, **View all** on the
+home page opens the queue. CLI: `nori-sessions transcripts list`,
+`transcripts catch-up` and `fleet queue`.
 
 Contributors, admins and owners can release the machine even without
 permission to use the agent. Choose **Release** from the live chat's
 sidebar menu or use `!done` in the thread. The conversation stays in
-history.
+history. After `!done`, plain thread replies are ignored until someone
+mentions the bot again. Any other ending, such as an idle timeout, keeps
+reply-to-resume working, and Nori posts a notice in the thread.
 
 To continue, mention the bot again in the same thread or reopen the web
-chat and send a message. Choose **Resume session** if shown. Check
+chat and send a message. Choose **Resume session** if shown. In Slack,
+`!resume` picks any of your past conversations from any surface. Check
 [what came back](../sessions-context-and-memory/SKILL.md) before relying
 on local changes.
+
+## Find your way around the dashboard
+
+The sidebar holds **Chat**, **Projects**, **Agents** (admins),
+**Automations**, **Integrations**, **Artifacts** and, where enabled,
+**Factory** (rolling out), then your conversations. The menu from your name holds
+personal **Settings**, **Install app**, **Appearance** (light or dark
+theme) and, for admins, **Fleet settings**. Admin **Settings** has
+**Fleet**, **Environment**, **Sessions**, **Appearance**, **Users**,
+**Security** and **Billing**, with a search box. Admins set the
+organization's **Accent color** under **Settings → Appearance**. Anyone
+signed in can read the public `sessions-platform` and `jiro` skillsets
+at `/public/skillsets/<name>`.
+
+Where custom views are enabled, you can ask the agent to rebuild your
+own chat home page, for example "make my home page four chats in a
+grid". Only you see your view. Choose **Customize…** in the view
+switcher to start. To get back to the standard page, use the **← Nori**
+pill, Alt+Shift+D, or add `?view=default` to the address. Nori keeps
+the 20 newest versions of each view (`nori-sessions views`).
