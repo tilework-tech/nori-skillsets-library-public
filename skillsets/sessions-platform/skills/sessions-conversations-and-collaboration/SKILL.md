@@ -288,8 +288,9 @@ or token connection the person who prompted the turn may use, billed as
 usual. Without either, finished turns show the plain dot. Project worker
 runs are never marked **Waiting on you**; their coordinator asks you
 instead. When a conversation you follow starts waiting on you, a **needs
-you** toast shows the question and an **Open** button (opens a new tab),
-unless the conversation is already on screen.
+you** toast shows the question unless the conversation is already on
+screen. Click **Open** to switch to it in this tab. To open it in a new
+tab, Ctrl-click, Cmd-click on Mac, or middle-click.
 
 **Catch up** deals your unread conversations as cards to read, skip or
 answer: conversations waiting on you first, with a **Waiting on you**
