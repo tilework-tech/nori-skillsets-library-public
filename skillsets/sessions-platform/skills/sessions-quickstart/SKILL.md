@@ -61,24 +61,28 @@ Invitations** (see [access control](../sessions-access-control/SKILL.md)).
 ## Onboarding with Jiro
 
 Everyone gets onboarding on their first sign-in to an organization, admins
-and members alike.
+and members alike. If Jiro guesses the wrong company, choose **Not** *company*?
+before you select a tool or model. You can search and browse tools while
+that option is visible.
 
-1. **Connect a tool.** If the organization has none, pick where you keep
-   information (GitHub, Slack, Jira, Linear, Email, Docs or ClickUp; "One is
-   enough."), choose **Continue** and connect it. **Not now** skips this step.
-2. **Connect a model.** If the organization has no model provider, choose
+1. **Choose tools.** If your organization has no tools connected, check one
+   or more tools on the shortlist. You can also search by name or category
+   or choose **Browse all tools**. Clearing the search keeps your picks.
+   Choose **Continue** to review them or **Not now** to skip this step.
+2. **Connect your picks.** Choose **Connect** to sign in directly or **Set up**
+   to open the tool in **Integrations** in a new tab. For a One Connect app,
+   choose the app in the filtered results to start setup. Checking a box
+   alone gives Jiro no access.
+3. **Connect a model.** If the organization has no model provider, choose
    **Claude** (Claude Pro or Max sign-in, or an Anthropic API key) or
-   **ChatGPT** (ChatGPT Plus or Pro sign-in, or an OpenAI API key). Onboarding
-   waits for a provider; agents can't run without one.
-3. **Check the company.** Jiro names the company he thinks you work for. If he
-   is wrong, choose **Not** *company*?.
-4. **Jiro onboards himself.** He asks where you keep your information, then
-   brings in the sidebar one part at a time: your chats, the
-   `onboarding-jiro` project where he learns the company, its workers and
-   the page tabs.
-5. **Pick a first job.** Jiro shows **What I found** and **What I'd take off
-   your plate first**. Picking a job (or answering) starts that work and
-   ends onboarding.
+   **ChatGPT** (ChatGPT Plus or Pro sign-in, or an OpenAI API key). Agents
+   need a provider to run.
+4. **Jiro onboards himself.** Jiro may ask where you keep your information
+   if you skipped connecting tools. He brings in the sidebar one part at a
+   time, showing your chats, the `onboarding-jiro` project where he learns
+   about the company, its workers and the page tabs.
+5. **Pick a first job.** When onboarding ends, choose a suggested task to
+   start it or **Something else** to tell Jiro what to work on.
 
 The organization has one `onboarding-jiro` project. The first person to
 onboard opens it; later people join it, and Jiro starts from what he
