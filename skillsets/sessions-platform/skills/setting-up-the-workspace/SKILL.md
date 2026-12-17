@@ -88,20 +88,43 @@ say you could not find the owner. On the web, address the owner by name
 
 ## 2. Choose the repositories
 
-List every repository the GitHub app can see:
+List every repository the organization's GitHub connections can see. An
+organization can connect several GitHub accounts, each through its own app
+installation or personal access token, so list each with its own token:
 
 ```bash
-gh api /installation/repositories --paginate \
-  --jq '.repositories[] | {full_name, clone_url, archived, fork, pushed_at, language}'
+list_repos() { # kind token
+  if [ "$1" = app ]; then
+    NORI_GH_PASSTHROUGH=1 GH_TOKEN="$2" gh api /installation/repositories --paginate \
+      --jq '.repositories[] | {full_name, clone_url, archived, fork, pushed_at, language}'
+  else
+    NORI_GH_PASSTHROUGH=1 GH_TOKEN="$2" gh api '/user/repos?affiliation=organization_member,collaborator' --paginate \
+      --jq '.[] | {full_name, clone_url, archived, fork, pushed_at, language}'
+  fi
+}
+rows=$(nori-github accounts 2>/dev/null | awk '$1 != "OWNER" && ($2 == "app" || $2 == "pat") && $NF == "ok" {print $2, $1}')
+if [ -n "$rows" ]; then
+  printf '%s\n' "$rows" | while read -r kind owners; do
+    owner=${owners%%,*}
+    if [ "$owner" = "*" ]; then token=$(nori-github token); else token=$(nori-github token --owner "$owner"); fi
+    echo "# $kind $owners"
+    list_repos "$kind" "$token"
+  done
+else
+  token=$(. "$HOME/.nori/env.d/github.sh" && printf %s "$GITHUB_TOKEN")
+  list_repos app "$token" || list_repos pat "$token"
+fi
 ```
 
-If that fails because the organization connected GitHub with a personal access
-token instead of the app, list the repositories that token can see:
-
-```bash
-gh api '/user/repos?affiliation=organization_member,collaborator' --paginate \
-  --jq '.[] | {full_name, clone_url, archived, fork, pushed_at, language}'
-```
+With one connection `nori-github` is missing or lists no accounts, and the
+script uses that one token (the app's, else a personal access token's).
+`GH_TOKEN` is explicit because these calls need the connection's token, not a
+person's. A personal access token can see other owners' repositories; keep only
+those of the owners its row names (`*` means every owner). With several
+accounts, `nori-sessions integrations github list` shows who gets each
+(`scopes`). New machines are prepared with only org-wide accounts
+(`{"kind":"org"}`), so leave out repositories owned by an agent-limited account
+and tell the team which account each belongs to.
 
 Start from the repositories already configured. Keep each one unless the team
 agrees to drop it. Then consider additions. Leave out archived repositories

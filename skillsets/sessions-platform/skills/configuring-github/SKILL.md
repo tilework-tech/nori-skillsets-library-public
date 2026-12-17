@@ -19,3 +19,44 @@ description: Use for GitHub App and PAT routing, missing repository access, work
 5. Recheck installation status and repository read. Verify the remote branch and PR head after authorized writes. For GitHub event delivery inspect `nori-sessions integrations github-events status`. Use `nori-sessions github-pr publish --help` only for an explicitly requested fix in the PR conversation. Respect the captured head and instruction evidence. Review hooks cannot push.
 
 </required>
+
+# Several GitHub accounts
+
+`nori-sessions integrations github list` answers `404` when several accounts are off for the org; everything above then applies to its one connection. Otherwise it prints `{ "accounts": [...], "defaultAccountId": ... }`. Each account has an `id` (`app-<installationId>` or `pat-<hex>`), `accountLogin`, `kind`, `scopes` (`[{"kind":"org"}]` every session, `[{"kind":"agent","agentId":...}]` only those agents, `[]` none), `problem`, `repositorySelection` and `repositories`. `addedBy: "inherited"` marks an account managed by the parent org.
+
+Any member can list. Changes need an org admin (dashboard Integrations page, or an approved `!admin` session):
+
+| Task | CLI |
+| --- | --- |
+| Add an app account | `nori-sessions integrations github add-url --scope org` (or `agent:<id>,agent:<id>`, or `none`); give the one-use `url` to an org admin |
+| Add a personal access token | `nori-sessions integrations github add-pat --pat-file <path> --owners acme,acme-labs [--label <text>] [--scope ...]`; get the file via `receiving-secrets-from-chat` |
+| Label or replace a token | `label-pat --account <id> --owners acme`, `replace-pat --account <id> --pat-file <path>` |
+| Who gets it, default, disconnect, health | `set-scope --account <id> --scope org`, `set-default --account <id>`, `remove --account <id>`, `health --account <id>` |
+
+- Adding never replaces an account; an org holds at most 20. Warn before someone adds a personal GitHub account: every session allowed it can change the repositories they grant.
+- New machines are prepared with only org-wide accounts, so a workspace repository owned by an agent-limited account cannot be cloned then.
+- Disconnecting does not uninstall the app on GitHub. Make another account the default before disconnecting the default. With several accounts, `delete-github` and `delete-github-pat` refuse; use `remove --account <id>`.
+- Reinstalling an uninstalled app creates a new account; disconnect the old one with `remove --account <id>`. `.github.installationProblem` in onboarding status describes only the default account; check each account's `problem`.
+- A labelled PAT covers its owners and wins over the app for them (PR-started sessions still use the app). An unlabelled PAT (owner `*`) covers every owner and is the primary. Two tokens cannot cover one owner.
+
+## In a session
+
+Run `nori-github accounts`. If it is missing or prints `This machine uses one GitHub token for every repository`, git, gh and `GITHUB_TOKEN` share one token. Otherwise it lists the usable accounts (`OWNER`, `KIND`, `PRIMARY`, `STATUS`).
+
+- git picks the account by the remote's owner. Owners with no account use the primary.
+- gh picks by owner from `-R/--repo`, `GH_REPO`, a github.com URL, `repos/OWNER/...` or `orgs/OWNER/...` paths, or the cwd's remotes. When it cannot tell (`gh api graphql`, `gh search`, `gh api /installation/...`) it uses the primary; set `NORI_GH_ACCOUNT=<owner>`. If the starter connected their GitHub account, gh acts as them for app accounts. An app-only endpoint such as `/installation/repositories` needs the installation token: `NORI_GH_PASSTHROUGH=1 GH_TOKEN="$(nori-github token --owner <owner>)" gh api ...`.
+- `GITHUB_TOKEN` and `NORI_GITHUB_TOKEN` hold only the primary's token (`NORI_GITHUB_PRIMARY_ACCOUNT`; usable owners in `NORI_GITHUB_ACCOUNTS`). For another owner run `GITHUB_TOKEN="$(nori-github token --owner <owner>)" <tool>`.
+- Never run `gh auth setup-git` or write tokens into `~/.git-credentials` or git config.
+
+| Message | Meaning |
+| --- | --- |
+| `nori: this session's agent may not use the GitHub account '<owner>'; ask an org admin` | Limited to other agents. Do not work around it with another token. |
+| `nori: the GitHub account '<owner>' is suspended on GitHub; ask an org admin` | A GitHub organization owner must unsuspend the app. |
+| `nori: ...was uninstalled from the GitHub account '<owner>'; ask an org admin` | The app was uninstalled there; reinstall on that account. |
+| `nori: GitHub rejected the token for the GitHub account '<owner>'; ask an org admin` | An org admin must replace the token. |
+| `nori: no token is available for the GitHub account '<owner>' right now; Nori retries within 45 minutes` | Temporary minting failure. |
+| `nori: no GitHub account is available to this session` | No account is allowed for this agent. |
+| `nori: NORI_GH_ACCOUNT='<x>' names no GitHub account of this session; using the primary` | Use an owner from `nori-github accounts`. |
+| `nori: this ran as the '<owner>' GitHub account. For another account set NORI_GH_ACCOUNT=<owner>. ...` | gh could not tell the owner; rerun with `NORI_GH_ACCOUNT`. |
+
+A plain `Repository not found` with no `nori:` line means no connected account owns the repository or its installation excludes it.
