@@ -37,9 +37,13 @@ publish.
 1. The agent checks storage and identifies who is asking.
 2. Before it creates the artifact, it confirms the audience with you,
    including everyone who gets editor access automatically.
-3. It needs your explicit approval to publish each version. Asking for a
-   report doesn't give that approval, and neither does a viewer's request
-   for changes.
+3. In an ordinary chat, it needs your explicit approval to publish each
+   version. Asking for a report doesn't give that approval, and neither
+   does a viewer's request for changes. When an editor starts a request
+   directly from an artifact (**Ask agent**, **Send to agent** on a
+   comment, or `nori.agent.ask`), that request already authorizes editing
+   and publishing directly without waiting for publication approval or
+   spinning up a preview server.
 
 Keep quick views on the session's preview URL until the session ends.
 
@@ -149,14 +153,22 @@ organization, ownership passes to **Org admins** and existing shares remain.
 
 ## Comment on an artifact
 
-Choose **Comments**, type in **Add a comment** and choose **Comment**. To
-pin it to one spot, first choose **Point at the page** and click that
-part. Commenters, editors and owners can comment, reply and resolve. A
-comment never starts an agent and never changes the artifact.
+Choose **Comments**, type in **Add a comment** and choose **Comment**. On
+an HTML page, opening **Comments** automatically enters point-at-the-page
+mode for commenters, editors and owners so you can click a spot to pin
+your comment (choose **Stop pointing** or press **Esc** to leave it, or
+choose **Point at the page** again later). Commenters, editors and owners
+can comment, reply and resolve. A comment never starts an agent and never
+changes the artifact.
 
 - Hover a pin to highlight its target. Click it for **Reply**,
   **Resolve** or **Reopen**, **Send to agent** (editors) and **Delete**
   (your own comments, or any as owner).
+- When an editor sends a comment to an agent, the comment links to that
+  chat (**Open conversation**) and the agent's responses are posted back
+  into the comment chain automatically, badged **Agent** and formatted as
+  Markdown (agent replies cannot be edited, though the author or owner
+  can delete them). Comments update live for open viewers.
 - **Show N resolved** brings back resolved comments.
 - Press **Shift+C** or use the eye button to hide or show pins. Pins
   never show in full screen.
@@ -165,15 +177,21 @@ comment never starts an agent and never changes the artifact.
 
 With **Ask agent**, an editor describes the change under **What should
 change?** and chooses **Send**. **Include your selection** adds text you
-selected in the page. A new chat starts and runs as you. An editor can
-also choose **Send to agent** on a comment; the chat quotes the comment.
+selected in the page. A new chat starts and runs as you, with instructions
+to make the change and publish directly without waiting for approval or
+running a preview server. An editor can also choose **Send to agent** on a
+comment; the chat quotes the comment and mirrors the agent's responses
+back into the comment thread.
 
 On an artifact in a live project, **Send to** → **The project
-coordinator** is an alternative to **A new agent, running as you**. Even
-a viewer with project access can ask the coordinator. It treats the
-request as input and still needs any required approvals. It acts as the
-project creator and can publish only if that person has edit access.
-Coordinator publications are never credited to a request.
+coordinator** is an alternative to **A new agent, running as you**. It
+acts as the project creator and can publish only if that person has edit
+access. When an editor asks the coordinator, it can edit and publish
+directly without waiting for approval or running a preview server (or plan
+the change if publishing is refused). Even a viewer with project access
+can ask the coordinator, which treats a viewer's request as input without
+publication approval and plans the change for an editor. Coordinator
+publications are never credited to a request.
 
 **A request can finish without publishing.** Open **History**, check
 the version marked **Current** and its publisher, then reopen the link
