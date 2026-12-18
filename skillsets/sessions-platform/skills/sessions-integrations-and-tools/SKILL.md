@@ -343,11 +343,14 @@ can't erase copies already made.
   an organization grant ends. A grant tied to a specific connection
   won't transfer to a replacement with the same name. Repeat the
   read-only check after reconnecting or changing access.
-- **MCP server says Needs reconnect.** The server stopped accepting
-  Nori's sign-in, for example after it revoked Nori's OAuth client. Nori
-  stops retrying and sessions no longer get it. Reconnect it from
-  **Integrations**. An environment variable with the same name doesn't
-  hide this status.
+- **MCP connection needs reconnecting.** Nori refreshes OAuth access
+  for managed MCP connections on a schedule. Where on-demand refresh is
+  enabled for your organization, a session also gets current access
+  just before it expires or when the server rejects it, including
+  after a machine resumes. If the server still rejects the sign-in or
+  the OAuth grant was revoked, open **Integrations** and reconnect
+  that connection. Integrations shows **Needs reconnect** for a
+  revoked grant even if an environment variable has the same name.
 - **Tool missing from a chat.** For a service such as Linear, check
   **Integrations** for its MCP server and confirm the agent can use it.
   Try a new chat after adding a server. A live MCP credential change can
