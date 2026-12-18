@@ -267,8 +267,10 @@ conversations you started. Try **Following** for one you joined. Check
 **Archived** if it has disappeared. **Unfollow** stops your updates and
 push notifications. **Archive** hides the conversation from everyone's
 usual list.
-The **Type** filter hides automation runs, project runs and artifact
-chats by default; choose **Show all** to see them.
+The **Project** filter narrows the sidebar to one project's conversations
+without leaving your current page. The **Type** filter hides automation runs,
+project runs and artifact chats by default; choose **Show all** to see them.
+Your sidebar filters are saved in the browser across reloads.
 
 | Action | Who |
 |---|---|
@@ -317,7 +319,7 @@ on local changes.
 The sidebar holds **Chat**, **Projects**, **Agents** (admins),
 **Automations**, **Integrations**, **Artifacts** and, where enabled,
 **Factory** (rolling out), then your conversations. The menu from your name holds
-personal **Settings**, **Install app**, **Appearance** (light or dark
+personal **Preferences**, **Install app**, **Appearance** (light or dark
 theme) and, for admins, **Fleet settings**. Admin **Settings** has
 **Fleet**, **Environment**, **Sessions**, **Appearance**, **Users**,
 **Security** and **Billing**, with a search box. Admins set the
