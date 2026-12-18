@@ -22,6 +22,11 @@ sending your first message. Where offered, choose **Customize** beside
 an agent to change settings for this conversation. For example, keep the
 review agent's repository access and try another model on a difficult bug.
 
+```diagram
+[you | pick an agent] --> [agent: [model] [harness] [skillset]]
+                      --> [conversation | with its connections]
+```
+
 - The **model** generates the responses. The connected model account
   determines which models you can run.
 - The **harness** is the program that runs the model and tools, such as
