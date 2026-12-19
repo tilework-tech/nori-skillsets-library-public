@@ -14,7 +14,7 @@ code.
 | Data | What it holds | How long |
 |---|---|---|
 | Conversation history | Messages in **Chat**, Slack or Discord | Stays after you release the machine |
-| Workspace checkpoints | Saved workspace files after agent turns | The 3 most recent turns by default; older ones are pruned |
+| Workspace checkpoints | Saved workspace files after agent turns | By default the 50 most recent turns, for up to 7 days; older ones are pruned |
 | Memories | Short preferences and lessons | Every revision is kept, even after deletion |
 
 The session machine itself is temporary. Anything not in a checkpoint,
@@ -89,8 +89,9 @@ result in a shared location.
 
 A new chat normally starts without your checkpoint. Where available,
 **Fork from here** copies the history through a saved turn and that
-turn's workspace into a separate chat. Members who can read the original
-can fork it even if they can't direct it. Agent permissions still apply.
+turn's workspace into a separate chat. It is offered on any turn whose
+checkpoint is still kept, including older turns. Members who can read the
+original can fork it even if they can't direct it. Agent permissions still apply.
 
 ## Carry a preference into other conversations
 
