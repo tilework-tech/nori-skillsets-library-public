@@ -92,6 +92,7 @@ A new chat normally starts without your checkpoint. Where available,
 turn's workspace into a separate chat. It is offered on any turn whose
 checkpoint is still kept, including older turns. Members who can read the
 original can fork it even if they can't direct it. Agent permissions still apply.
+Forking a web chat only you worked in can start faster from a saved machine snapshot.
 
 ## Carry a preference into other conversations
 
