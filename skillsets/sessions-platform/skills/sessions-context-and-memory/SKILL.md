@@ -16,9 +16,10 @@ code.
 | Conversation history | Messages in **Chat**, Slack or Discord | Stays after you release the machine |
 | Workspace checkpoints | Saved workspace files after agent turns | By default the 50 most recent turns, for up to 7 days; older ones are pruned |
 | Memories | Short preferences and lessons | Every revision is kept, even after deletion |
+| [Artifacts](../sessions-artifacts-and-outputs/SKILL.md) | Published pages, files, media, static/CRUD sites, editors and their store data | Stays after release (newest 50 versions; 30-day restore after delete) |
 
-The session machine itself is temporary. Anything not in a checkpoint,
-a pushed branch or another shared location is lost on release.
+The session machine itself is temporary. Anything not in an artifact, a
+checkpoint, a pushed branch or another shared location is lost on release.
 
 ## Continue where you left off
 

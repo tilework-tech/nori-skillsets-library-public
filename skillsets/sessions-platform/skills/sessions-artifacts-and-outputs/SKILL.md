@@ -1,24 +1,30 @@
 ---
 name: sessions-artifacts-and-outputs
-description: Use when keeping work beyond a machine's lifetime, publishing or sharing an artifact, checking who can edit it, or recovering a version, source or data. Also use for artifact roles and ownership, agent publishing approval, human_required errors, the nori-sessions artifacts CLI and authoring kit, the nori-artifact.json manifest, the artifact store, integrations in an artifact, comments and Ask agent, full screen links, and artifact limits.
+description: Use when keeping work beyond a machine's lifetime, publishing or sharing an artifact, checking who can edit it, or recovering a version, source or data. Also use for artifact roles and ownership, direct agent publishing, automation agent sharing, human_required errors, the nori-sessions artifacts CLI and authoring kit, the nori-artifact.json manifest, the artifact store, integrations in an artifact, comments and Ask agent, full screen links, and artifact limits.
 ---
 
 # Artifacts and outputs
 
-Use a **preview** to try a running app while its machine is available.
-For code others need to build or review, ask for a pushed branch or pull
-request. For a report, deck or small interactive tool that people can
-reopen at the same link, publish a Nori **artifact**.
+Nori **artifacts** are the default for basic asset types and editors
+(docs/prose/skill editors, image editors, audio editors, videos and video
+editors, design mockups, reports, PDFs, charts, diagrams, decks, and data
+tables), static sites, basic CRUD tools that don't need background server
+updates, and sites updated on a schedule by automations. Use a **preview
+link** (`/port/<N>/`) when an app is more dynamic and needs a running
+backend server, live dev server, WebSockets, server-side database, or
+local filesystem writes. For code others need to build or review, ask for
+a pushed branch or pull request.
 
 A [checkpoint](../sessions-context-and-memory/SKILL.md) can help you
 resume work, but it doesn't keep a preview running or give your team
 a copy. Save the result before releasing the machine.
 
-An artifact is a page, document or small tool, such as a report, PDF,
-chart, dashboard or form. It stays after the session that made it ends.
-Each artifact has a title, an owner and a version history. It opens in
-the dashboard in a sandboxed frame, under a header that shows its
-version, publisher and owner.
+An artifact is a page, file, or small interactive tool — such as a report,
+PDF, image, audio or video clip, design mockup, editor, dashboard, static
+site, or CRUD form backed by the artifact store. It stays after the
+session that made it ends. Each artifact has a title, an owner and a
+version history. It opens in the dashboard in a sandboxed frame, under a
+header that shows its version, publisher and owner.
 
 Artifacts differ from **Chat Artifacts**: the code blocks, tables, images
 and files that a web chat's side panel collects from one conversation.
@@ -28,29 +34,37 @@ Publishing needs configured artifact storage. Seeing **Artifacts** in the
 sidebar doesn't mean publishing is available. If you can't find
 **Artifacts**, ask an admin to check availability and storage.
 
-## Before an agent publishes
+## How agents publish
 
-An agent may recommend an artifact for a report, dashboard or tool you
-will revisit, share or update. A recommendation is not permission to
-publish.
+For outputs that belong in an artifact, agents publish directly in both
+1:1 chats and shared chats, link the artifact on its own line, and report
+who has access:
 
-1. The agent checks storage and identifies who is asking.
-2. Before it creates the artifact, it confirms the audience with you,
-   including everyone who gets editor access automatically.
-3. In an ordinary chat, it needs your explicit approval to publish each
-   version. Asking for a report doesn't give that approval, and neither
-   does a viewer's request for changes. When an editor starts a request
-   directly from an artifact (**Ask agent**, **Send to agent** on a
-   comment, or `nori.agent.ask`), that request already authorizes editing
-   and publishing directly without waiting for publication approval or
-   spinning up a preview server.
+1. In a 1:1 or shared chat, the person who sent the turn owns the new
+   artifact, and other org members who contributed to that conversation
+   automatically get **editor** access at creation (org admins and owners
+   always have owner access). Removing an editor sticks across later
+   versions.
+2. When an editor starts a request directly from an artifact (**Ask
+   agent**, **Send to agent** on a comment, or `nori.agent.ask`), the
+   agent edits and publishes directly without spinning up a local preview
+   server.
+3. When a **viewer** or **commenter** asks a project coordinator for a
+   change, the coordinator plans the change for an editor and doesn't
+   publish on their behalf.
+4. When an **automation** runs on a schedule or webhook, it acts as the
+   agent running it — either that custom agent (`agent:<id>`) or the
+   organization's default agent (`agent:default`). Share an existing
+   artifact with that agent as an **editor** so the automation can keep
+   its store or versions up to date.
 
-Keep quick views on the session's preview URL until the session ends.
+Use a session preview URL only for dynamic apps and live dev servers (or
+as a fallback when artifact storage isn't configured).
 
 ## Roles
 
-Each person has one role on an artifact. Nori enforces these roles.
-Getting your approval is a separate step for the agent.
+Each person or shared agent has one role on an artifact. Nori enforces
+these roles on every read, comment, store call and publish.
 
 | Role | Can |
 |---|---|
@@ -83,13 +97,15 @@ In an ordinary conversation the agent acts as whoever sent the current
 message, even in a Slack thread someone else started. That person must be
 an active member, owns what the agent creates, and must be an editor to
 publish a new version. A project coordinator acts as the project creator,
-who must have edit access for updates. Agents never inherit an admin's
-automatic owner access.
+who must have edit access for updates. An automation run acts as the agent
+running it — its custom agent (`agent:<id>`) or the organization's default
+agent (`agent:default`) — so automations can own artifacts they create or
+update artifacts shared with that agent as an editor. Agents never inherit
+an admin's automatic owner access.
 
-Creation, publishing and store calls need an acting person. Unattended
-runs and Discord turns can lack one and get `human_required`. The agent
-stops there. Only a signed-in person can start an agent for an artifact,
-request access or allow integrations.
+Interactive turns without a signed-in person (such as an unlinked Discord
+turn) get `human_required` and stop. Only a signed-in person can start an
+agent for an artifact, request access or allow integrations.
 
 ## Publish and verify
 
@@ -217,18 +233,19 @@ Drag the side panel's left edge to resize it; double-click to reset.
 
 ## Publish from a session terminal
 
-Every command is `nori-sessions artifacts`. After confirming the audience,
-create the artifact, check **Share** and set `id` to the returned ID. Run
-`publish` only with approval.
+Every command is `nori-sessions artifacts`. Create the artifact, set `id`
+to the returned ID, publish, and report who has access (`artifacts shares`).
 
 ```sh
 nori-sessions artifacts create --title "Weekly errors"
 nori-sessions artifacts publish "$id" --file report.md --note "Week 47"
 ```
 
-`--file` takes HTML, Markdown, PDF, PNG, JPEG, GIF, WebP, AVIF or SVG.
-Markdown renders as a page; raw HTML inside it shows as text. The output
-includes the link `/a/<id>`.
+`--file` takes HTML, Markdown, PDF, images (PNG, JPEG, GIF, WebP, AVIF,
+SVG), and audio or video (MP4, WebM, MOV, MP3, WAV, OGG, M4A, AAC, FLAC).
+Markdown renders as a page; raw HTML inside it shows as text. Audio and
+video play inline with byte-range seeking. The output includes the link
+`/a/<id>`.
 
 For a multi-file tool, a build step or saved data, use the authoring kit,
 a Vite template with the artifact SDK, its guide `nori-kit/SDK.md` and a
@@ -364,7 +381,7 @@ Prefix each with `nori-sessions artifacts`. Run
 | `versions <id>` / `rollback <id> --to <n>` | List versions or serve an earlier one |
 | `pull <id> [--at <n>]` / `export <id>` | Unpack source, or save a version as `.tar.gz` |
 | `kit` | Unpack the authoring kit |
-| `share <id> --user <email> --role <role>` / `transfer <id> --to <email>` | Share (`--org-role` for everyone) or change owner |
+| `share <id> --user <email> --role <role>` / `transfer <id> --to <email>` | Share with a person, an automation agent (`--agent <default\|handle>`), or everyone (`--org-role`), or change owner |
 | `request-access <id>` | Ask the owner for access |
 | `ask <id> --prompt <text>` | Ask an agent to change it (people only) |
 | `store get\|list\|put\|update\|cas\|delete` / `store watch <id>` | Read and write the store, or follow live changes |

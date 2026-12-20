@@ -42,7 +42,9 @@ contracts and deployment terms, contact Nori at
 On a Nori machine with authenticated previews, **any signed-in member
 of your organization with the link can open the app**, even if they
 can't read the chat. The app can still accept writes. Keep customer
-data and administrative controls out of a demo.
+data and administrative controls out of a demo. For outputs that don't
+need a dynamic server, prefer [artifacts](../sessions-artifacts-and-outputs/SKILL.md),
+which run in a no-network sandbox with per-person sharing and roles.
 
 | Viewer | **Preview** | **Browser** and **Shell** |
 |---|---|---|

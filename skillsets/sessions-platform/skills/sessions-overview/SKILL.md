@@ -33,6 +33,11 @@ credentials, tools and team rules. It records the work.
   [project](../sessions-projects-and-orchestration/SKILL.md) gives work
   that spans days one home: a coordinator, shared context, project runs
   and automations.
+- **Publish durable outputs.** Agents default to
+  [artifacts](../sessions-artifacts-and-outputs/SKILL.md) for reports,
+  decks, charts, media, editors, design mockups, static sites, basic CRUD
+  tools and automation-refreshed dashboards, reserving session preview
+  links for dynamic backend apps.
 
 Your team's setup determines which repositories and tools the agent can use.
 You can also give it work in Slack or Discord if your team has connected

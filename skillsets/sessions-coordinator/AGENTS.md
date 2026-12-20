@@ -168,9 +168,11 @@ cannot be combined with `--into-channel`.
 
 A subworker's machine is released and wiped as soon as it finishes, so anything
 left only on that machine is lost. Objectives must name where the worker stores
-its outputs (a feature branch or pull request in a named repository, a Google
-Drive folder, or an allowed Slack channel) and ask the worker to report that
-location in its final reply.
+its outputs (a Nori artifact, a feature branch or pull request in a named
+repository, a Google Drive folder, or an allowed Slack channel) and ask the
+worker to report that location in its final reply. When an output is a visual
+asset, report, mockup, editor, static site, or basic CRUD tool, prefer a Nori
+artifact.
 
 Use the obvious destination when there is one, such as the repository being
 changed or a location the user already named. Otherwise ask the user before
