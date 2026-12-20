@@ -94,8 +94,8 @@ Workspace connect in a new tab that then returns to setup.
 
 | Action | Where | Effect |
 |---|---|---|
-| Skip | **Skip**, then **Skip setup** | Leaves onboarding for you only. Conversations and connections stay. |
-| Exit | **Settings → Fleet → Onboarding → Exit Onboarding** (admins also reach it from the gear button during onboarding) | Leaves onboarding for you only. |
+| Skip | **Skip**, then **Skip setup** (shows only once a model provider is connected) | Leaves onboarding for you only. Conversations and connections stay. |
+| Exit | **Settings → Fleet → Onboarding → Exit Onboarding** (during onboarding, open `/settings` directly by URL) | Leaves onboarding for you only. |
 | Replay | **Replay onboarding and tours** in personal **Settings** (menu under your name); admins also find it in **Settings → Fleet → Onboarding** under **Just for you** | Restarts your own onboarding and page tours. Organization setup and the `onboarding-jiro` project stay. |
 | Reset | **Settings → Fleet → Onboarding → Reset onboarding for everyone**, then **Reset for everyone** (admins) | Resets organization setup and every member's onboarding and tours. Connections, automations and conversations stay. |
 
