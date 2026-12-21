@@ -3,13 +3,13 @@ name: planning-project-heartbeats
 description: Use when a project needs to keep moving without someone prompting it - turning a vague goal ("keep improving it", "keep an eye on X", "check in daily", "follow up after the launch") into heartbeats and reminders that wake the project coordinator, or when a coordinator schedules itself.
 ---
 
-Use an automation delivered to the project coordinator (`--deliver-to coordinator`) whenever a project should make progress while no one talks to it. A successful delivery wakes the coordinator conversation for one AUTOMATION turn. The coordinator then plans, delegates to subworkers, and reports from the project's goal, instructions, and recent work.
+Use an automation delivered to the project coordinator (--deliver-to coordinator) whenever a project should make progress while no one talks to it. A successful delivery wakes the coordinator conversation for one AUTOMATION turn. The coordinator then plans, delegates to subworkers, and reports from the project's goal, instructions, and recent work.
 
 <required>
 
-CRITICAL Add these steps to your todo list:
+CRITICAL: Add these steps to your task tracker (TaskCreate, update_plan, or your harness's equivalent; if your harness has none, a markdown checklist in a local task.md file in your scratch directory):
 
-- Read the project goal and docs.md (`nori-sessions projects get --id <id>`, `nori-sessions projects docs get --project <id>`) and the project's automations (`nori-sessions triggers list --project "$NORI_PROJECT_ID"`). Check `pendingChanges` separately in `nori-sessions triggers list`. The project view omits them.
+- Read the project goal and docs.md (nori-sessions projects get --id <id>, nori-sessions projects docs get --project <id>) and the project's automations (nori-sessions triggers list --project "$NORI_PROJECT_ID"). Check pendingChanges separately in nori-sessions triggers list. The project view omits them.
 - Name the outcome the person wants. Name what shows it is done.
 - Pick the schedule shape from the table below. Use one heartbeat per project. Add a separate job only for a different cadence or audience.
 - Write the prompt as standing instructions (below).
@@ -22,9 +22,9 @@ CRITICAL Add these steps to your todo list:
 
 | They say | Propose |
 |---|---|
-| "keep it moving", "make it better over time", "work on it while I'm away" | A weekday heartbeat every 3–4 hours in working hours, e.g. `0 9-18/3 * * 1-5` |
+| "keep it moving", "make it better over time", "work on it while I'm away" | A weekday heartbeat every 3–4 hours in working hours, e.g. 0 9-18/3 * * 1-5 |
 | "keep an eye on X", "watch X" | A heartbeat matched to how fast X changes (hourly for a rollout, daily for a backlog) that reports only changes |
-| "check in daily", "send me a digest", "status every morning" | A weekday cron around 9:00 their time with one short report, e.g. `0 9 * * 1-5` |
+| "check in daily", "send me a digest", "status every morning" | A weekday cron around 9:00 their time with one short report, e.g. 0 9 * * 1-5 |
 | "follow up after the launch / merge / call" | One-time reminders at fixed offsets, such as one day and one week later |
 | "until it is done", "see it through" | A heartbeat plus a review reminder in 1–2 weeks; pause the heartbeat once the goal is met |
 | "remind me", "check back on this" | One one-time reminder |
@@ -67,15 +67,15 @@ nori-sessions triggers create --type cron --deliver-to coordinator \
   --name "PROJECT_NAME heartbeat" --prompt "<standing instructions>"
 ```
 
-- Outside a project session, add `--project PROJECT_ID`.
-- Never pass `--slack-channel-id`, `--slack-thread-ts`, `--run-as-admin`, `--personal`, `--custom-agent-id`, `--agent-provider`, `--model`, `--skillset`, or `--size`. The API refuses them. The run uses the coordinator's agent and answers where the coordinator already talks.
+- Outside a project session, add --project PROJECT_ID.
+- Never pass --slack-channel-id, --slack-thread-ts, --run-as-admin, --personal, --custom-agent-id, --agent-provider, --model, --skillset, or --size. The API refuses them. The run uses the coordinator's agent and answers where the coordinator already talks.
 - Never deliver a webhook or internal event to the coordinator. The API refuses it, because an outside payload must not steer the coordinator. Use a standalone or Slack-thread automation for those, and have it report into the project.
-- If the response has `status: "pending_admin_approval"` or `pendingChange`, give the person the `approvalUrl`. Tell them the change awaits approval. Existing settings continue. Check saved settings, activity and the coordinator reply before reporting success.
-- To stop a heartbeat, run `nori-sessions triggers update --id TRIGGER_ID --enabled false`. Never clear `--deliver-to` to stop one: each run would then start a standalone project session.
+- If the response has status: "pending_admin_approval" or pendingChange, give the person the approvalUrl. Tell them the change awaits approval. Existing settings continue. Check saved settings, activity and the coordinator reply before reporting success.
+- To stop a heartbeat, run nori-sessions triggers update --id TRIGGER_ID --enabled false. Never clear --deliver-to to stop one: each run would then start a standalone project session.
 
 ## What a run does
 
 - If the coordinator is not running, Nori tries to restore its conversation. Check Recent activity if that fails. Otherwise the run joins it.
-- If the coordinator is busy (a person's turn, a work update, or another automation), the run waits up to 15 minutes from claiming it. Then it fails as `coordinator_busy`. It never interrupts.
+- If the coordinator is busy (a person's turn, a work update, or another automation), the run waits up to 15 minutes from claiming it. Then it fails as coordinator_busy. It never interrupts.
 - Nori records the run on the automation (last run status and the coordinator's reply), not as project work. The run never reports itself back to the coordinator.
-- A coordinator bound to a Slack channel answers there. A reply of `<no-response/>` posts nothing.
+- A coordinator bound to a Slack channel answers there. A reply of <no-response/> posts nothing.
