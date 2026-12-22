@@ -205,6 +205,20 @@ Removing an agent stops it at once and disables its Slack user group. If Slack r
 
 Review access before choosing Make org default. The default agent must be unrestricted and inherits organization connections while it's the default. Changing the default leaves existing conversations with their chosen agent.
 
+## Save an organization skillset
+
+Agents save the organization skillset with nori-sessions-upload.sh after editing ~/org/sessions. The script checks nori-sessions config features and picks the registry itself. If it can't tell which registry the organization uses, it saves nothing and exits with an error.
+
+On an organization with the new Git-backed registry ("skillsetsV2": true), Nori saves and releases the skillset. Publishing needs an admin or owner; in a member's session, ask for !admin first. Machines keep no editable copy there, and the script only publishes a copy pulled from the registry, so a stale copy can't overwrite newer edits:
+
+```bash
+nori-sessions skillsets pull --name sessions --dir ~/org/sessions
+# edit the files
+nori-sessions-upload.sh
+```
+
+Publish another organization skillset with nori-sessions skillsets publish --name <name> --dir <dir>. The folder replaces the whole skillset. Approved skill-improvement proposals and the onboarding cleanup save to the same registry. The dashboard's registry pages can't upload to it.
+
 ## Org agent preferences
 
 Admins set the organization agent under Settings → Sessions → Agent: its Name (default Jiro), what it Mostly helps with, Areas of work and Response style (Concise or Explanatory). Custom agents set to Same as the org follow it. Saving publishes a new skillset version. Running sessions keep their current instructions.

@@ -31,7 +31,9 @@ sks download sessions-template
 sks fork sessions-template ${NORI_ORG}/sessions
 ```
 
-This creates <orgId>/sessions from the public template. Edit files through the org sessions source tree from here on:
+This creates <orgId>/sessions from the public template.
+
+On a skillsets v2 org (`nori-sessions config features` shows `"skillsetsV2": true`), do not fork or link. Run nori-sessions skillsets pull --name sessions --dir ~/org/sessions. If it reports version null (the org has no sessions skillset yet), run sks download sessions-template and copy the files from "$HOME/.nori/profiles/sessions-template" into ~/org/sessions/, keeping the .nori-skillsets-v2-source.json that pull wrote. The upload wrapper in the final step publishes ~/org/sessions to registrar-v2. Edit files through the org sessions source tree from here on:
 
 ```
 ~/org/sessions/

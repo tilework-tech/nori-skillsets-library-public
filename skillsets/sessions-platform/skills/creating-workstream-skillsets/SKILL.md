@@ -9,6 +9,7 @@ CRITICAL: Add the following steps to your task tracker (TaskCreate, update_plan,
 - Fork the org skillset as a starting point: sks fork ${NORI_ORG}/sessions ${NORI_ORG}/<workstream-name>. sks new also works, but it takes no name argument and asks for the name interactively.
 - Add repo-specific context to its AGENTS.md and skills under its skills/ directory.
 - Publish with sks upload ${NORI_ORG}/<workstream-name>
+- On a skillsets v2 org (`nori-sessions config features` shows `"skillsetsV2": true`), use these steps instead of sks fork and sks upload: nori-sessions skillsets pull --name <workstream-name> --dir <scratch-dir>/<workstream-name> (a new name gives an empty folder), add its AGENTS.md and skills/, then nori-sessions skillsets publish --name <workstream-name> --dir <scratch-dir>/<workstream-name>. Publishing needs an org admin.
 - Activate it:
   - In Slack: !skillsets switch <workstream-name>
   - As an automation default: Edit the automation on the dashboard's Automations page, or run nori-sessions triggers update --id <id> --skillset <workstream-name>
