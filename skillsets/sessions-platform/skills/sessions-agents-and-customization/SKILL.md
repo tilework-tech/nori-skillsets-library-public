@@ -154,7 +154,9 @@ To switch model or provider mid-chat:
 
 In web chat, open Settings and choose Edit on your Personal agent. Name it, choose a model and skillset, then Save. Select it by name in a new chat. Only you can direct your personal agent. Organization admins and owners can still read the conversation.
 
-If your organization assigns connections by agent, your personal agent gets your personal connections by default. Starting a shared agent doesn't automatically give it those accounts.
+If your organization assigns connections by agent, your personal agent gets your personal connections by default. Starting a shared agent doesn't automatically give it those accounts. You can always choose your own personal token provider in a chat, whichever agent you use.
+
+To let everyone who can use a custom agent run on one of your personal connections, share it with that agent. Add a personal MCP server or CLI to the agent in the agent builder, or choose your personal token provider as the agent's model provider. A warning badge on the connection lists the agents it is shared with. Anyone who can direct those agents' chats can read the key on the machine, so restrict the agent to the people you trust. Choosing another provider or removing the connection from the agent stops sharing it.
 
 ## Set up a shared specialist
 
