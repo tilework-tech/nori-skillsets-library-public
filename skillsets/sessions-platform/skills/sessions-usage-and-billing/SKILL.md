@@ -34,13 +34,17 @@ On Developer you can't add members, invite people or allow outside users, and pe
 
 ## Free trial
 
-The trial lasts 30 days and needs no card. A Developer trial runs five machines; after the trial it bills for three.
+The trial lasts 30 days and needs no card. A Developer trial runs five machines and normally bills for three afterward. If the banner says the trial machines paused for inactivity, an admin or owner can choose **Resume machines · Free**. This keeps the original trial end date.
 
-If the trial ends with no payment method, the subscription pauses. New sessions can't start, and running ones finish normally. If you're an admin or owner, follow these steps. Otherwise, ask one to activate the subscription.
+During the last three days, admins and owners can see a reminder. Open **Review subscription** to check the date and payment method. With a default payment method, billing starts at the end of the trial unless cancellation is scheduled. Without one, new sessions pause and running sessions finish normally.
 
-1. Choose Activate subscription on the Your free trial has ended banner or in Fleet settings → Billing.
-2. In Stripe, choose Start subscription, add a payment method if needed, and confirm payment. Saving a card alone leaves the subscription paused.
-3. Return to Billing. Nori checks the subscription status with Stripe. To check again before the hourly refresh, run nori-sessions billing refresh.
+If the trial has already ended, an admin or owner can resume it from Fleet settings → Billing.
+
+1. Choose **Add payment method** if prompted. Save it in Stripe and return to Billing. Saving the payment method alone leaves the subscription paused.
+2. Choose **Review subscription**. Check the plan, payment method, amount due today and next renewal.
+3. Choose **Pay and resume**. If you see **Finish payment**, open that invoice in Stripe and complete payment. Return to Billing and check for an active subscription. To refresh the status manually, run nori-sessions billing refresh.
+
+Members can choose **Request activation** on the banner. Admins and owners see the request in Nori. Return to the same browser to see **Access restored** once new sessions can start again.
 
 ## Check the subscription
 
@@ -52,14 +56,19 @@ Admins and owners can open Fleet settings → Billing from the account menu. Che
 | --- | --- | --- |
 | Open Billing, view invoices | yes | yes |
 | Update payment method, Manage in Stripe, Cancel subscription | yes | yes |
+| Resume, restart or keep a subscription | yes | yes |
 | Change machine capacity, Switch to Developer / Switch to Team | no | yes |
 | Turn usage-based pricing on or off | no | yes |
 
-To cancel, choose Cancel subscription on the Billing page or use Manage in Stripe.
+Check **Payment method for this plan** before changing the default. A subscription can use its own payment method, including Link. **Invoices** shows the remaining balance on open invoices. For an overdue payment, included machines keep running, but extra machines stop starting until you pay.
+
+To cancel, choose **Cancel subscription** or **Manage in Stripe**. Check the end date when you return. If you change your mind before that date, choose **Keep subscription** and confirm. This removes the scheduled cancellation without charging you today. Updating a payment method alone leaves the cancellation in place.
 
 ## If your subscription ends
 
-The banner shows your actual removal date and a Resubscribe button. The usual schedule:
+If the subscription has already been canceled, open **Review subscription** on the banner. In Billing, choose **Restart subscription** when available. Check the previous plan, machine count and price, then choose **Pay and restart**. This starts a new subscription today without another trial. If there's an open invoice, choose **Finish payment** instead. Contact Nori if you can't restart or the banner says the workspace is being retired.
+
+If removal is scheduled, check the date on the banner. The usual schedule is below.
 
 | Day | What happens |
 | --- | --- |
@@ -79,11 +88,11 @@ For self-serve changes, Developer allows 3 to 10 machines and Team allows 5 to 1
 
 A switch at the default quantity keeps the trial, with or without a card. Changing capacity separately or picking a different quantity during the switch ends the trial early and requires a payment method.
 
-For recurring shortages, an owner can choose Change machine capacity or switch plans where offered. Review the amount due now, renewal price and trial end date before confirming. Check Machine capacity again afterward. Lowering capacity lets active work finish.
+For recurring shortages, an owner can choose Change machine capacity or switch plans where offered. Review the charge or credit, renewal price and any change to the trial end date. If Stripe opens, check the exact adjustment there before confirming. A change awaiting payment takes effect once you pay the invoice. Check Machine capacity again afterward. Lowering capacity lets active work finish.
 
 ## Decide whether to pay for occasional peaks
 
-If waiting in the fleet queue (../sessions-fleet-management/SKILL.md) is fine, leave extra machines off. Where eligible, an owner can enable Run extra sandboxes when every paid machine is busy. Check the rates and set Monthly limit (USD) before choosing Save. Leaving it blank sets no owner limit.
+If waiting in the fleet queue (../sessions-fleet-management/SKILL.md) is fine, leave extra machines off. Where eligible, an owner can enable Run extra sandboxes when every paid machine is busy. Check the rates and choose **Set an owner limit (USD)** or **Unlimited (no owner limit)**, then **Save**. If Nori set a budget, it still applies when you choose no owner limit. Billing shows a warning at 80% of the saved limit and when you reach it.
 
 Standard eligibility requires metering for your organization, an active subscription in good standing, a payment method and at least one paid invoice. A zero-dollar invoice doesn't qualify. Overdue payments pause new extras.
 
