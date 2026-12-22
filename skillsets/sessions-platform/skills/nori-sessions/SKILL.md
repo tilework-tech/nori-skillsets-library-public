@@ -15,7 +15,7 @@ Use this machine's Nori credentials. Never display tokens. Check the requester, 
   - People — users, invites, access, admin-escalation, agents, custom-agents, channels, preferences, views, push, notifications.
   - Tools — credentials, integrations, one-connect, oidc, vault, slack-proxy, discord, github-pr. Use the matching tool instructions first.
   - Maintenance — stats, logs, help-request, skillsets (browse, install with sks), skill-improvement, skillset-changes.
-  - Guided flows — onboarding, levelup, set-pieces, onboarding-v3, factory, suggestions, e2e. Follow their specific instructions.
+  - Guided flows — onboarding, levelup, set-pieces, onboarding-v3, factory, managed-security, suggestions, e2e. Follow their specific instructions.
 
 If GitHub rejects this machine's App token with HTTP 401 or Bad credentials, use nori-sessions integrations github refresh on this machine under its existing permissions. Skip it if the tool already retried. After success retry a failed read, fetch or clone once, preserving existing files. Check the outcome before repeating a write. Never switch accounts after a refusal. See configuring-github when available. Otherwise defer unresolved access issues to the full platform.
 

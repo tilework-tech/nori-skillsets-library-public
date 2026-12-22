@@ -37,7 +37,9 @@ Each person or shared agent has one role on an artifact. Nori enforces these rol
 | Editor | Also publish versions, restore or roll back, pull the source, use Ask agent and Send to agent |
 | Owner | Also share, transfer ownership and delete |
 
-Any member can create an artifact and owns what they create. Organization admins and owners have owner access on every artifact, private ones included. They also see the Usage tab.
+Any member can create an artifact and owns what they create. Organization admins and owners have owner access on ordinary artifacts, private ones included. They also see the Usage tab.
+
+On eligible deployments, a human admin can choose Security → Enable Security to create a Nori-managed project and its dashboard together. Choose Open dashboard to view synthetic data. The preview runs no scans. Admins have read-only access to this dashboard. Disable closes dashboard access and keeps the project and data for re-enabling.
 
 ## Choose who owns the report
 
