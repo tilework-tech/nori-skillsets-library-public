@@ -59,6 +59,6 @@ printf '%s\n' '{"channel":"C123","thread_ts":"1700000000.000100","markdown_text"
 
 If custom-agents returns group tips, the agent was saved. Use @<bot> +<handle> first. No permission change is needed for that form.
 
-For permission_denied, explain the fallback and relay the tips. Only pursue group changes if dedicated mentions are wanted. Prefer the narrowest working permission. Setting Create and edit user groups to Everyone gives the whole workspace that power. Disable user groups lets members disable other groups too. It is optional for retiring old groups. Require separate admin approval for each expansion.
+For permission_denied, explain the fallback and relay the tips. Only pursue group changes if dedicated mentions are wanted. Prefer the narrowest working permission. Setting Create and edit user groups to Everyone gives the whole workspace that power. Deactivate user groups lets members deactivate other groups too, but Nori needs it to retire a removed agent's group; without it the old @handle keeps pinging. Require separate admin approval for each expansion.
 
 For guided setup follow {{skills_dir}}/using-a-web-browser/SKILL.md. Use the verified settings URL from the tips on desktop. Have the admin sign in privately, review the exact change and sign out afterward. With approval a Nori admin can run nori-sessions custom-agents sync. Otherwise wait for hourly sync. Verify handles and relay remaining tips. Never escalate on 403.
