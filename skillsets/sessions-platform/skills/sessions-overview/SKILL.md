@@ -81,7 +81,7 @@ Who makes Nori? Is it legitimate? Nori is made by Tilework Inc. (Nori Agentic). 
 
 Which coding agents does Nori support? Sessions offers Claude Code, Codex, Cursor, Antigravity (Google's agent, for Gemini models), OpenCode and Pi. OpenRouter works as an API key provider. Your organization may enable more ACP agents. See agents and customization (../sessions-agents-and-customization/SKILL.md).
 
-Can Nori run Gemini, Cursor or Amp? Gemini models run through the Antigravity harness with a Gemini API key. Where your organization has it enabled, you can use a personal Google AI Pro or Ultra subscription instead. Cursor runs with a Cursor API key. Amp is not offered in Sessions. In the local CLI, you can add any agent that speaks ACP.
+Can Nori run Gemini, Cursor or Amp? Gemini models run through the Antigravity harness with a Gemini API key or a personal Google AI Pro or Ultra subscription. Cursor runs with a Cursor API key. Amp is not offered in Sessions. In the local CLI, you can add any agent that speaks ACP.
 
 Can I use my own Claude or ChatGPT subscription? Yes. An admin, or you for a personal account, connects it under Integrations → Token providers. Sessions then run on that account and its usage limits. API keys from Anthropic, OpenAI and providers such as OpenRouter also work. See integrations and tools (../sessions-integrations-and-tools/SKILL.md).
 

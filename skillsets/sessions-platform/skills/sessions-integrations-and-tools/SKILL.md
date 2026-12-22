@@ -18,7 +18,7 @@ The Integrations page ("The tools, accounts, and credentials your sessions can u
 | Connected | Everything already connected, including any that need attention |
 | Nori Integrations | Slack, GitHub, Google Workspace, Salesforce, Discord, Custom environment variables, and Custom integrations (your own MCP server, token, or CLI) |
 | MCPs | The MCP server catalog, Managed CLI access, One Connect where enabled, and custom servers |
-| Token providers | Model accounts: Claude, ChatGPT, Cursor, Gemini (Antigravity), and API key providers |
+| Token providers | Model accounts: Claude, ChatGPT, Google Gemini, Cursor, and API key providers |
 | Harnesses | Which harnesses the organization allows and their default thinking levels. Admins only |
 
 - MCP catalog. Remote servers across project management, observability, analytics, CRM, design, databases, CI/CD, payments and more. Examples: Linear, Atlassian (Jira and Confluence), Asana, ClickUp, Notion, Sentry, Datadog, Grafana, PagerDuty, PostHog, HubSpot, Attio, Figma, Canva, Stripe, Vercel, Netlify, Supabase, Neon, Airtable, Buildkite, GitLab, Zapier, Context7 and Tavily. Entries change between releases. Search the current list with nori-sessions integrations mcp catalog.
@@ -28,18 +28,18 @@ The Integrations page ("The tools, accounts, and credentials your sessions can u
 
 ## Use your own model account
 
-Under Token providers, choose Claude or ChatGPT, then a sign-in method:
+Under Token providers, choose Claude, ChatGPT or Google Gemini, then a sign-in method:
 
 | Method | Billing |
 |---|---|
 | Claude subscription / ChatGPT subscription (recommended) | Your Claude or ChatGPT plan's usage allowance |
 | Anthropic API key / OpenAI API key | Pay per token on that API account |
 | Claude Code credentials JSON / Codex auth JSON (advanced) | The account in the file |
+| Google AI Pro/Ultra subscription / Gemini API key (Google Gemini) | Your Google plan, which is always personal, or pay per token on the key's Google account |
 
-Choose personal or org under Who gets it before you connect. You can add more than one account. Other model sources:
+Choose personal or org under Who gets it before you connect. A Google AI Pro/Ultra subscription is always personal because Google doesn't allow sharing one subscription. You can add more than one account. Other model sources:
 
 - Cursor: a Cursor API key.
-- Gemini: a Gemini API key, or a personal Google AI Pro or Ultra Antigravity subscription. Gemini models run in the Google Antigravity CLI harness.
 - API key providers: OpenRouter, Fireworks AI, Subconscious, Cloudflare Workers AI, or a Custom API that speaks the OpenAI or Anthropic protocol.
 
 The harness is the program that runs the model and tools. Built-in harnesses:

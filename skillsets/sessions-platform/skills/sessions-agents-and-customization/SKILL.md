@@ -35,13 +35,13 @@ At start, Nori picks the agent (your choice or the default), checks that its har
 | Claude Code | Claude subscription, Anthropic API key, Claude Code credentials, or an API key provider that speaks Anthropic Messages | Yes |
 | Codex | ChatGPT subscription, OpenAI API key, Codex auth JSON, or an API key provider that speaks Responses | Yes |
 | Cursor | Cursor API key | No, chat only |
-| Antigravity (Gemini) | Paid-tier Gemini API key, listed as Google AI Studio | No, chat only |
+| Antigravity (Gemini) | Paid-tier Gemini API key or a personal Google AI Pro/Ultra subscription, listed as Google Gemini | No, chat only |
 | OpenCode | ChatGPT subscription or an API key provider | No, chat only |
 | Pi | ChatGPT subscription or an API key provider | No, chat only |
 
 Claude Code, Codex, Cursor and Antigravity are preinstalled. OpenCode and Pi install when first launched. Admins enable or disable harnesses under Integrations → Harnesses.
 
-- Gemini: Gemini models run only on Antigravity, so enabling the Gemini provider also enables Antigravity. If an admin later turns Antigravity off while Gemini stays enabled, Nori keeps that choice. Personal Google AI Pro and Ultra logins are rolling out. They are personal only, never shared org-wide. Without them, Google-account sign-in isn't supported.
+- Gemini: Gemini models run only on Antigravity, so enabling the Gemini provider also enables Antigravity. If an admin later turns Antigravity off while Gemini stays enabled, Nori keeps that choice. A Google AI Pro or Ultra login is personal only, never shared org-wide or with a custom agent.
 - Rolling out: Unreal Agent (on a ChatGPT subscription), Grok Build, Kimi Code, Goose, Snowflake Cortex Code and GitHub Copilot are available for some organizations.
 - ACP registry: where enabled, admins can add more harnesses from the Agent Client Protocol registry, for example Factory Droid with a Factory API key. nori-sessions agents registry lists harnesses, token providers and their credential fields. Entries marked available are listed only.
 - Not supported: Sessions can't launch Amp.
@@ -50,19 +50,19 @@ nori-sessions agents usable lists the custom agents you can start. The local Nor
 
 ## Use your own model account
 
-Open Integrations → Token providers and choose the Claude or ChatGPT card. Members connect personal accounts. Admins and owners connect org-wide accounts, set default models and enable or hide providers.
+Open Integrations → Token providers and choose the Claude, ChatGPT or Google Gemini card. Members connect personal accounts. Admins and owners connect org-wide accounts, set default models and enable or hide providers.
 
 | Method | Notes |
 |---|---|
-| Claude subscription / ChatGPT subscription | Recommended. Sign in in a browser. Sessions use that plan's usage limits |
-| Anthropic API key / OpenAI API key | Pay per use. No usage bars |
+| Claude subscription / ChatGPT subscription / Google AI Pro/Ultra subscription | Recommended. Sign in in a browser. Sessions use that plan's usage limits. A Google subscription is always personal |
+| Anthropic API key / OpenAI API key / Gemini API key | Pay per use. No usage bars |
 | Claude Code credentials JSON / Codex auth JSON | Advanced. Paste an existing credential file |
 
-From the CLI, nori-sessions integrations claude connect-start (approve in a browser and paste back a code) or nori-sessions integrations codex connect-start (device code). Check --help and pick the scope explicitly. For setup details, load the configuring-claude or configuring-codex skill.
+From the CLI, nori-sessions integrations claude connect-start (approve in a browser and paste back a code), nori-sessions integrations codex connect-start (device code), or nori-sessions integrations gemini set --api-key-file <file> (Gemini API key). Check --help and pick the scope explicitly. For setup details, load the configuring-claude, configuring-codex, configuring-gemini or configuring-antigravity skill.
 
 - Add account connects another account. Use for new sessions makes it the default. Running sessions keep their account. An account in use can't be removed until those sessions end.
 - Each subscription shows Usage remaining per window, such as 5-hour and Weekly, with the reset time. See usage and billing (../sessions-usage-and-billing/SKILL.md).
-- Nori checks Claude, OpenAI and Cursor keys when you save them. The error says whether the provider rejected the key or the key lacks API permission.
+- Nori checks Claude, OpenAI, Gemini and Cursor keys when you save them. The error says whether the provider rejected the key or the key lacks API permission.
 
 ## Token providers
 
@@ -71,7 +71,7 @@ From the CLI, nori-sessions integrations claude connect-start (approve in a brow
 | Claude | Claude subscription or Anthropic API key |
 | ChatGPT | ChatGPT subscription or OpenAI API key |
 | Cursor | Cursor API key |
-| Google AI Studio (Gemini) | Gemini API key |
+| Google Gemini | Google AI Pro/Ultra subscription or Gemini API key |
 | OpenRouter | Chat Completions, Responses, Anthropic Messages |
 | Fireworks AI | Chat Completions, Responses, Anthropic Messages |
 | Subconscious | Chat Completions, Responses, Anthropic Messages |
