@@ -94,7 +94,11 @@ Channel mode makes a channel's top level one ongoing conversation with an agent 
 
 Web chat is the dashboard home page. Type to start. The + drawer holds Attach files, Commands, the skillset, Effort and Machine size. Press Ctrl+. (⌘.) or type / in an empty message to search every setting and command. Attach by drag, paste or Attach files: 25 MB per file; pastes over 4,000 characters become a file. Changing the model to another provider or account restarts the agent on the same machine with the history; files stay.
 
-Each message's More actions menu has Edit, Regenerate, View raw prompt and Fork from here. Edit and Regenerate don't undo file changes or the agent's memory. A fork starts your own new chat from that point, with the files as they were then.
+Each message's More actions menu has Edit, Regenerate and View raw prompt, plus Fork from here where forking is available. Edit and Regenerate don't undo file changes or the agent's memory. A fork starts your own new chat from that point, with the files as they were then.
+
+Pull request cards start minimized when you reopen a chat or when one reply opens 3 or more. Use the chevron to expand a card; clicking its title opens the pull request in the side panel.
+
+With Claude and Codex, an empty message box can show a suggested next prompt. Press Tab or tap the Tab chip to fill it in and edit it; Escape dismisses it. A suggestion never sends on its own.
 
 Panel (Ctrl/⌘+Alt+B) opens the side panel:
 
@@ -107,7 +111,7 @@ Panel (Ctrl/⌘+Alt+B) opens the side panel:
 | Side | Side questions |
 | Credentials | Credential names this conversation can use, and open requests |
 
-In chat Settings, Completion alerts play a sound and Push notifications notify this device when a turn finishes and is still unread 10 seconds later. Press ? for keyboard shortcuts.
+In chat Preferences, Completion alerts play a sound and Push notifications notify this device when a turn finishes and is still unread 10 seconds later. Press ? for keyboard shortcuts.
 
 ## Use Nori on your phone
 
@@ -119,7 +123,7 @@ Open the conversation in Chat and check the send button before sending a correct
 
 - Steer this turn sends the message into the work in progress. Admins can make all mid-turn messages queue with nori-sessions fleet set-settings --mid-turn-messages queue.
 - Queue after this turn saves it for later.
-- Stop interrupts the current turn. Remove unwanted queued messages first. Pending messages can run as soon as the turn stops or return to the message box unsent. Check before sending again.
+- Stop interrupts the current turn. Your next message waits until the stopped turn has really ended. Remove unwanted queued messages first. Pending messages can run as soon as the turn stops or return to the message box unsent. Check before sending again.
 
 In Slack, !cancel or Slack's Stop ends the turn; !interrupt <prompt> replaces it.
 
@@ -138,20 +142,22 @@ If you want the agent to consult another conversation, give it the link. Your or
 
 ## Come back later
 
-Search the sidebar (Ctrl+K) by title or first prompt. Load more conversations if the one you need is missing. Yours shows conversations you started. Try Following for one you joined. Check Archived if it has disappeared. Unfollow stops your updates and push notifications. Archive hides the conversation from everyone's usual list. The Project filter narrows the sidebar to one project's conversations without leaving your current page. The Type filter hides automation runs, project runs and artifact chats by default; choose Show all to see them. Your sidebar filters are saved in the browser across reloads.
+Search the sidebar (Ctrl+K) by title or first prompt. Lists are sorted by last activity, the latest prompt or reply; renaming a chat or switching its model doesn't move it. Load more conversations if the one you need is missing. Yours shows conversations you started. Try Following for one you joined. A conversation that has disappeared is probably Done: turn on the Done chip to see done conversations. Unfollow stops your updates and push notifications. The Project filter narrows the sidebar to one project's conversations without leaving your current page. The Show filter picks which kinds are listed: Chats, Projects, Project runs, Artifacts and Automations. Chats and Projects are on by default. Group sorts the list by Date or Status. Your sidebar filters are saved in the browser across reloads.
+
+How do I clear a finished chat? Choose Done from its menu (Done N for several selected rows) and confirm Mark done. This releases its machine. Choose Reopen, or just reply, to bring it back.
 
 | Action | Who |
 |---|---|
 | Pin, Follow, Mark read | Participants |
 | Rename, Move to project | Contributors |
-| Archive, Release | Contributors, admins and owners |
+| Done, Reopen | Contributors, admins and owners |
 | Delete (permanent) | Admins and owners |
 
-A mark on a row shows the latest turn: a spinner while Working, ? for Waiting on you, ! for Error, a check for Done, a dot for unread. To tell Waiting on you from Done, Nori asks a small model about the end of the final reply. For Claude and Codex conversations this runs on the conversation's own machine with the agent's credentials, including a Claude or ChatGPT subscription. If the machine is released or the command fails, Nori falls back to an API key or token connection the person who prompted the turn may use, billed as usual. Without either, finished turns show the plain dot. Project worker runs are never marked Waiting on you; their coordinator asks you instead. When a conversation you follow starts waiting on you, a needs you toast shows the question unless the conversation is already on screen. Click Open to switch to it in this tab. To open it in a new tab, Ctrl-click, Cmd-click on Mac, or middle-click.
+A mark on a row shows the latest turn: a spinner while Working, ? for Waiting on you, ! for Error, a check for Done, a dot for unread. To tell Waiting on you from Done, the conversation's own agent reads the end of the final reply on its machine, with the agent's credentials, including a Claude or ChatGPT subscription. This works for Claude Code, Codex, Cursor, Antigravity, Pi and OpenCode. When it can't run, a finished turn shows Done, or Error if the turn failed. After the first reply, the agent also writes a short title for the chat the same way. A title you set with Rename is never overwritten. Project worker runs are never marked Waiting on you; their coordinator asks you instead. When a conversation you follow starts waiting on you, a needs you toast shows the question unless the conversation is already on screen. Click Open to switch to it in this tab. To open it in a new tab, Ctrl-click, Cmd-click on Mac, or middle-click.
 
 Catch up deals your unread conversations as cards to read, skip or answer: conversations waiting on you first, with a Waiting on you chip, then the rest, each group newest first. Multiplex shows every live conversation as a tile with its own composer. When the fleet is full, View all on the home page opens the queue. CLI: nori-sessions transcripts list, transcripts catch-up and fleet queue.
 
-Contributors, admins and owners can release the machine even without permission to use the agent. Choose Release from the live chat's sidebar menu or use !done in the thread. The conversation stays in history. After !done, plain thread replies are ignored until someone mentions the bot again. Any other ending, such as an idle timeout, keeps reply-to-resume working, and Nori posts a notice in the thread.
+Contributors, admins and owners can release the machine even without permission to use the agent. Choose Done from the live chat's sidebar menu or use !done in the thread. The chat shows Marked done — machine released, and the conversation stays in history. If the agent releases its own machine, the conversation stays Active and keeps its mark. After !done, plain thread replies are ignored until someone mentions the bot again. Any other ending, such as an idle timeout, keeps reply-to-resume working, and Nori posts a notice in the thread.
 
 To continue, mention the bot again in the same thread or reopen the web chat and send a message. Choose Resume session if shown. In Slack, !resume picks any of your past conversations from any surface. Check what came back (../sessions-context-and-memory/SKILL.md) before relying on local changes.
 

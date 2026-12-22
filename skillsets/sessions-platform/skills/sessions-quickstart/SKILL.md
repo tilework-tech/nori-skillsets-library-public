@@ -43,7 +43,7 @@ Everyone gets onboarding on their first sign-in to an organization, admins and m
 
 1. Choose tools. If your organization has no tools connected, check one or more tools on the shortlist. You can also search by name or category or choose Browse all tools. Clearing the search keeps your picks. Choose Continue to review them or Not now to skip this step.
 2. Connect your picks. Choose Connect to sign in directly or Set up to open the tool in Integrations in a new tab. For a One Connect app, choose the app in the filtered results to start setup. Checking a box alone gives Jiro no access.
-3. Connect a model. If the organization has no model provider, choose Claude (Claude Pro or Max sign-in, or an Anthropic API key) or ChatGPT (ChatGPT Plus or Pro sign-in, or an OpenAI API key). Agents need a provider to run.
+3. Connect a model. If the organization has no model provider, choose Claude (Claude Pro or Max sign-in, or an Anthropic API key), ChatGPT (ChatGPT Plus or Pro sign-in, or an OpenAI API key), Google Gemini or Subconscious. Other providers lists OpenRouter, Fireworks AI, Cloudflare Workers AI, Custom API and Cursor. You see only the providers your organization allows. How do I get one? explains each choice, and ← Back to providers returns to the list. Agents need a provider to run.
 4. Jiro onboards himself. Jiro may ask where you keep your information if you skipped connecting tools. He brings in the sidebar one part at a time, showing your chats, the onboarding-jiro project where he learns about the company, its workers and the page tabs.
 5. Pick a first job. When onboarding ends, choose a suggested task to start it or Something else to tell Jiro what to work on.
 

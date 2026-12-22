@@ -5,6 +5,8 @@ description: Use when someone asks what Nori or Jiro costs, about plans, prices,
 
 # Usage and billing
 
+Hosted Nori (Jiro) is priced per machine, not per token: Developer is $99/month with 3 machines, Team is $250/month with 5 machines and unlimited members, and extra machines are $50/month each. Every new organization starts with a 30-day free trial and no credit card. Enterprise is priced per deployment. Nori never marks up model tokens.
+
 A busy week can mean more conversations, more model use or more paid compute. Check the measure that matches the question.
 
 | Question | Where to look |

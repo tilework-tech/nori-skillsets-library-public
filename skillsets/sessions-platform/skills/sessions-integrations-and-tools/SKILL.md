@@ -7,6 +7,8 @@ description: Use when someone wants to connect a service to Nori, asks which int
 
 To summarize a document in Google Drive, the agent needs a way to open Drive and an account that can read that document. Integrations shows what's connected. The agent and the conversation determine which of those connections the task can use.
 
+Models run on your own account: a Claude or ChatGPT subscription, a personal Google AI Pro or Ultra subscription for Gemini, an Anthropic, OpenAI, Gemini or Cursor API key, or a token provider such as OpenRouter, Fireworks AI, Subconscious, Cloudflare Workers AI or a Custom API. There is no dedicated Amazon Bedrock or Google Vertex AI provider; use Custom API for a compatible endpoint. See agents and customization (../sessions-agents-and-customization/SKILL.md).
+
 Nori stores each credential on its server and gives each session only what it needs. The service's own permissions still apply: connecting an account grants nothing that account can't already do. For trust boundaries, see security (../sessions-security/SKILL.md).
 
 ## What you can connect
@@ -189,7 +191,7 @@ Check the end time under Credentials → Given in this chat. The grant owner or 
 ## What if a tool is missing?
 
 - Wrong account or permission denied. Look for Needs reconnect in Integrations, or run nori-sessions integrations credential-health. When a grant ends or a connection fails, the agent may lose access or switch to another account. For example, Drive may revert to your personal account after an organization grant ends. A grant tied to a specific connection won't transfer to a replacement with the same name. Repeat the read-only check after reconnecting or changing access.
-- MCP connection needs reconnecting. Nori refreshes OAuth access for managed MCP connections on a schedule. Where on-demand refresh is enabled for your organization, a session also gets current access just before it expires or when the server rejects it, including after a machine resumes. If the server still rejects the sign-in or the OAuth grant was revoked, open Integrations and reconnect that connection. Integrations shows Needs reconnect for a revoked grant even if an environment variable has the same name.
+- MCP connection needs reconnecting. Nori refreshes OAuth access for managed MCP connections on a schedule. If the server still rejects the sign-in or the OAuth grant was revoked, open Integrations and reconnect that connection. Integrations shows Needs reconnect for a revoked grant even if an environment variable has the same name.
 - Tool missing from a chat. For a service such as Linear, check Integrations for its MCP server and confirm the agent can use it. Try a new chat after adding a server. A live MCP credential change can restart the agent on its next turn. An approved request can also reach a running conversation. Open a fresh shell to pick up environment changes, or send !restart if the agent cached an old credential.
 - Git says Repository not found, but it worked before. The GitHub App may have been uninstalled or suspended. Check the GitHub card.
 - Command not found. Connecting a command-line account and installing the program are separate steps. An admin can add an installation script for newly provisioned machines.

@@ -25,7 +25,7 @@ flowchart LR
   T[Automation] -->|wake| A
 ```
 
-The project page opens on the assistant's conversation, with a chip for each run. Its tabs are Work (runs, outcomes, Start a project run and held work), Automations, Artifacts (where artifacts are enabled), Docs and Settings (Name, Desired outcome, Project runs, Slack channels, Project assistant and Lifecycle). Links to a Project assistant open the project page. Use Open full session to open a run as a chat. The Projects index groups Pinned, Your projects, Other projects and Archived. Pins are private to you.
+The project page opens on Chat, the assistant's conversation. Its tabs are Chat, Work (runs, outcomes, Start a project run and held work), Docs, Automations, Artifacts and Settings (Name, Desired outcome, Project runs, Slack channels, Project assistant and Lifecycle). Choose conversation switches between the assistant and the project's runs, and Project details shows the desired outcome. On a phone, tap the project title for runs and items that need you. Links to a Project assistant open the project page. Use Open full session to open a run as a chat. The Projects index groups Pinned, Your projects and Other projects; the Archived chip lists archived projects. Pins are private to you.
 
 ## Start with the decision you need
 

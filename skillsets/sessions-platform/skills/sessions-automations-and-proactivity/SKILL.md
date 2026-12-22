@@ -62,7 +62,7 @@ The instructions, the schedule or webhook settings, and optionally an agent (--a
 
 ## Can another service start Nori work?
 
-Yes. A From a webhook automation is how another service, script or alerting tool starts work: it sends an HTTP request to the automation's URL, and the request text reaches the agent as data. Admins and agents script everything else with the nori-sessions CLI.
+Yes. Nori has no general public REST API; a From a webhook automation is how another service, script or alerting tool starts work: it sends an HTTP request to the automation's URL, and the request text reaches the agent as data. Admins and agents script everything else with the nori-sessions CLI.
 
 ## Choose the account and audience
 

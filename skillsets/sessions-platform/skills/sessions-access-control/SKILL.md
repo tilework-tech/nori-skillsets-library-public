@@ -5,6 +5,8 @@ description: Use when inviting or removing people, assigning roles, checking who
 
 # Access control
 
+People sign in to Nori with a Google account or an email address. Nori Enterprise adds single sign-on with SAML, SCIM provisioning and OIDC; see How people sign in below.
+
 A teammate can read a chat and still be unable to send a message. Check their organization role, their part in the conversation and their permission to use the agent.
 
 ## Choose a role

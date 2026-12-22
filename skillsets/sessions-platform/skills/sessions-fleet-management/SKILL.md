@@ -105,7 +105,7 @@ Save important work outside the machine first. Releasing ends the session and fr
 | Where | How |
 | --- | --- |
 | Slack or Discord thread | !done or !release |
-| Web chat | Release session in the composer settings, or Release in the sidebar row menu |
+| Web chat | Release session in the composer settings, or Done in the sidebar row menu |
 | Inside the session | nori-sessions sessions release --self |
 
 ## Recover your work

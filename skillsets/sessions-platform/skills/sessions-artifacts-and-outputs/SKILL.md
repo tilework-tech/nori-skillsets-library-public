@@ -39,7 +39,7 @@ Each person or shared agent has one role on an artifact. Nori enforces these rol
 
 Any member can create an artifact and owns what they create. Organization admins and owners have owner access on ordinary artifacts, private ones included. They also see the Usage tab.
 
-Only a signed-in Nori superadmin can enable Security in an eligible organization. Choose Security → Enable Security to provision the managed project and dashboard together. The Security tab opens the dashboard directly at `/security`. Organization admins and owners have read-only access while enabled. The preview uses synthetic data and runs no scans. Nori superadmins can choose Security settings → Disable Security below the dashboard to close access and retain the project and data. The organization's access settings remain at `/settings#security`.
+Nori can turn on Security for an organization: a managed project with a Security dashboard at /security. While it is on, organization admins and owners have read-only access to the dashboard. The organization's access settings remain at /settings#security.
 
 ## Choose who owns the report
 
@@ -64,7 +64,7 @@ For a file that exists only on the machine, ask the agent to publish it while th
 
 Artifacts in the sidebar has the tabs Mine, Shared with me and Recently deleted, plus Usage for admins. Each row shows the title, owner, version, last update and your role. A project's artifacts also appear on that project's Artifacts tab.
 
-The viewer header has Comments, a pin toggle, Ask agent, History, Full screen, Open in new tab, Share and More actions. Integrations appears when the page reads integration data. Avatars and cursors show who else is viewing.
+The viewer header has Comments, a pin toggle, Ask agent, History, Full screen, Open in new tab, Share and More actions. Integrations appears when the page reads integration data. Avatars and cursors show who else is viewing. On a phone, the viewer shows a slim top bar with the title and version, moves Share, Full screen and Open in new tab into More actions, and opens Chat and Comments in a sheet you pull up from the bottom.
 
 - Full screen covers the screen without reloading. Press Esc to exit. On iPhone Safari it fills the browser window.
 - Open in new tab opens the artifact alone at /a/<id>/full, with Back to artifact and Full screen controls.
@@ -76,7 +76,9 @@ When someone publishes while you have the artifact open, a New version available
 
 In Share, check People with access and General access. As owner, enter a member's email, choose a role and select Add. You can also give the whole organization a role.
 
-The higher of the individual and organization roles wins. Removing an individual share still leaves any organization access in place. Copy link grants no access. Only organization members can be added; you can't share outside the organization.
+The higher of the individual and organization roles wins. Removing an individual share still leaves any organization access in place. Copy link grants no access. Only organization members can be added by email.
+
+Can I share an artifact outside my organization? Yes, with a read-only public link once an admin turns on public sharing. In Share → Public link, an admin chooses Enable for organization; then the owner chooses Create public link and copies it. Anyone with the link can view the current version, and the link updates when a new version is published. Public viewers can't comment or use the store or integrations. Reset link replaces the address and Turn off ends public access.
 
 If you open an artifact that isn't shared with you, you see Artifact not available with Request access. The owner gets a notification that opens the sharing settings. Nori answers the same way whether or not the artifact exists.
 
@@ -103,7 +105,7 @@ Preview a previous version before choosing Restore to change what everyone sees.
 
 ## Artifact chats
 
-Chats started from an artifact have the type Artifact and open in the right panel beside it. The open chat is in the page address (?chat=). While an artifact is open, the sidebar lists only its chats: the one that made it, every chat started from it, and every chat that published a version. Elsewhere these chats are hidden by default and don't count as unread; add Artifact under the sidebar's Type filter to see them. Drag the side panel's left edge to resize it; double-click to reset.
+Chats started from an artifact have the type Artifact and open in the right panel beside it. The open chat is in the page address (?chat=). While an artifact is open, the sidebar lists only its chats: the one that made it, every chat started from it, and every chat that published a version. Elsewhere these chats are hidden by default and don't count as unread; turn on Artifacts in the sidebar's Show filter to see them. Drag the side panel's left edge to resize it; double-click to reset.
 
 ## Publish from a session terminal
 
@@ -222,4 +224,4 @@ Prefix each with nori-sessions artifacts. Run nori-sessions artifacts --help for
 - "This artifact did not start." The page didn't connect within 10 seconds. Check the preview for Content-Security-Policy errors and make every URL in the bundle relative.
 - store_not_enabled. Run artifacts update <id> --store or add a store section to the manifest.
 - human_required. Stop. A signed-in person must send the request, or check the project creator's access for a coordinator.
-- Can't find a chat about an artifact. Open the artifact, or add Artifact under the sidebar's Type filter.
+- Can't find a chat about an artifact. Open the artifact, or turn on Artifacts in the sidebar's Show filter.
