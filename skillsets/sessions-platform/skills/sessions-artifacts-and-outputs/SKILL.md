@@ -39,7 +39,7 @@ Each person or shared agent has one role on an artifact. Nori enforces these rol
 
 Any member can create an artifact and owns what they create. Organization admins and owners have owner access on ordinary artifacts, private ones included. They also see the Usage tab.
 
-On eligible deployments, a human admin can choose Security → Enable Security to create a Nori-managed project and its dashboard together. Choose Open dashboard to view synthetic data. The preview runs no scans. Admins have read-only access to this dashboard. Disable closes dashboard access and keeps the project and data for re-enabling.
+Only a signed-in Nori superadmin can enable Security in an eligible organization. Choose Security → Enable Security to provision the managed project and dashboard together. The Security tab opens the dashboard directly at `/security`. Organization admins and owners have read-only access while enabled. The preview uses synthetic data and runs no scans. Nori superadmins can choose Security settings → Disable Security below the dashboard to close access and retain the project and data. The organization's access settings remain at `/settings#security`.
 
 ## Choose who owns the report
 
