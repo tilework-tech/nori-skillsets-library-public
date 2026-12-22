@@ -1,8 +1,0 @@
-version: 1
-agents:
-  bug-responder:
-    name: Bug responder
-    description: Reproduce bugs, identify the cause, test a focused fix and open a pull request when appropriate.
-    verbosity: Concise
-    # Include the approved repository and diagnostic connections for this team.
-    integrations: [slack, "github:ACCOUNT_ID"]
