@@ -189,7 +189,7 @@ Even Blank can retain organization GitHub access that the builder doesn't show. 
 | Automations | Run with → Custom agent |
 | Projects | Project assistant in New project |
 
-In a released Slack thread, explicitly selecting another agent can resume the same conversation with that agent's access. Slack mention pending on the Agents page means Slack blocked the user group. Allow user group creation in Slack, then run nori-sessions custom-agents sync. +handle works either way.
+In a released Slack thread, explicitly selecting another agent can resume the same conversation with that agent's access. Slack mention pending on the Agents page means Slack blocked the user group. The organization default answers the Slack app's own mention instead. Allow user group creation in Slack, then run nori-sessions custom-agents sync. +handle works either way.
 
 | Command | What it does |
 |---|---|
@@ -199,7 +199,7 @@ In a released Slack thread, explicitly selecting another agent can resume the sa
 | nori-sessions custom-agents set | Replace all agents from JSON. Omitted handles are deleted |
 | nori-sessions access restrict / grants add --agent <h> | Restrict an agent and grant use |
 
-Removing an agent stops it at once and disables its Slack user group. Existing threads keep running. Reassign its automations before you delete it, and lift a restriction first.
+Removing an agent stops it at once and disables its Slack user group. If Slack refuses, the old @handle keeps pinging and appears under Pending Slack cleanup on the Agents page; a Slack admin can widen Create and edit user groups in Slack permissions (Account types), or disable the group by hand in Slack. Existing threads keep running. Reassign its automations before you delete it, and lift a restriction first.
 
 Review access before choosing Make org default. The default agent must be unrestricted and inherits organization connections while it's the default. Changing the default leaves existing conversations with their chosen agent.
 
