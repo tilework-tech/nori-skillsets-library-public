@@ -118,12 +118,14 @@ Built-in default models, used until the org picks one on the card:
 
 Pi, OpenCode and API key connections use the connection's default model. Once a provider is connected, its default is saved, so later changes to Nori's built-in defaults don't move it. Nori validates models against each harness's catalog. The account or plan can still limit what runs.
 
+ChatGPT Free and Go plans can run only GPT-6 Luna in Codex. On those accounts Nori offers only GPT-6 Luna and runs it whatever model the org default or agent names, and an org whose default ChatGPT account is Free or Go doesn't save a Codex default, so upgrading the plan moves new sessions to GPT-6.2 Sol.
+
 Admins set Default thinking per harness under Integrations → Harnesses, with overrides per provider or model. A model override wins over a provider override, which wins over the harness default.
 
 | Harness | Levels |
 |---|---|
 | Claude Code | Low, Medium, High, Extra high, Maximum |
-| Codex | Low, Medium, High, Extra high, Maximum, Ultra (not for Luna models) |
+| Codex | Low, Medium, High, Extra high, Maximum, Ultra (not for GPT-6 Luna) |
 | Pi | Off, Minimal, Low, Medium, High, Extra high |
 | OpenCode | None, Minimal, Low, Medium, High, Extra high, Maximum |
 | Cursor | Pick a thinking-capable model variant |
