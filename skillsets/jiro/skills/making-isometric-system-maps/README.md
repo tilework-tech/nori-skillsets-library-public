@@ -1,0 +1,65 @@
+# Isometric system maps
+
+This package contains the authoring workflow in [SKILL.md](SKILL.md) and the approved
+[starter](assets/starter/): the page, map data, renderer, geometry and its existing
+test file, styles, and bundled fonts. Agents copy the starter into a consuming
+project and edit the copy.
+
+The default [map data](assets/starter/data.js) follows a simplified SQLite
+`SELECT`: compile SQL, run bytecode, read uncached pages, and return a result row
+to the caller. It is grounded in
+[pinned SQLite source](https://github.com/sqlite/sqlite/tree/d92acf1afe6dbd4c8aec9aa9513a518f690c2acf);
+source paths in the map are relative to that repository. It is not a complete
+transaction or WAL model.
+
+The page's font link is local; font notices are included in
+[fonts.css](assets/starter/fonts.css). See [NOTICE](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/NOTICE).
+
+## Kubernetes gallery
+
+A Deployment and selector-based ClusterIP Service, organized around shared API
+objects. Controllers, the scheduler, and kubelets independently watch state and
+write updates through kube-apiserver. Proxies watch API state and reconcile local
+forwarding rules. Control-plane,
+controller-manager, worker-node, and per-node dataplane boundaries separate
+logical objects, executing code, and packet forwarding.
+
+The networking example uses Linux kube-proxy/iptables: proxies program local
+rules; packets do not pass through the proxy process. See the
+[source notes and reproduction steps](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/README.md) for the
+pinned Kubernetes evidence, edge vocabulary, and limits of this mixed code/runtime
+view.
+
+The gallery files live in the [source repository](https://github.com/CSRessel/skills/tree/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes) and are not shipped with this package. Click any screenshot to view the original.
+
+| Moment | Desktop | Mobile |
+| --- | --- | --- |
+| **Overview**<br>The entire map. | [<img src="https://raw.githubusercontent.com/CSRessel/skills/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/desktop-overview.png" alt="Desktop overview of the Kubernetes system map in the paper theme" width="640">](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/desktop-overview.png) | [<img src="https://raw.githubusercontent.com/CSRessel/skills/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/mobile-overview.png" alt="Mobile overview of the Kubernetes system map, including the stacked explainer" width="180">](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/mobile-overview.png) |
+| **Selection**<br>kube-apiserver and all its incident relationships. | [<img src="https://raw.githubusercontent.com/CSRessel/skills/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/desktop-selected.png" alt="Desktop map with kube-apiserver selected and its incident relationships highlighted" width="640">](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/desktop-selected.png) | [<img src="https://raw.githubusercontent.com/CSRessel/skills/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/mobile-selected.png" alt="Mobile map with kube-apiserver selected and its explanation below" width="180">](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/mobile-selected.png) |
+| **Flow trace**<br>External CNI plugin → node dataplane B, with automatic zoom and an explainer. | [<img src="https://raw.githubusercontent.com/CSRessel/skills/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/desktop-flow.png" alt="Desktop Kubernetes flow trace at step 12 of 24: external CNI plugin configures node dataplane B, with automatic zoom and an explainer" width="640">](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/desktop-flow.png) | [<img src="https://raw.githubusercontent.com/CSRessel/skills/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/mobile-flow.png" alt="Mobile Kubernetes flow trace at step 12 of 24: external CNI plugin configures node dataplane B, with automatic zoom and the explainer below" width="180">](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/mobile-flow.png) |
+
+Real, unretouched browser captures in the paper theme. Desktop uses a
+1600 × 1000 viewport; mobile uses 430 × 932 touch emulation. Both use device
+pixel ratio 2. Mobile captures include the full page so the stacked explainer
+remains visible.
+
+The example uses the [starter](assets/starter/) with replacement
+[map data](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/data.js) and a small
+[example-only stylesheet](https://github.com/CSRessel/skills/blob/9e64396f0c52ccdcb169efc07e0d900385303ae7/making-isometric-system-maps/screenshots/kubernetes/example.css) for the edge
+vocabulary, legend, and index legibility. The core starter files remain unchanged.
+No package installation or build is needed.
+
+## Validation status
+
+Independent source audits informed the shared-state example, including ownership,
+Pod binding, node execution, readiness feedback, and Service forwarding. Browser
+checks validated selection, flow tracing, camera controls, and desktop/mobile
+touch interactions. These are not live-cluster tests or a complete model of
+Kubernetes.
+
+This is evidence from one revised example, not a new blind test or broad
+validation of the workflow.
+Spatial-judgment guidance remains outside the starter's current contract.
+
+TODO: Future optional customization or features may use progressively disclosed
+supporting Markdown files; none are included now.
