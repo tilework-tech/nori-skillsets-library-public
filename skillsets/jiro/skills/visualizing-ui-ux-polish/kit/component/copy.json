@@ -1,0 +1,45 @@
+{
+  "short": [
+    {
+      "id": "s-grouping",
+      "eyebrow": "Grouping",
+      "label": "separate boxes become grouped rows"
+    },
+    {
+      "id": "s-type",
+      "eyebrow": "Type",
+      "label": "one heading style, calmer weight"
+    },
+    {
+      "id": "s-copy",
+      "eyebrow": "Copy",
+      "label": "shorter copy, one line each"
+    },
+    {
+      "id": "s-switches",
+      "eyebrow": "Switches",
+      "label": "badge + button become one switch",
+      "callouts": {
+        "state": "on and off at a glance"
+      }
+    },
+    {
+      "id": "s-rows",
+      "eyebrow": "Rows",
+      "label": "tap anywhere on the row"
+    },
+    {
+      "id": "s-count",
+      "eyebrow": "Count",
+      "label": "big counts cap at 99+"
+    },
+    {
+      "id": "s-keyboard",
+      "eyebrow": "Keyboard",
+      "label": "a focus ring you can see"
+    }
+  ],
+  "payoff": {
+    "dark": "and in dark"
+  }
+}

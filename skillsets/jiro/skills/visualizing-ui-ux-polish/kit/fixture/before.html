@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- The example component before its polish pass: a notification preferences
+     card for a fictional app. Static, no backend, fake data. ?theme=light|dark -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notification preferences (before)</title>
+    <script>
+      document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') ?? 'light';
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 40px 0; box-sizing: border-box; background: #eceef2; }
+      [data-theme="dark"] body { background: #0d0e0e; }
+
+      .prefs {
+        --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #e1e4e8;
+        --chip-on: #dcfce7; --chip-on-fg: #166534; --chip-off: #eef0f3; --alert: #e5484d;
+        box-sizing: border-box; width: 400px; height: 690px; display: flex; flex-direction: column;
+        background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+        font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+      }
+      [data-theme="dark"] .prefs {
+        --bg: #16181d; --fg: #e6e8eb; --muted: #9aa1ad; --line: #2b2f37;
+        --chip-on: #12341f; --chip-on-fg: #6ee7a0; --chip-off: #23262d; --alert: #e5484d;
+      }
+      .head { padding: 20px 20px 4px; }
+      .title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+      .intro { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+      .main { padding: 0 20px; }
+      .section-title { margin: 18px 0 10px; font-size: 16px; font-weight: 600; }
+      .setting { display: flex; align-items: flex-start; gap: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 8px; }
+      .setting-text { flex: 1; min-width: 0; }
+      .setting-title { display: flex; align-items: center; gap: 6px; }
+      .setting-name { font-size: 14px; font-weight: 600; }
+      .setting-desc { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+      .count { padding: 1px 6px; border-radius: 999px; background: var(--alert); color: #fff; font-size: 11px; font-weight: 600; line-height: 16px; }
+      .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+      .badge { padding: 2px 6px; border-radius: 4px; background: var(--chip-on); color: var(--chip-on-fg); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+      .badge.off { background: var(--chip-off); color: var(--muted); }
+      .btn { padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; font-size: 12px; cursor: pointer; }
+      .btn:focus { outline: none; }
+      .foot { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <section class="prefs" aria-labelledby="prefs-title">
+      <header class="head">
+        <h2 class="title" id="prefs-title">Notification preferences</h2>
+        <p class="intro">Configure how and when you would like to receive notifications from the application on all of your devices.</p>
+      </header>
+      <div class="main">
+        <h3 class="section-title">Email</h3>
+        <div class="setting" data-id="digest">
+          <div class="setting-text">
+            <div class="setting-title"><span class="setting-name">Daily digest</span></div>
+            <p class="setting-desc">Receive a summary email of all of the activity that happened in your workspace during the previous day.</p>
+          </div>
+          <div class="actions"><span class="badge">ON</span><button class="btn" type="button">Turn off</button></div>
+        </div>
+        <div class="setting" data-id="mentions">
+          <div class="setting-text">
+            <div class="setting-title"><span class="setting-name">Mentions</span><span class="count">1284</span></div>
+            <p class="setting-desc">Get an email whenever somebody mentions you by name in a comment or in a reply to one of your threads.</p>
+          </div>
+          <div class="actions"><span class="badge">ON</span><button class="btn" type="button">Turn off</button></div>
+        </div>
+        <div class="setting" data-id="news">
+          <div class="setting-text">
+            <div class="setting-title"><span class="setting-name">Product news</span></div>
+            <p class="setting-desc">Occasional emails about new features, improvements, and other announcements that we think you might find useful.</p>
+          </div>
+          <div class="actions"><span class="badge off">OFF</span><button class="btn" type="button">Turn on</button></div>
+        </div>
+        <h3 class="section-title">Push</h3>
+        <div class="setting" data-id="direct">
+          <div class="setting-text">
+            <div class="setting-title"><span class="setting-name">Direct messages</span></div>
+            <p class="setting-desc">Show a notification on this device when someone sends you a direct message, even when the app is closed.</p>
+          </div>
+          <div class="actions"><span class="badge">ON</span><button class="btn" type="button">Turn off</button></div>
+        </div>
+      </div>
+      <footer class="foot">Notifications will be sent to ada@example.test</footer>
+    </section>
+    <script>
+      for (const setting of document.querySelectorAll('.setting')) {
+        const badge = setting.querySelector('.badge');
+        const button = setting.querySelector('.btn');
+        button.addEventListener('click', () => {
+          const on = badge.classList.toggle('off') === false;
+          badge.textContent = on ? 'ON' : 'OFF';
+          button.textContent = on ? 'Turn off' : 'Turn on';
+        });
+      }
+    </script>
+  </body>
+</html>

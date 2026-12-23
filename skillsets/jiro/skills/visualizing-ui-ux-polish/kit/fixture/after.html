@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- The example component after its polish pass. Same data as before.html.
+     Static, no backend, fake data. ?theme=light|dark -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notification preferences (after)</title>
+    <script>
+      document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') ?? 'light';
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 40px 0; box-sizing: border-box; background: #eceef2; }
+      [data-theme="dark"] body { background: #0d0e0e; }
+
+      .prefs {
+        --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #e1e4e8;
+        --accent: #2563eb; --track: #d0d5dc; --thumb: #ffffff; --alert: #e5484d;
+        box-sizing: border-box; width: 400px; height: 690px; display: flex; flex-direction: column;
+        background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+        font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+      }
+      [data-theme="dark"] .prefs {
+        --bg: #16181d; --fg: #e6e8eb; --muted: #9aa1ad; --line: #2b2f37;
+        --accent: #5b8def; --track: #3a3f49; --thumb: #f4f5f7; --alert: #e5484d;
+      }
+      .head { padding: 20px 20px 4px; }
+      .title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+      .intro { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+      .main { padding: 0 20px; }
+      .section-title { margin: 20px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+      .group { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 12px 14px; cursor: pointer; }
+      .row + .row { border-top: 1px solid var(--line); }
+      .row-text { flex: 1; min-width: 0; }
+      .row-title { display: flex; align-items: center; gap: 6px; }
+      .row-name { font-size: 14px; font-weight: 500; }
+      .row-desc { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+      .count { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--alert); color: #fff; font-size: 11px; font-weight: 600; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+      .switch { flex-shrink: 0; width: 36px; height: 20px; padding: 2px; border: 0; border-radius: 999px; background: var(--track); cursor: pointer; }
+      .switch.on { background: var(--accent); }
+      .thumb { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--thumb); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.15s ease; }
+      .switch.on .thumb { transform: translateX(16px); }
+      .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .foot { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <section class="prefs" aria-labelledby="prefs-title">
+      <header class="head">
+        <h2 class="title" id="prefs-title">Notifications</h2>
+        <p class="intro">Choose what reaches you, and where.</p>
+      </header>
+      <div class="main">
+        <h3 class="section-title">Email</h3>
+        <div class="group">
+          <label class="row" data-id="digest">
+            <span class="row-text">
+              <span class="row-title"><span class="row-name">Daily digest</span></span>
+              <span class="row-desc">Yesterday's activity in one email.</span>
+            </span>
+            <button class="switch on" type="button" role="switch" aria-checked="true"><span class="thumb"></span></button>
+          </label>
+          <label class="row" data-id="mentions">
+            <span class="row-text">
+              <span class="row-title"><span class="row-name">Mentions</span><span class="count">99+</span></span>
+              <span class="row-desc">When someone mentions you.</span>
+            </span>
+            <button class="switch on" type="button" role="switch" aria-checked="true"><span class="thumb"></span></button>
+          </label>
+          <label class="row" data-id="news">
+            <span class="row-text">
+              <span class="row-title"><span class="row-name">Product news</span></span>
+              <span class="row-desc">New features, a few times a year.</span>
+            </span>
+            <button class="switch" type="button" role="switch" aria-checked="false"><span class="thumb"></span></button>
+          </label>
+        </div>
+        <h3 class="section-title">Push</h3>
+        <div class="group">
+          <label class="row" data-id="direct">
+            <span class="row-text">
+              <span class="row-title"><span class="row-name">Direct messages</span></span>
+              <span class="row-desc">On this device, even when closed.</span>
+            </span>
+            <button class="switch on" type="button" role="switch" aria-checked="true"><span class="thumb"></span></button>
+          </label>
+        </div>
+      </div>
+      <footer class="foot">Notifications will be sent to ada@example.test</footer>
+    </section>
+    <script>
+      for (const button of document.querySelectorAll('.switch')) {
+        button.addEventListener('click', () => {
+          const on = button.classList.toggle('on');
+          button.setAttribute('aria-checked', String(on));
+        });
+      }
+    </script>
+  </body>
+</html>

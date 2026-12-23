@@ -1,0 +1,24 @@
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+body { background: var(--stage); font-family: 'Inter', system-ui, sans-serif; }
+:root { --stage: #eceef2; --ink: #d92d20; --quiet: #6b7280; }
+
+#frame { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--stage); }
+
+#caption { position: absolute; left: 60px; top: 0; width: 960px; height: 330px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 34px; box-sizing: border-box; text-align: center; }
+#eyebrow { font-size: 26px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--quiet); margin-bottom: 18px; }
+#label { font-size: 58px; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); max-width: 900px; text-wrap: balance; }
+
+#area { position: absolute; left: 0; top: 330px; width: 1080px; height: 1590px; overflow: hidden; }
+#area::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: linear-gradient(var(--stage), transparent); pointer-events: none; }
+#camera { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#component { position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 18px 50px rgba(15, 23, 42, 0.14); }
+#overlay { position: absolute; left: 0; top: 0; width: 1080px; height: 1590px; overflow: visible; pointer-events: none; }
+#keycap { position: absolute; left: 18px; top: 640px; width: 126px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #1b1d21; color: #f4f5f7; font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 500; box-shadow: 0 8px 0 #000, 0 14px 28px rgba(0, 0, 0, 0.25); }
+
+/* Where states are mounted for measuring. The transform makes a component's
+   own position: fixed resolve against this box instead of the page. */
+#measure { position: absolute; left: -4000px; top: 0; transform: translateZ(0); overflow: hidden; }
+#measure *, #measure *::before, #measure *::after { transition: none !important; animation: none !important; }
+
+.mm-view, .mm-region { position: absolute; inset: 0; }
+.mm-layer { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
