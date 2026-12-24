@@ -62,7 +62,7 @@ For a file that exists only on the machine, ask the agent to publish it while th
 
 ## Find and open artifacts
 
-Artifacts in the sidebar has the tabs Mine, Shared with me and Recently deleted, plus Usage for admins. Each row shows the title, owner, version, last update and your role. A project's artifacts also appear on that project's Artifacts tab.
+Artifacts in the sidebar has the tabs Mine, Shared with me and Recently deleted, plus Usage for admins. Each row shows the title, owner, version, last update and your role. To find an artifact, type part of its title, description or owner in Search artifacts beside the tabs. Search covers the tab you have open and doesn't look inside artifacts. A project's artifacts also appear on that project's Artifacts tab.
 
 The viewer header has Comments, a pin toggle, Ask agent, History, Full screen, Open in new tab, Share and More actions. Integrations appears when the page reads integration data. Avatars and cursors show who else is viewing. On a phone, the viewer shows a slim top bar with the title and version, moves Share, Full screen and Open in new tab into More actions, and opens Chat and Comments in a sheet you pull up from the bottom.
 
