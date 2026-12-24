@@ -37,7 +37,7 @@ Each person or shared agent has one role on an artifact. Nori enforces these rol
 | Editor | Also publish versions, restore or roll back, pull the source, use Ask agent and Send to agent |
 | Owner | Also share, transfer ownership and delete |
 
-Any member can create an artifact and owns what they create. Organization admins and owners have owner access on ordinary artifacts, private ones included. They also see the Usage tab.
+Any member can create an artifact and owns what they create. Organization admins and owners have owner access on ordinary artifacts, private ones included. They also see the All and Usage tabs.
 
 Nori can turn on Security for an organization: a managed project with a Security dashboard at /security. While it is on, organization admins and owners have read-only access to the dashboard. The organization's access settings remain at /settings#security.
 
@@ -49,7 +49,7 @@ Suppose you want a table of launch blockers with a build link and owner for each
 - Ask an agent in a shared chat and you own the new artifact, even if someone else started the chat. Nori gives other chat contributors in the organization editor access at creation. Publishing another version won't add them back if removed.
 - Ask a project coordinator and the project creator owns the new artifact. Nori doesn't automatically add chat contributors. Project access alone gives no access to the artifact.
 
-In an ordinary conversation the agent acts as whoever sent the current message, even in a Slack thread someone else started. That person must be an active member, owns what the agent creates, and must be an editor to publish a new version. A project coordinator acts as the project creator, who must have edit access for updates. An automation run acts as the agent running it — its custom agent (agent:<id>) or the organization's default agent (agent:default) — so automations can own artifacts they create or update artifacts shared with that agent as an editor. Agents never inherit an admin's automatic owner access.
+In an ordinary conversation the agent acts as whoever sent the current message, even in a Slack thread someone else started. That person must be an active member, owns what the agent creates, and must be an editor to publish a new version. A project coordinator acts as the project creator, who must have edit access for updates. An automation run acts as the agent running it — its custom agent (agent:<id>) or the organization's default agent (agent:default) — so automations can own artifacts they create or update artifacts shared with that agent as an editor. Agents never inherit an admin's automatic owner access by default; a session machine gets admin access to artifacts only during an approved !admin window (except on live store streams, and never on an automation turn).
 
 Interactive turns without a signed-in person (such as an unlinked Discord turn) get human_required and stop. Only a signed-in person can start an agent for an artifact, request access or allow integrations.
 
@@ -62,7 +62,7 @@ For a file that exists only on the machine, ask the agent to publish it while th
 
 ## Find and open artifacts
 
-Artifacts in the sidebar has the tabs Mine, Shared with me and Recently deleted, plus Usage for admins. Each row shows the title, owner, version, last update and your role. To find an artifact, type part of its title, description or owner in Search artifacts beside the tabs. Search covers the tab you have open and doesn't look inside artifacts. A project's artifacts also appear on that project's Artifacts tab.
+Artifacts in the sidebar has the tabs Mine, Shared with me and Recently deleted, plus All and Usage for admins. Each row shows the title, owner, version, last update and your role (omitted on All). To find an artifact, type part of its title, description or owner in Search artifacts beside the tabs. Search covers the tab you have open and doesn't look inside artifacts. A project's artifacts also appear on that project's Artifacts tab.
 
 The viewer header has Comments, a pin toggle, Ask agent, History, Full screen, Open in new tab, Share and More actions. Integrations appears when the page reads integration data. Avatars and cursors show who else is viewing. On a phone, the viewer shows a slim top bar with the title and version, moves Share, Full screen and Open in new tab into More actions, and opens Chat and Comments in a sheet you pull up from the bottom.
 
@@ -204,7 +204,7 @@ Prefix each with nori-sessions artifacts. Run nori-sessions artifacts --help for
 
 | Command | Does |
 |---|---|
-| list | Artifacts you own or that are shared with you |
+| list | Artifacts you own or that are shared with you (admins, and sessions in an approved !admin window, see every artifact in the org with --scope all) |
 | create --title <t> [--project <id>] [--store] | Create an empty artifact |
 | update <id> [--title] [--description] [--project <id> \| --no-project] [--store] | Change details |
 | publish <id> (--dir <dir> \| --file <file>) --note <text> | Publish the next version |
