@@ -176,6 +176,10 @@ In other setups, personal connections can follow the person who started the conv
 
 For tools connected through the Model Context Protocol (MCP) or a managed command line, Share lets you give a personal connection to selected agents. Everyone who can use those agents can use the account, including people given access later. Move to org lets everyone in the organization use it through the default agent. It removes your personal copy and its agent assignments.
 
+## Pair Nori TV
+
+If your organization offers Nori TV, connect it through **MCPs** in Integrations. In a private web chat, give the agent the one-time code shown by the TV and the name you want the TV to display for the connection. An org administrator can pair with an organization connection. Its TV Settings entry shows the organization and the person who paired it. A personal connection carries the owner's attribution. Already-paired TVs keep their existing Links. To replace an anonymous Link with an attributed one, pair again with a fresh TV code and remove the old Link on the TV when you are ready.
+
 ## Give access for one conversation
 
 If the connection appears under Can request, ask the agent to request it by name and explain why it needs access. Never paste a password, key or token into chat.
