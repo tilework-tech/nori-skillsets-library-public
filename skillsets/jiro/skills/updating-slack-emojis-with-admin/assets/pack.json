@@ -1,9 +1,0 @@
-{
-  "name": "jiro-open-outline",
-  "sourceRepository": "tilework-tech/nori-monorepo",
-  "sourceCommit": "e9fece39f5b4291aae858f58e9cca03ae232a436",
-  "sourcePath": "docs/design/jiro/exports/emoji",
-  "archive": "jiro-emoji.zip",
-  "sha256": "3231bc82bedfcf867c21549944fb26632080640d9dd33ff420e1633914c2e143",
-  "emojiCount": 30
-}
