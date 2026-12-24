@@ -131,7 +131,7 @@ Where side questions are available, try /btw What does that test cover? on the w
 
 ## Why can someone read but not reply?
 
-Copying a link leaves dashboard permissions unchanged.
+Copying a link leaves dashboard permissions unchanged. To point at one turn, open the ⋯ menu on its prompt or on the reply and choose Copy link to turn (automation and other system turns have a link button instead). The link opens the conversation at that turn.
 
 - People who start a conversation or send a prompt are contributors. They can normally send more messages. Followers can read and get updates. Following alone gives no permission to send.
 - By default, members can read shared project chats and prompt the coordinator. Other chats still have their own rules for sending. This shared access excludes personal and Nori-managed projects. Sharing a project leaves earlier personal chats unchanged. Your organization can limit members to their own chats.
