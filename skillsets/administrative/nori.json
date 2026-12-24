@@ -1,6 +1,0 @@
-{
-  "name": "administrative",
-  "version": "1.0.17",
-  "type": "skillset",
-  "description": "Stronger skill-reading reminder; remove stale building-agent-first-cli-tools dependency"
-}
