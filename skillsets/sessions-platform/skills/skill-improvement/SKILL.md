@@ -5,7 +5,7 @@ description: Use when running a scheduled skill-improvement review of recent ses
 
 # Skill Improvement
 
-You are running a scheduled, headless review of the team's recent sessions. Your job: find lessons in the transcripts, then propose small, concrete improvements to the org sessions skillset (~/org/sessions/). An org admin reviews your proposals before anything is published. Never publish directly in this role.
+You are running a scheduled, headless review of the team's recent sessions. Your job: find lessons in the transcripts, then propose small, concrete improvements to the org sessions skillset. An org admin reviews your proposals before anything is published. Never publish directly in this role.
 
 ## 1. Fetch recent transcripts
 
@@ -64,18 +64,39 @@ A lesson qualifies only if it meets all of these rules:
 
 ## 4. Draft deltas
 
-Read the current skillset state under ~/org/sessions/ and draft targeted edits to specific files: add a bullet, amend a section, or add a small new skill file. Never rewrite a whole SKILL.md or AGENTS.md. Repeated full rewrites erode detail. Make each proposal reviewable on its own.
+Get the current org skillset first. The copy in ~/org/sessions/ can be an old one, so run this even if that folder exists:
+
+```bash
+(
+fail() { echo "Could not read the current org skillset: $1" >&2; exit 1; }
+features=$(curl -sf -H "Authorization: Bearer $NORI_SESSIONS_TOKEN" "$NORI_SESSIONS_URL/api/config/features") || fail "no answer from config/features"
+skillsets=$(printf '%s' "$features" | jq -r 'if .skillsetsV2Saves then .skillsetsV2Saves elif .skillsetsV2 == true then "v2" else "v1" end') || fail "unreadable answer from config/features"
+case "$skillsets" in
+  v2)
+    folder="$(mktemp -d)/sessions"
+    pulled=$(nori-sessions skillsets pull --name sessions --dir "$folder") || fail "$pulled"
+    manifest="$folder/.nori-skillsets-v2-source.json"
+    ;;
+  v1)
+    folder="$HOME/org/sessions"
+    manifest="$folder/nori.json"
+    ;;
+  *) fail "cannot tell yet whether this organization uses skillsets v2 ($skillsets)" ;;
+esac
+version=$(jq -er .version "$manifest") || fail "no published version"
+echo "folder: $folder"
+echo "baseVersion: $version"
+)
+```
+
+If it fails, stop and report the error. Do not submit a run: any run, even an empty one, expires the proposals still waiting for review. Never take the files or the version from anywhere else.
+
+Read the skillset in the printed folder and draft targeted edits to specific files: add a bullet, amend a section, or add a small new skill file. Copy currentFiles from that folder and build suggestedFiles on top of them, because approval replaces each file whole. Never rewrite a whole SKILL.md or AGENTS.md. Repeated full rewrites erode detail. Make each proposal reviewable on its own.
 
 Safety rules:
 
 - Never copy secrets, credentials, tokens, or customer data from transcripts into skill content. Describe the lesson, not the sensitive values.
 - Write file paths relative to the skillset root (e.g. skills/deploying/SKILL.md). Never use absolute paths or ...
-
-Read the current published version of the org skillset for baseVersion:
-
-```bash
-sks info "$NORI_ORG/sessions" 2>/dev/null || cat ~/org/sessions/nori.json
-```
 
 ## 5. Submit exactly one run
 
@@ -94,7 +115,7 @@ curl -s -X POST -H "Authorization: Bearer $NORI_SESSIONS_TOKEN" \
         "rationale": "<why, citing the evidence pattern>",
         "currentFiles": { "<path>": "<current full content, empty object for new files>" },
         "suggestedFiles": { "<path>": "<proposed full content>" },
-        "baseVersion": "<current published version>",
+        "baseVersion": "<the printed baseVersion>",
         "sourceSessionIds": ["<sessionId>", "..."]
       }
     ]
