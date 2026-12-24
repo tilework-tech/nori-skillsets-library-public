@@ -69,7 +69,11 @@ Get the current org skillset first. The copy in ~/org/sessions/ can be an old on
 ```bash
 (
 fail() { echo "Could not read the current org skillset: $1" >&2; exit 1; }
-features=$(curl -sf -H "Authorization: Bearer $NORI_SESSIONS_TOKEN" "$NORI_SESSIONS_URL/api/config/features") || fail "no answer from config/features"
+features=$(curl -s --fail-with-body -H "Authorization: Bearer $NORI_SESSIONS_TOKEN" "$NORI_SESSIONS_URL/api/config/features") || case "$features" in
+  # The server predates this check, so it also predates skillsets v2.
+  *"Cannot GET "*/api/config/features*) features='{}' ;;
+  *) fail "no answer from config/features" ;;
+esac
 skillsets=$(printf '%s' "$features" | jq -r 'if .skillsetsV2Saves then .skillsetsV2Saves elif .skillsetsV2 == true then "v2" else "v1" end') || fail "unreadable answer from config/features"
 case "$skillsets" in
   v2)

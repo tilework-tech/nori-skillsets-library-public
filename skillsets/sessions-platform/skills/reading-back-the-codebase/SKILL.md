@@ -115,6 +115,9 @@ Before every save, refresh your copy of the organization's instructions; another
 fail() { echo "Refresh failed: $1" >&2; exit 1; }
 dir="$HOME/org/sessions"
 profile="$HOME/.nori/profiles/$NORI_ORG/sessions"
+# This shell's token expires after an hour. Nori keeps the current one here.
+auth="$HOME/.nori/env.d/broker-auth.sh"
+[ ! -r "$auth" ] || . "$auth"
 features=$(curl -sf -H "Authorization: Bearer $NORI_SESSIONS_TOKEN" "${NORI_SESSIONS_URL%/}/api/config/features") || fail "no answer from config/features"
 version=$(printf '%s' "$features" | jq -er 'if .skillsetsV2Saves then .skillsetsV2Saves elif .skillsetsV2 == true then "v2" else "v1" end') || fail "unreadable answer from config/features"
 mkdir -p "$HOME/org" && work=$(mktemp -d "$HOME/org/.sessions-refresh.XXXXXX") || fail "could not create a staging folder"
