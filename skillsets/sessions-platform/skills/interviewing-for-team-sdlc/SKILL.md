@@ -145,15 +145,40 @@ Save each correction the same way. If they ask you to drop something, remove it.
 Bring your copy of the organization's instructions up to date first. Another conversation may have saved to them since this machine started. Run this before any edit in this conversation. It replaces ~/org/sessions with the latest published version.
 
 ```bash
+(
+fail() { echo "Refresh failed: $1" >&2; exit 1; }
+dir="$HOME/org/sessions"
 profile="$HOME/.nori/profiles/$NORI_ORG/sessions"
-[ ! -L "$profile" ] || rm "$profile"
-sks download "$NORI_ORG/sessions" --non-interactive
-[ -d "$profile" ] && [ ! -L "$profile" ] && rm -rf "$HOME/org/sessions" \
-  && mv "$profile" "$HOME/org/sessions" \
-  && sks link "$HOME/org/sessions" --name "$NORI_ORG/sessions"
+features=$(curl -sf -H "Authorization: Bearer $NORI_SESSIONS_TOKEN" "${NORI_SESSIONS_URL%/}/api/config/features") || fail "no answer from config/features"
+version=$(printf '%s' "$features" | jq -er 'if .skillsetsV2Saves then .skillsetsV2Saves elif .skillsetsV2 == true then "v2" else "v1" end') || fail "unreadable answer from config/features"
+mkdir -p "$HOME/org" && work=$(mktemp -d "$HOME/org/.sessions-refresh.XXXXXX") || fail "could not create a staging folder"
+case "$version" in
+  v2)
+    pulled=$(nori-sessions skillsets pull --name sessions --dir "$work/sessions") || fail "$pulled"
+    jq -e '.version != null' "$work/sessions/.nori-skillsets-v2-source.json" >/dev/null || fail "the organization has no saved instructions on skillsets v2"
+    ;;
+  v1)
+    [ ! -L "$profile" ] || mv "$profile" "$work/link" || fail "could not set the profile link aside"
+    if ! { sks download "$NORI_ORG/sessions" --non-interactive && [ -d "$profile" ] && mv "$profile" "$work/sessions"; }; then
+      [ ! -L "$work/link" ] || { rm -rf "$profile"; mv "$work/link" "$profile"; }
+      fail "could not download $NORI_ORG/sessions"
+    fi
+    ;;
+  *) fail "cannot tell yet whether this organization uses skillsets v2 ($version)" ;;
+esac
+[ ! -e "$dir" ] || mv "$dir" "$work/previous" || fail "could not set the old copy aside"
+if ! mv "$work/sessions" "$dir"; then
+  [ ! -e "$work/previous" ] || mv "$work/previous" "$dir"
+  fail "could not move the new copy into place"
+fi
+[ "$version" = v2 ] || sks link "$dir" --name "$NORI_ORG/sessions" || fail "could not link the new copy"
+[ ! -e "$work/previous" ] || echo "Replaced copy kept at $work/previous"
+)
 ```
 
-If any step fails, stop and say in one sentence that saving failed. Never edit a copy you could not refresh.
+If it fails, stop and say in one sentence that saving failed. Never edit a copy you could not refresh, and never fetch one another way.
+
+The replaced copy may be an old version. Use it only to reapply edits you made in this conversation and have not saved.
 
 Save repository-specific facts the team told you as one memory each:
 
@@ -175,7 +200,7 @@ Save org-wide process into ~/org/sessions/. Make targeted edits. Never rewrite e
 - Add a short "How this team ships" section to AGENTS.md with the rules every session must follow (merge path, required review, who deploys and how, what must never happen).
 - For each repeatable procedure the team described (for example "shipping a change" or "cutting a release"), add one skill under skills/<verb-ing-noun>/SKILL.md in the canonical format: frontmatter name plus a description that starts "Use when", a <required> checklist of numbered steps, and <good-example> / <bad-example> blocks where the distinction matters.
 
-Then follow the maintaining-org-skillset skill to validate and upload. After your first save, mark this conversation finished so the next onboarding conversation can start: nori-sessions triggers managed finish --key sdlc-codebase-understanding. Then carry on from where you saved. This conversation runs with admin access and needs no separate approval. If the upload is refused anyway, tell the owner in one sentence that saving needs an admin, do not retry with other credentials, and go to section 7.
+Then follow the maintaining-org-skillset skill to validate and upload. After your first save, mark this conversation finished so the next onboarding conversation can start: nori-sessions triggers managed finish --key sdlc-codebase-understanding. Then carry on from where you saved. This conversation runs with admin access and needs no separate approval. If the upload reports a stale copy, someone saved in between: refresh again, reapply your edits and upload once more. If the upload is refused anyway, tell the owner in one sentence that saving needs an admin, do not retry with other credentials, and go to section 7.
 
 ## 7. Close and release this machine
 
