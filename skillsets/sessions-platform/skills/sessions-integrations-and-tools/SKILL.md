@@ -120,7 +120,9 @@ What sessions may do. With the app's grants, sessions can push code and open pul
 | Allow admin sessions to administer GitHub repositories and the organization | Off | Repository settings, collaborators, membership, webhooks, Actions variables, environments, Pages and more |
 | Allow admin sessions to edit GitHub Actions workflows | On for new organizations | Push changes under .github/workflows/. The app also needs its Workflows permission |
 
-Signed commits. nori-git commit and nori-git publish publish commits that GitHub signs. nori-git status shows pending ones. Require signed commits on every push, in the same settings, is off by default. When on, sessions refuse to push unverified commits.
+Signed commits. nori-git commit and nori-git publish publish commits that GitHub signs. nori-git status shows pending ones. Require signed commits on every push, in the same settings, is off by default. When on, sessions refuse to push unverified commits and print the command that publishes them. A script that commits in a temporary worktree and pushes to another branch should run nori-git publish --to BRANCH in place of git push origin HEAD:refs/heads/BRANCH.
+
+Stacked branches. nori-git publish signs only the commits that are new to GitHub. Commits another branch there already holds stay as they are, signed or not, so a stacked pull request shares history with its parent. Where a GitHub branch rule requires signatures, it signs those too.
 
 Pull requests under your name. By default, sessions act as the Nori app. Where offered, an admin turns on Let members connect their GitHub account so their sessions act on GitHub as them. You then open Integrations → GitHub → Your GitHub account and approve GitHub's consent screen. Your chats and personal automations then act as you, limited to what both you and the app may do. Check with nori-sessions integrations github-user status. Without this, you can store a fine-grained token as the personal environment variable NORI_USER_GITHUB_TOKEN. GH_TOKEN is reserved.
 
