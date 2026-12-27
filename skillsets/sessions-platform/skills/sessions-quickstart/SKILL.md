@@ -13,9 +13,11 @@ Jiro is Nori's default coding agent: the name and persona your team talks to in 
 
 Pick a plan at jiro.bot (https://jiro.bot/#pricing), which opens sign-up at login.norisessions.com (https://login.norisessions.com/). Check current trial terms and prices there.
 
-1. Create an account with email and password, or with Google.
+1. Create an account with email and password. If the email is already in use, sign-in opens with the email filled in.
 2. Verify your email.
 3. Choose Start 30-day trial. No card is needed. Complete the short human check first ("Complete the human check above, then try again.").
+
+If the workspace address is taken, choose Sign in to this workspace to open it with an account that belongs to it. To create a new workspace, enter a different address and try again. If you sign in without a workspace, choose Continue signup to return to the form.
 
 | Rule | What you see |
 |---|---|
