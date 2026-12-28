@@ -24,6 +24,8 @@ Admins choose who the bot answers (Open, Guarded or Restricted) under Settings �
 
 In a DM with the bot, each person talks to their own personal agent. Shared automations can send a message or file there but can't read it. See Can an automation send or read Slack DMs? (../sessions-automations-and-proactivity/SKILL.md). Replying to one of those messages starts a chat with your personal agent.
 
+Only you can continue a conversation with your personal agent. Open your Slack DM conversation on the web, in the CLI or in a connected ACP client with the same Nori account. To continue a private web chat in Slack, use !resume in your DM with the bot. Messages and replies stay in the same conversation and appear in the linked DM. You can't move a personal chat to a channel or group DM.
+
 The bot works in Slack Connect channels too. People from the other organization are admitted by the inbound access mode and appear under Settings → Users → Outside users. Agents can't post into other Slack Connect channels outside the current conversation, even with temporary admin access.
 
 ## Connect Discord
