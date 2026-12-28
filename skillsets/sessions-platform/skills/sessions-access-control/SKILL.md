@@ -127,7 +127,7 @@ To withdraw access, choose Remove beside the email on each agent and Disallow an
 
 ## Check channel access separately
 
-Settings → Security → Channel reach governs which Slack channels the agent can use. With Public channels it has joined, starting in Slack Connect doesn't open your other public channels. Check the agent's own channel assignments, automation permissions and temporary admin access too. Everyone in the thread can see results posted there.
+Settings → Security → Channel reach governs which Slack channels the agent can use. With Public channels it has joined, starting in Slack Connect doesn't open your other public channels, but shared automations that run as a standalone session can use every channel the bot is in. Check the agent's own channel assignments, automation permissions and temporary admin access too. Everyone in the thread can see results posted there.
 
 Discord has its own Open or Members only setting. Developer requires Members only. Choose Integrations → Discord → Link my Discord account, follow the prompts and confirm the account. Even linked users can't prompt a restricted agent from Discord. Only verified admins and owners can direct admin-only threads on either service.
 
