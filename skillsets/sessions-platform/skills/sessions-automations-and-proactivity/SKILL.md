@@ -107,6 +107,19 @@ A Discord automation can't use Agent's reply, post to a DM, be personal, run wit
 
 --thread-id <id> (CLI only) runs every firing inside an existing thread of the automation's channel. If a conversation already holds that thread, the firing fails with thread_busy and isn't retried. It can't be combined with Agent's reply. A webhook can pick a thread per delivery with the channelId and threadId query parameters, but only in the configured channel and only with the secret in the X-Nori-Webhook-Secret header.
 
+### Can an automation send or read Slack DMs?
+
+Shared automations can send a new message or file to a Slack DM, but can't read DMs or reply in a DM thread. For a conversation in a DM, use a personal agent.
+
+| | Shared automation | Personal agent or automation |
+| --- | --- | --- |
+| Send a new message or file to a DM | Yes, to any full member of the workspace | Only to its owner |
+| Read a DM | No | Only its owner's DM with the bot, in a chat there |
+| Reply in a DM thread | No | Yes, in its owner's DM |
+| Post in channels | Yes, in channels the bot is in | No, but it can read public ones |
+
+Guests, people from other organizations and group DMs can't be messaged. Choosing a DM under Deliver to works only for a personal automation, so a shared one sends its DM as part of the task: name the person in the instructions. If they reply, the reply starts a chat with their own personal agent, and the automation never sees it. When Channel reach is set to Originating channel only, shared automations have no Slack access and can't send DMs.
+
 ## Check approval before relying on a schedule
 
 Members choose Submit for approval, even for personal schedules. An admin decides under Review requests, which shows New automation or Proposed changes with a field-by-field diff and Approve or Reject (CLI nori-sessions triggers approve --id <pending-change-id> and triggers reject). Awaiting approval (pending_admin_approval) means the change hasn't taken effect. An existing schedule keeps its current settings during review and shows Change awaiting approval. Admin changes take effect immediately. Run with admin access is a separate choice that can expose admin credentials.

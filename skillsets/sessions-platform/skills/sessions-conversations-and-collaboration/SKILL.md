@@ -22,6 +22,8 @@ If the workspace is already connected to another Nori organization, an admin of 
 
 Admins choose who the bot answers (Open, Guarded or Restricted) under Settings → Security → Inbound access. See access control (../sessions-access-control/SKILL.md). Settings → Security → Slack features turns DMs and group DMs, file uploads and file downloads on or off; all are on by default.
 
+In a DM with the bot, each person talks to their own personal agent. Shared automations can send a message or file there but can't read it. See Can an automation send or read Slack DMs? (../sessions-automations-and-proactivity/SKILL.md). Replying to one of those messages starts a chat with your personal agent.
+
 The bot works in Slack Connect channels too. People from the other organization are admitted by the inbound access mode and appear under Settings → Users → Outside users. Agents can't post into other Slack Connect channels outside the current conversation, even with temporary admin access.
 
 ## Connect Discord

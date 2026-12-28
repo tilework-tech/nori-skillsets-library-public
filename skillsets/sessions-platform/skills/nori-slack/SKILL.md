@@ -14,6 +14,14 @@ Check nori-sessions onboarding slack readiness for installation trouble. Follow 
 - Check Slack Connect exceptions separately from per-agent grants. Confirm the external person's verified email and the restricted agent. A grant alone does not authorize thread commands or default-agent access. Only verified admins and owners can direct admin-only threads. Treat results as visible to everyone in the thread.
 - On a timeout check the exact thread for the message or file. Stop if delivery is uncertain.
 
+## Direct messages
+
+- A shared agent or automation can send a new message or file to a full workspace member's DM, where its Slack access reaches beyond its own conversation. It can't read the DM, reply in a thread there, edit, delete or react, and it can't message guests, Slack Connect users or group DMs.
+- To send one, resolve the person with `nori-slack users.lookupByEmail --email <email>`, open the DM with `nori-slack conversations.open --users <USER_ID>`, then post to the returned channel id without `--thread-ts`. Put everything in that one message, because you can't add to its thread.
+- If the person replies, they start a chat with their own personal agent. You never see the reply, so don't ask a question that needs an answer back. For a conversation in a DM, tell the person to use their personal agent.
+- A personal agent posts only in its owner's DM. To post anywhere else, tell the owner to ask a shared agent.
+- These limits are deliberate. Don't retry a refusal or look for another route.
+
 ## Messages, links and files
 
 - nori-slack (pre-installed at ~/.local/bin/) is for Slack operations outside the automatic reply path: reading links, downloading media, uploading files, posting messages, looking up users or channel metadata. Use --help for commands.
@@ -53,7 +61,7 @@ printf '%s\n' '{"channel":"C123","thread_ts":"1700000000.000100","markdown_text"
 - For an emoji-only reply, put :emoji_name: in the normal final reply without code formatting.
 - To react instead of replying to the message you were sent, end with only <no-response emoji="EMOJI_NAME"/>. Nori adds that reaction to the message in place of its usual quiet reaction, and falls back to the quiet reaction when the workspace lacks the emoji. Prefer the workspace's custom emoji from emoji.list; otherwise pick a common one such as eyes, +1, raised_hands, tada, thinking_face, joy, fire, or heart. Use reactions.add for any other message.
 - A scoped-proxy 403 saying the method is unavailable means the scoped proxy blocked discovery before calling Slack. Slack's missing_scope response means the installation needs emoji:read. Use the managed Slack installation flow after the app's requested scopes are updated. Do not request a raw token or bypass the proxy.
-- The proxy permits reaction writes in allowed conversations. Wildcard grants can add or remove reactions in one-to-one DMs, but cannot read DM history or access group DMs.
+- The proxy permits reaction writes in allowed conversations. In a DM that is not this conversation, reactions are refused.
 
 ## Recover custom agent mentions
 
