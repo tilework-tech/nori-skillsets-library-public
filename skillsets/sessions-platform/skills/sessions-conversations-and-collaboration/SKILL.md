@@ -98,6 +98,8 @@ Channel mode makes a channel's top level one ongoing conversation with an agent 
 
 Web chat is the dashboard home page. Type to start. The + drawer holds Attach files, Commands, the skillset, Effort and Machine size. Press Ctrl+. (⌘.) or type / in an empty message to search every setting and command. Attach by drag, paste or Attach files: 25 MB per file; pastes over 4,000 characters become a file. Changing the model to another provider or account restarts the agent on the same machine with the history; files stay.
 
+When voice calls are available, open Preferences → Voice → Voice settings to choose the voice, speed and supplemental prompt for new calls. In the message box, press + and choose the waveform beside All settings, or type /voice-settings. The waveform keeps your draft.
+
 Each message's More actions menu has Edit, Regenerate and View raw prompt, plus Fork from here where forking is available. Edit and Regenerate don't undo file changes or the agent's memory. A fork starts your own new chat from that point, with the files as they were then.
 
 Pull request cards start minimized when you reopen a chat or when one reply opens 3 or more. Use the chevron to expand a card; clicking its title opens the pull request in the side panel.
