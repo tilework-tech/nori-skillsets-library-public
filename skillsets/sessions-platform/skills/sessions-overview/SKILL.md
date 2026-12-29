@@ -65,6 +65,10 @@ Use the local Nori CLI (nori) when the agent needs files on your computer, such 
 
 From a terminal, nori cloud connects to Sessions through nori-handroll. The CLI looks for it at NORI_HANDROLL_BIN if set, otherwise on your PATH. If needed, run nori-handroll login to sign in and choose your organization.
 
+With Nori CLI `1.0.0-next.12`, type `!pwd` in `nori cloud` to print the working directory on a supported dedicated machine. You need permission to prompt the conversation. If the machine cannot run the command, this CLI returns it to the prompt without running it locally. Older clients can run commands on your computer.
+
+The agent gets the command and output with your next message. Use `!!pwd` to keep both out of the agent's context. Other people following the session can still see them.
+
 ## How do I get started?
 
 You'll need access to a Nori organization and permission to use an agent with a working model connection.
