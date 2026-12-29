@@ -24,7 +24,7 @@ For outputs that belong in an artifact, agents publish directly in both 1:1 chat
 3. When a viewer or commenter asks a project coordinator for a change, the coordinator plans the change for an editor and doesn't publish on their behalf.
 4. When an automation runs on a schedule or webhook, it acts as the agent running it — either that custom agent (agent:<id>) or the organization's default agent (agent:default). Share an existing artifact with that agent as an editor so the automation can keep its store or versions up to date.
 
-Use a session preview URL only for dynamic apps and live dev servers (or as a fallback when artifact storage isn't configured).
+Use a session preview URL only for dynamic apps and live dev servers (or as a fallback when artifact storage isn't configured). Any signed-in member of your organization with the link can open a preview, but nobody outside it can, and it stops working when the machine is released. See who can open a running app (../sessions-security/SKILL.md).
 
 ## Roles
 
@@ -64,7 +64,7 @@ For a file that exists only on the machine, ask the agent to publish it while th
 
 Artifacts in the sidebar has the tabs Mine, Shared with me and Recently deleted, plus All and Usage for admins. Each row shows the title, owner, version, last update and your role (omitted on All). To find an artifact, type part of its title, description or owner in Search artifacts beside the tabs. Search covers the tab you have open and doesn't look inside artifacts. A project's artifacts also appear on that project's Artifacts tab.
 
-The viewer header has Comments, a pin toggle, Ask agent, History, Full screen, Open in new tab, Share and More actions. Integrations appears when the page reads integration data. Avatars and cursors show who else is viewing. On a phone, the viewer shows a slim top bar with the title and version, moves Share, Full screen and Open in new tab into More actions, and opens Chat and Comments in a sheet you pull up from the bottom.
+The viewer header has Comments, a pin toggle, Ask agent, History, Full screen, Open in new tab, Share and More actions. Integrations appears when the page reads integration data. Avatars and cursors show who else is viewing. Each cursor points at the same part of the page for everyone, even if you scrolled elsewhere or use another screen size. On a phone, the viewer shows a slim top bar with the title and version, moves Share, Full screen and Open in new tab into More actions, and opens Chat and Comments in a sheet you pull up from the bottom.
 
 - Full screen covers the screen without reloading. Press Esc to exit. On iPhone Safari it fills the browser window.
 - Open in new tab opens the artifact alone at /a/<id>/full, with Back to artifact and Full screen controls.
@@ -95,9 +95,9 @@ Choose Comments, type in Add a comment and choose Comment. On an HTML page, open
 
 ## Update the same link
 
-With Ask agent, an editor describes the change under What should change? and chooses Send. Include your selection adds text you selected in the page. A new chat starts and runs as you, with instructions to make the change and publish directly without waiting for approval or running a preview server. An editor can also choose Send to agent on a comment; the chat quotes the comment and mirrors the agent's responses back into the comment thread.
+With Ask agent, an editor describes what should change and chooses Send. If you selected text on the page first, + Include selection adds it. A new chat starts and runs as you, with instructions to make the change and publish directly without waiting for approval or running a preview server. An editor can also choose Send to agent on a comment; the chat quotes the comment and mirrors the agent's responses back into the comment thread. Once a chat is open beside the artifact, use + Add selection for text or Point to pick an element.
 
-On an artifact in a live project, Send to → The project coordinator is an alternative to A new agent, running as you. It acts as the project creator and can publish only if that person has edit access. When an editor asks the coordinator, it can edit and publish directly without waiting for approval or running a preview server (or plan the change if publishing is refused). Even a viewer with project access can ask the coordinator, which treats a viewer's request as input without publication approval and plans the change for an editor. Coordinator publications are never credited to a request.
+On an artifact in a live project, switch from New agent, which runs as you, to Coordinator. It acts as the project creator and can publish only if that person has edit access. When an editor asks the coordinator, it can edit and publish directly without waiting for approval or running a preview server (or plan the change if publishing is refused). Even a viewer with project access can ask the coordinator, which treats a viewer's request as input without publication approval and plans the change for an editor. Coordinator publications are never credited to a request.
 
 A request can finish without publishing. Open History, check the version marked Current and its publisher, then reopen the link and verify the change. Recheck individual and organization roles in Share. For the launch report, have a reader open the link and confirm they can see the update.
 

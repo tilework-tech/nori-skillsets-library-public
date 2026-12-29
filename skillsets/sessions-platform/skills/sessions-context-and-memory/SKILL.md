@@ -11,7 +11,7 @@ Reopen a conversation to finish yesterday's fix. Save a memory to tell Nori how 
 
 | Data | What it holds | How long |
 |---|---|---|
-| Conversation history | Messages in Chat, Slack or Discord | Stays after you release the machine |
+| Conversation history | Messages in Chat, Slack or Discord | No fixed end date. Stays after you release the machine, until an admin or owner deletes the conversation |
 | Workspace checkpoints | Saved workspace files after agent turns | By default the 50 most recent turns, for up to 7 days; older ones are pruned |
 | Memories | Short preferences and lessons | Every revision is kept, even after deletion |
 | Artifacts (../sessions-artifacts-and-outputs/SKILL.md) | Published pages, files, media, static/CRUD sites, editors and their store data | Stays after release (newest 50 versions; 30-day restore after delete) |
@@ -60,7 +60,7 @@ If the workspace has no Git repositories, Nori can save a file archive. It can i
 
 Checkpoints can fail or exceed the size limit. By default a checkpoint over 512 MiB is flagged and one over 2 GiB is rejected. Keep large files in Git remotes or other storage. Checkpoints never push changes to Git. They move work between cloud machines, not between your terminal and the cloud. Before release, push important changes to a branch or save the result in a shared location.
 
-A new chat normally starts without your checkpoint. Where available, Fork from here copies the history through a saved turn and that turn's workspace into a separate chat. It is offered on any turn whose checkpoint is still kept, including older turns. Members who can read the original can fork it even if they can't direct it. Agent permissions still apply. Forking a web chat only you worked in can start faster from a saved machine snapshot.
+A new chat normally starts without your checkpoint. Fork from here, in a reply's More actions menu, copies the history through a saved turn and that turn's workspace into a separate chat. It is offered on any turn whose checkpoint is still kept, including older turns. Members who can read the original can fork it even if they can't direct it. Agent permissions still apply. Forking a web chat only you worked in can start faster from a saved machine snapshot.
 
 ## Carry a preference into other conversations
 

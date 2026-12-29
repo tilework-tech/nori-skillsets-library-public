@@ -41,16 +41,16 @@ By default, a queued automation can reclaim a machine from a session idle for at
 
 ## Machine sizes
 
-Where machine sizes are enabled, pick a size for a new chat with /size in the composer.
+Most chats don't need a size. On hosted Nori, a chat without one runs on a Dynamic machine: it starts small and uses more CPU and memory as the work needs it, with no fixed size. An admin can pin another default. To choose a size for a new chat yourself, use /size in the composer.
 
 | Size | vCPU | RAM |
 | --- | --- | --- |
-| Small (default) | 1 | 2 GiB |
+| Small | 1 | 2 GiB |
 | Medium | 2 | 4 GiB |
 | Large | 4 | 8 GiB |
 | X-Large | 8 | 16 GiB |
 
-A size is guaranteed and can burst up to four times it, within the provider's maximum. Admins choose enabled sizes and the default under Settings → Environment → Machine sizes, or with nori-sessions fleet sizes set (nori-sessions fleet sizes list shows them). Larger sizes use more of the Machine RAM budget, which is 2 GiB per paid machine. Some sandbox providers ignore sizes, and the card says so. Larger machines may take longer to start.
+A chosen size is guaranteed and can burst up to four times it, within the provider's maximum. Admins choose enabled sizes and the default under Settings → Environment → Machine sizes, or with nori-sessions fleet sizes set (nori-sessions fleet sizes list shows them). Larger sizes use more of the Machine RAM budget, which is 2 GiB per paid machine. A Dynamic machine counts as 2 GiB, the same as Small. Some sandbox providers ignore sizes, and the card says so. Larger machines may take longer to start.
 
 ## Organization image
 

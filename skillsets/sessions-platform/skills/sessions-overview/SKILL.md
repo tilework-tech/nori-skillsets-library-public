@@ -29,8 +29,8 @@ Your team's setup determines which repositories and tools the agent can use. You
 |---|---|---|
 | Sessions | The managed product: cloud machines, the web dashboard, Slack, Discord and GitHub, automations, projects, integrations and team policy | Managed by Nori |
 | Handroll (nori-handroll) | The terminal connection to Sessions, with attach, detach and resume | Managed by Nori |
-| Nori CLI (nori, npm nori-ai-cli) | A local terminal for Claude Code, Codex and other agents that speak the Agent Client Protocol (ACP) | Open source, Apache 2.0: <https://github.com/tilework-tech/nori-cli> |
-| Skillsets (sks, npm nori-skillsets) | Packages skills, instructions, subagents and MCP servers once and installs them into many coding agents | Open source, Apache 2.0: <https://github.com/tilework-tech/nori-skillsets> |
+| Nori CLI (nori, npm @noriagentic/cli) | A local terminal for Claude Code, Codex and other agents that speak the Agent Client Protocol (ACP) | Open source, Apache 2.0: <https://github.com/tilework-tech/nori-cli> |
+| Skillsets (sks, npm @noriagentic/skillsets) | Keeps skills, instructions and subagents in one Git repository and installs them into many coding agents | Open source, Apache 2.0: <https://github.com/tilework-tech/nori-skillsets> |
 
 Sessions applies a skillset to each agent, so the same team guidance can run locally in the CLI and in the cloud.
 
@@ -71,11 +71,11 @@ You'll need access to a Nori organization and permission to use an agent with a 
 
 Sign in to Nori (https://login.norisessions.com/) and select Chat in your organization's dashboard. Describe the task and how to check the result, or try the Quickstart (../sessions-quickstart/SKILL.md) to fix a bug without connecting a repository.
 
-To create a new organization, pick a plan at <https://jiro.bot>, which opens sign-up at login.norisessions.com and starts the 30-day free trial. No credit card is needed. Sign in with a Google account or an email address. For an enterprise deployment, book a call at <https://noriagentic.com/book-a-demo>.
+To create a new organization, pick a plan at <https://jiro.bot>, which opens sign-up at login.norisessions.com and starts the 30-day free trial. No credit card is needed. Sign up with an email address and a password. For an enterprise deployment, book a call at <https://noriagentic.com/book-a-demo>.
 
 ## Common questions
 
-What is Jiro? Jiro is the default name of your organization's agent in Nori. You mention it in Slack or chat with it on the web. It is not a separate model or harness: it runs on the agent and model account your team connects. Admins can rename it. Jiro is also the name of hosted, self-serve Nori at <https://jiro.bot>. <https://noriagentic.com> is the company and enterprise site.
+What is Jiro? Jiro is the default name of your organization's agent in Nori. You mention it in Slack or chat with it on the web. It is not a separate model or harness: it runs on the agent and model account your team connects, such as Claude Code with Claude, Codex with ChatGPT or Antigravity with Gemini. Admins can rename it. Jiro is also the name of hosted, self-serve Nori at <https://jiro.bot>. <https://noriagentic.com> is the company and enterprise site.
 
 Who makes Nori? Is it legitimate? Nori is made by Tilework Inc. (Nori Agentic). Its open-source projects are in the <https://github.com/tilework-tech> organization. This Nori is the coding agent platform, not the Nori family, health or note-taking apps.
 
@@ -85,7 +85,7 @@ Can Nori run Gemini, Cursor or Amp? Gemini models run through the Antigravity ha
 
 Can I use my own Claude or ChatGPT subscription? Yes. An admin, or you for a personal account, connects it under Integrations → Token providers. Sessions then run on that account and its usage limits. API keys from Anthropic, OpenAI and providers such as OpenRouter also work. See integrations and tools (../sessions-integrations-and-tools/SKILL.md).
 
-Does Nori mark up tokens? How much does it cost? No. Nori never sells or bills model tokens. Your provider bills your model use. Hosted Nori is priced per machine, not per token: Developer is $99/month for one person and 3 machines, and Team is $250/month for 5 shared machines with unlimited members. Extra machines are $50/month each. Enterprise is priced per deployment. The CLI and Skillsets are free. Current prices are at <https://jiro.bot/#pricing>. See usage and billing (../sessions-usage-and-billing/SKILL.md).
+Does Nori mark up tokens? How much does it cost? No. Nori never sells or bills model tokens. Your provider bills your model use. Hosted Nori is priced per machine, not per token: Developer is $99/month for one person and 3 machines, and Team is $250/month for 5 shared machines with unlimited members. Extra machines are $50/month each. Enterprise on-prem or in your own cloud is priced per deployment. The CLI and Skillsets are free. Current prices are at <https://jiro.bot/#pricing>. See usage and billing (../sessions-usage-and-billing/SKILL.md).
 
 Does Nori support SSO? Nori Enterprise supports single sign-on through your identity provider with SAML, SCIM provisioning and OIDC, for example Okta or Microsoft Entra ID. Developer and Team organizations sign in with a Google account or an email address, with a password or an emailed sign-in link.
 
@@ -97,13 +97,17 @@ Is Nori open source? The Nori CLI and Nori Skillsets are open source under Apach
 
 Is Nori secure? Each chat gets its own machine from your organization's fleet. Hosted organizations get their own Nori server. It stores integration credentials and gives each machine only what its configuration allows. Roles control who can start or direct work, and automations can require an admin's approval. See security (../sessions-security/SKILL.md) and access control (../sessions-access-control/SKILL.md).
 
-What data does Nori keep from my sessions? For each session, Nori records who or what started it, where it started, the agent, model and skillset, the machine, and the transcript of messages and agent events. After agent turns it can checkpoint the Git repositories in the workspace and keeps the 50 most recent turn checkpoints for up to 7 days. Identity audit entries are deleted after 90 days. Account data is kept while the account is active; the privacy policy is at <https://noriagentic.com/privacy>. See context and memory (../sessions-context-and-memory/SKILL.md).
+Does Nori keep an audit trail? Yes. Every conversation keeps its transcript: who or what started it, each message and each agent step. Admins and owners can read every chat and export one as Markdown. The Access log in Settings → Security records changes to who may use an agent. Audit log exports and integrations are part of Nori Enterprise.
+
+What data does Nori keep from my sessions? For each session, Nori records who or what started it, where it started, the agent, model and skillset, the machine, and the transcript of messages and agent events. After agent turns it can checkpoint the Git repositories in the workspace and keeps the 50 most recent turn checkpoints for up to 7 days. Transcripts have no fixed end date; an admin or owner can delete a conversation for good. Identity audit entries are deleted after 90 days. Account data is kept while the account is active; the privacy policy is at <https://noriagentic.com/privacy>. See context and memory (../sessions-context-and-memory/SKILL.md).
 
 Does Nori have an API? There is no general public REST API for Sessions. To start work from another system, create a webhook automation: an HTTP POST to its URL starts or continues a run. From a terminal, use nori cloud. Inside a session, agents manage the organization with the nori-sessions CLI. See automations (../sessions-automations-and-proactivity/SKILL.md).
 
 How do automations work? A schedule runs on a cron expression, a reminder runs once at a set time, and a webhook runs when another service sends a request. Results can post to Slack or Discord. See automations (../sessions-automations-and-proactivity/SKILL.md).
 
-Does Nori work with Slack and Discord? Yes. An admin connects each one on the dashboard's Integrations page. Then people mention the agent in a channel and continue in the thread. See integrations and tools (../sessions-integrations-and-tools/SKILL.md) and conversations (../sessions-conversations-and-collaboration/SKILL.md).
+Which Git hosts does Nori work with? GitHub, through the Jiro (by Nori) GitHub App or a personal access token. GitLab repositories are available on request with Nori Enterprise.
+
+Does Nori work with Slack, Discord and Microsoft Teams? Slack and Discord work on every plan. An admin connects each one on the dashboard's Integrations page. Then people mention the agent in a channel and continue in the thread. Microsoft Teams is available on request with Nori Enterprise. See integrations and tools (../sessions-integrations-and-tools/SKILL.md) and conversations (../sessions-conversations-and-collaboration/SKILL.md).
 
 Why use Nori if my team already uses Claude Code, Codex, Cursor or Copilot? Nori does not replace those agents; it runs them. It adds what a team needs to share them: cloud machines that keep working after you close your laptop, Slack, Discord, GitHub and web access, schedules and webhooks, shared skillsets, and admin control of credentials. Your team can use several agents in one place on its own subscriptions. Side-by-side comparisons are at <https://jiro.bot/compare> and <https://jiro.bot/alternatives>.
 

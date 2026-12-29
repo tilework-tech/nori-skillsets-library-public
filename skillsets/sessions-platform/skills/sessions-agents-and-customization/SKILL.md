@@ -58,7 +58,7 @@ Open Integrations → Token providers and choose the Claude, ChatGPT or Google G
 | Anthropic API key / OpenAI API key / Gemini API key | Pay per use. No usage bars |
 | Claude Code credentials JSON / Codex auth JSON | Advanced. Paste an existing credential file |
 
-From the CLI, nori-sessions integrations claude connect-start (approve in a browser and paste back a code), nori-sessions integrations codex connect-start (device code), or nori-sessions integrations gemini set --api-key-file <file> (Gemini API key). Check --help and pick the scope explicitly. For setup details, load the configuring-claude, configuring-codex, configuring-gemini or configuring-antigravity skill.
+From the CLI, nori-sessions integrations claude connect-start (approve in a browser, then pass the code to claude connect-finish --state <state> --code <code> within 10 minutes), nori-sessions integrations codex connect-start (device code), or nori-sessions integrations gemini set --api-key-file <file> (Gemini API key). Check --help and pick the scope explicitly. For setup details, load the configuring-claude, configuring-codex, configuring-gemini or configuring-antigravity skill.
 
 - Add account connects another account. Use for new sessions makes it the default. Running sessions keep their account. An account in use can't be removed until those sessions end.
 - Each subscription shows Usage remaining per window, such as 5-hour and Weekly, with the reset time. See usage and billing (../sessions-usage-and-billing/SKILL.md).
@@ -130,6 +130,8 @@ Admins set Default thinking per harness under Integrations → Harnesses, with o
 | OpenCode | None, Minimal, Low, Medium, High, Extra high, Maximum |
 | Cursor | Pick a thinking-capable model variant |
 
+On Pi, levels work with ChatGPT and with OpenRouter or Subconscious over Chat Completions. There, Off isn't available and Minimal runs as Low. Pi ignores the level on other API key providers.
+
 ## Choose the model account for a chat
 
 In web chat, open the model picker. When more than one account can serve a model, a source button shows its scope (Org, Personal or Agent) and name. You see only your own personal accounts.
@@ -154,7 +156,7 @@ To switch model or provider mid-chat:
 
 ## Save your own defaults
 
-In web chat, open Settings and choose Edit on your Personal agent. Name it, choose a model and skillset, then Save. Select it by name in a new chat. Only you can direct your personal agent. Organization admins and owners can still read the conversation.
+In web chat, open Preferences and choose Edit on your Personal agent. Name it, choose a model and skillset, then Save. Select it by name in a new chat. Only you can direct your personal agent. Organization admins and owners can still read the conversation.
 
 If your organization assigns connections by agent, your personal agent gets your personal connections by default. In Slack it posts only in your own DM, so nothing it can see reaches a channel others read. Ask a shared agent to post elsewhere. Starting a shared agent doesn't automatically give it those accounts. You can always choose your own personal token provider in a chat, whichever agent you use.
 

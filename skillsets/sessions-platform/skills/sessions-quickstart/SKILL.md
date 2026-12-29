@@ -49,13 +49,15 @@ Everyone gets onboarding on their first sign-in to an organization, admins and m
 4. Jiro onboards himself. Jiro may ask where you keep your information if you skipped connecting tools. He brings in the sidebar one part at a time, showing your chats, the onboarding-jiro project where he learns about the company, its workers and the page tabs.
 5. Pick a first job. When onboarding ends, choose a suggested task to start it or Something else to tell Jiro what to work on.
 
+Can I start onboarding before I connect a model? Yes. If a hosted organization has no model provider yet, Nori supplies the model for onboarding and step 3 is skipped. This covers onboarding only and has a limit for each organization. Any other chat, Slack or Discord thread, or automation shows "Stop and connect a token provider" until you connect Claude, ChatGPT, Gemini or an API key. The same message appears if onboarding reaches the limit. After you connect, everything runs on your account.
+
 The organization has one onboarding-jiro project. The first person to onboard opens it; later people join it, and Jiro starts from what he already knows instead of researching the company again. Each connected tool is analyzed once per organization.
 
 Steps the organization already finished are skipped. Slack, GitHub and Google Workspace connect in a new tab that then returns to setup.
 
 | Action | Where | Effect |
 |---|---|---|
-| Skip | Skip, then Skip setup (shows only once a model provider is connected) | Leaves onboarding for you only. Conversations and connections stay. |
+| Skip | Skip, then Skip setup (shows once a model is ready, including the one Nori supplies) | Leaves onboarding for you only. Conversations and connections stay. Connect your own model before you start other chats. |
 | Exit | Settings → Fleet → Onboarding → Exit Onboarding (during onboarding, open /settings directly by URL) | Leaves onboarding for you only. |
 | Replay | Replay onboarding and tours in personal Settings (menu under your name); admins also find it in Settings → Fleet → Onboarding under Just for you | Restarts your own onboarding and page tours. Organization setup and the onboarding-jiro project stay. |
 | Reset | Settings → Fleet → Onboarding → Reset onboarding for everyone, then Reset for everyone (admins) | Resets organization setup and every member's onboarding and tours. Connections, automations and conversations stay. |
@@ -138,7 +140,7 @@ Each step offers Do it with your agent or Skip. From the CLI, use nori-sessions 
 | Need | Start with |
 |---|---|
 | Delegate agent work from Slack, Discord or a browser, or run work on schedules or webhooks | Managed Sessions (this page) |
-| Use a coding agent in a local terminal | Nori CLI: npm install -g nori-ai-cli, then nori, then /agent to pick an ACP agent |
-| Reuse instructions and tool setup across agents | Skillsets: npm install -g nori-skillsets, then sks --help |
+| Use a coding agent in a local terminal | Nori CLI: npm install -g @noriagentic/cli, then nori, then /agent to pick an ACP agent. It is free and needs no Nori account |
+| Reuse instructions and tool setup across agents | Skillsets: npm install -g @noriagentic/skillsets, then follow <https://docs.noriagentic.com/skillsets/start/install/> |
 
 See overview (../sessions-overview/SKILL.md) for how these fit together.

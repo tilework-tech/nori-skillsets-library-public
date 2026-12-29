@@ -25,7 +25,7 @@ A hosted fleet with no sandbox chosen runs on Modal. AWS EC2 and Docker are chos
 
 Connection describes how traffic reaches the machine. Check outbound access (../sessions-security/SKILL.md), storage and isolation separately with the operator. For a build that needs Docker, try docker info on the target machine before relying on a working daemon.
 
-Under Machine sizes, admins choose which sizes to offer. Dynamic, where available, starts small and grows with the work. If the composer offers /size, choose a size before the first message. A size different from the one kept ready can take longer to start. Larger machines can incur extra usage (../sessions-usage-and-billing/SKILL.md).
+Under Machine sizes, admins choose which sizes to offer. On hosted Nori the default is Dynamic, which starts small and grows with the work. If the composer offers /size, choose a size before the first message. A size different from the one kept ready can take longer to start. Larger machines can incur extra usage (../sessions-usage-and-billing/SKILL.md).
 
 ## Can Nori run in my own cloud?
 

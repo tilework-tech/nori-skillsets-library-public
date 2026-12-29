@@ -5,7 +5,7 @@ description: Use when someone asks what Nori or Jiro costs, about plans, prices,
 
 # Usage and billing
 
-Hosted Nori (Jiro) is priced per machine, not per token: Developer is $99/month with 3 machines, Team is $250/month with 5 machines and unlimited members, and extra machines are $50/month each. Every new organization starts with a 30-day free trial and no credit card. Enterprise is priced per deployment. Nori never marks up model tokens.
+Hosted Nori (Jiro) is priced per machine, not per token: Developer is $99/month with 3 machines, Team is $250/month with 5 machines and unlimited members, and extra machines are $50/month each. Every new organization starts with a 30-day free trial and no credit card. Enterprise on-prem or in your own cloud is priced per deployment. Nori never marks up model tokens.
 
 A busy week can mean more conversations, more model use or more paid compute. Check the measure that matches the question.
 
@@ -25,6 +25,8 @@ Jiro is the hosted, self-serve version of Nori. It is priced per machine, not pe
 | Extra machines | $50/month each | $50/month each |
 | People | one person, the owner | unlimited members |
 | Slack and Discord | members only | your chosen access mode |
+
+What counts as a machine? One running conversation uses one machine. A chat, a Slack thread and an automation run each need their own. An idle conversation holds its machine until it is released, so choose Done when you finish. Ready machines that Nori keeps warm don't count.
 
 Nori doesn't mark up or bill model tokens. Agents run on your own Claude or ChatGPT subscription or API key, connected under Integrations → Token providers, and your model provider bills that usage directly.
 
@@ -57,7 +59,7 @@ Admins and owners can open Fleet settings → Billing from the account menu. Che
 | Open Billing, view invoices | yes | yes |
 | Update payment method, Manage in Stripe, Cancel subscription | yes | yes |
 | Resume, restart or keep a subscription | yes | yes |
-| Change machine capacity, Switch to Developer / Switch to Team | no | yes |
+| Change machine capacity, Change plan | no | yes |
 | Turn usage-based pricing on or off | no | yes |
 
 Check **Payment method for this plan** before changing the default. A subscription can use its own payment method, including Link. **Invoices** shows the remaining balance on open invoices. For an overdue payment, included machines keep running, but extra machines stop starting until you pay.
@@ -85,10 +87,11 @@ For self-serve changes, Developer allows 3 to 10 machines and Team allows 5 to 1
 
 - Team to Developer defaults to three machines. The owner must be the only seat. Pending invitations don't count and won't work on Developer.
 - Developer to Team keeps the current subscription quantity, raising it to five if needed.
+- Change plan also lists Enterprise. Select it to see its price, machine range and what it includes before you confirm. Contact Nori if you're asked to remove members first, if Review charge says the plan isn't available yet, or to move down from Enterprise.
 
 A switch at the default quantity keeps the trial, with or without a card. Changing capacity separately or picking a different quantity during the switch ends the trial early and requires a payment method.
 
-For recurring shortages, an owner can choose Change machine capacity or switch plans where offered. Review the charge or credit, renewal price and any change to the trial end date. If Stripe opens, check the exact adjustment there before confirming. A change awaiting payment takes effect once you pay the invoice. Check Machine capacity again afterward. Lowering capacity lets active work finish.
+For recurring shortages, an owner can choose Change machine capacity or Change plan. Choose Review charge to see the charge or credit, renewal price and any change to the trial end date, then Confirm change. A change awaiting payment takes effect once you pay the invoice. Check Machine capacity again afterward. Lowering capacity lets active work finish.
 
 ## Decide whether to pay for occasional peaks
 
@@ -113,13 +116,13 @@ The limit resets each billing period. Reaching it or turning extra machines off 
 
 ## Enterprise, on-prem and self-hosted
 
-Nori Enterprise runs on-prem or in your own AWS or Azure account, with integration services and SAML, SCIM and OIDC included. Source licensing is available on request. Pricing is custom per deployment. See <https://noriagentic.com/enterprise> and book a call at <https://noriagentic.com/book-a-demo>. A pilot team can start on hosted Jiro meanwhile.
+Nori Enterprise runs on-prem or in your own AWS or Azure account, with integration services and SAML, SCIM and OIDC included. Source licensing is available on request. Pricing for these deployments is custom. For Enterprise on hosted Nori, an owner can see the price under Change plan. See <https://noriagentic.com/enterprise> and book a call at <https://noriagentic.com/book-a-demo>. A pilot team can start on hosted Jiro meanwhile.
 
 ## Common questions
 
 What does a 5-machine team cost? $250/month on Team, with any number of members. Model usage goes to your provider.
 
-Does Nori mark up tokens? No. Nori bills machines only.
+Does Nori mark up tokens? No. Nori never bills model tokens. During onboarding, before you connect a model, Nori supplies the model at no charge, up to a limit (../sessions-quickstart/SKILL.md).
 
 Do I need a card to try Nori? No. The 30-day trial needs no card.
 

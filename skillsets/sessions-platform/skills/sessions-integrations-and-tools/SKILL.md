@@ -51,7 +51,7 @@ The harness is the program that runs the model and tools. Built-in harnesses:
 | Claude Code | Claude subscription or Anthropic API key, or a compatible API key provider |
 | Codex | ChatGPT subscription or OpenAI API key, or a compatible API key provider |
 | Cursor | Cursor |
-| Antigravity | Gemini API key or Antigravity subscription |
+| Antigravity | Gemini API key or Google AI Pro/Ultra subscription |
 | OpenCode, Pi | API key providers and ChatGPT |
 
 Admins can enable more agents that use the Agent Client Protocol (ACP), such as Factory Droid from the ACP registry, under Harnesses where offered. To pick a model and harness for a task, see agents and customization (../sessions-agents-and-customization/SKILL.md).
@@ -89,7 +89,7 @@ Members can link their own Discord account under Your Discord account.
 
 ## GitHub
 
-Sessions reach GitHub through the Jiro (by Nori) GitHub App or a personal access token (PAT). App tokens are short-lived and limited to the repositories the installation allows.
+Sessions reach GitHub through the Jiro (by Nori) GitHub App or a personal access token (PAT). GitLab repositories are available on request with Nori Enterprise. The GitLab entry in the MCP catalog connects GitLab's tools. App tokens are short-lived and limited to the repositories the installation allows.
 
 | Who | What they can do |
 |---|---|

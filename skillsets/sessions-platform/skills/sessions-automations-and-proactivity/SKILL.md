@@ -14,7 +14,7 @@ Where suggestions are enabled, opening the welcome page can automatically set up
 ## Set up a scheduled automation
 
 1. Open Automations → New automation and enter a Name.
-2. Under Starts when, choose On a schedule. Pick Hourly, Daily, Weekly or Custom, set the time, and choose a Timezone.
+2. Under Starts when, choose On a schedule. Pick Hourly, Daily, Weekly, Monthly or Custom, set the time, and choose a Timezone.
 3. Write the task in Instructions.
 4. Under Run with, choose the agent (and optionally an exact model).
 5. Under Deliver to, choose where each run goes.
@@ -134,7 +134,7 @@ Edits, worker requests and recurring schedules don't qualify. Approval covers th
 
 ## Did it run?
 
-Active means enabled. Check the latest timestamp and status in Recent activity. Open run opens the chat at the turn the latest run started, if you can read that chat. Last response can still show an earlier success after a failure. Webhook automations also show Latest webhook payload. For the build check, compare the reported commits and links with the build history. Run now (CLI nori-sessions triggers test --id <id>, with --payload '<json>' for a webhook) performs real work even on a paused schedule. For a webhook, paste a test body into Optional JSON payload. Only the author can test a personal automation.
+Active means enabled. Check the latest timestamp and status in Recent activity. Open run opens the chat at the turn the latest run started, if you can read that chat. Last response can still show an earlier success after a failure. Webhook automations also show Latest webhook payload. For the build check, compare the reported commits and links with the build history. Run now (CLI nori-sessions triggers test --id <id>, with --payload '<json>' for a webhook) performs real work even on a paused schedule. For a webhook, paste a test body into Optional JSON payload. Anyone who may use a shared automation's agent can run it. Only the author can test a personal automation, or one that carries someone's personal credential.
 
 In web chat, a run shows as a compact row naming Automation, Reminder or Webhook instead of a person's message. Expand Prompt or Raw prompt to read what was sent.
 

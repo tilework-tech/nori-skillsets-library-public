@@ -80,7 +80,7 @@ An org admin connects Slack once for the organization.
 3. Check that the card says Slack App installed and configured.
 4. Invite the bot to the channels it should use.
 
-From a session, an admin can run nori-sessions onboarding slack install for an install link and nori-sessions onboarding slack readiness to verify. If the Slack workspace already belongs to another Nori organization, an admin approves the transfer first.
+From a session, an admin can run nori-sessions onboarding slack install for an install link and nori-sessions onboarding slack readiness to verify. If the Slack workspace already belongs to another Nori organization, an admin of that organization approves the transfer first.
 
 Settings → Security has two Slack controls. Inbound access (Open, Guarded or Restricted) controls who may prompt the bot. Restricted agents also require a grant, even for admins. Guarded is the default. Channel reach controls which channels the agent can read or post in through the proxy: Originating channel only, Public channels it has joined (the default) or Every channel the bot is in, which includes private channels. At the default, shared automations that run as a standalone session can also use private and Slack Connect channels the bot is in. Personal ones can't: a personal agent posts only in its owner's DM. Shared agents can send a new message or file to a member's DM but never read DMs. Prefer Originating channel only. CLI: nori-sessions fleet set-setup --slack-agent-reach channel-only. See access control (../sessions-access-control/SKILL.md) for outside Slack users.
 
@@ -93,7 +93,7 @@ Use custom environment variables for services without a dedicated integration. E
 3. Enter the Variable name and Value. For an org value that needs admin approval, select Admin only before Add variable.
 4. Check delivery in the intended chat without printing the value.
 
-From a session, a personal variable takes its value from a private file outside the workspace. This needs a signed-in person or an approved !admin request. Dropping --scope personal saves the secret for the whole organization.
+From a session, a personal variable takes its value from a private file outside the workspace. This needs a signed-in person or an approved !admin request. Always pass --scope: personal keeps it to you, org shares it with the whole organization. The default depends on how your organization assigns connections.
 
 ```sh
 nori-sessions integrations list-custom --all-scopes
