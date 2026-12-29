@@ -20,6 +20,10 @@ description: Use for GitHub App and PAT routing, missing repository access, work
 
 </required>
 
+# Permissions by agent
+
+A session missing a permission may run an agent whose GitHub permissions an admin limited, or the org default may be limited. `nori-sessions access github-permissions list` (org admins, with access control on) shows each agent's own set (`null` follows the default), the org default (`null` is Nori's) and what each installation granted. Changing them needs a signed-in admin or an approved `!admin` request. `set` replaces the whole list, so start from the current one. Everyone who can use an agent gets its permissions: confirm the exact change and the audience with an org admin first, and never widen your own agent to get past a refusal.
+
 # Several GitHub accounts
 
 nori-sessions integrations github list answers 404 when several accounts are off for the org; everything above then applies to its one connection. Otherwise it prints { "accounts": [...], "defaultAccountId": ... }. Each account has an id (app-<installationId> or pat-<hex>), accountLogin, kind, scopes ([{"kind":"org"}] every session, [{"kind":"agent","agentId":...}] only those agents, [] none), problem, repositorySelection and repositories. addedBy: "inherited" marks an account managed by the parent org.

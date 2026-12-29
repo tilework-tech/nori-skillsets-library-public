@@ -120,6 +120,21 @@ What sessions may do. With the app's grants, sessions can push code and open pul
 | Allow admin sessions to administer GitHub repositories and the organization | Off | Repository settings, collaborators, membership, webhooks, Actions variables, environments, Pages and more |
 | Allow admin sessions to edit GitHub Actions workflows | On for new organizations | Push changes under .github/workflows/. The app also needs its Workflows permission |
 
+**Permissions by agent.** With access control on, an org admin can choose exactly what each agent's sessions may do. Open **Integrations → GitHub → Agent permissions**, choose **Edit** on an agent and set each permission to **None**, **Read** or **Write**. The same editor is on the agent's page. **Default for all agents** covers every agent without its own set, personal agents included. Running sessions change at once.
+
+- An agent's set replaces the list above. An approved `!admin` request still adds the admin permissions while it lasts.
+- Everyone who can use the agent gets its permissions. [Restrict who can use it](../sessions-access-control/SKILL.md) before you give it **Workflow files** or administration.
+- A GitHub App installation caps every choice. Levels no connected account granted are marked **not granted on GitHub**.
+- Sessions of an agent with its own set act as the Nori app, never through a person's own GitHub connection. So do sessions on an org default that gives less than Nori's. A session already using a personal connection loses `gh` until it restarts, and the copy it holds expires within 8 hours.
+- Return an agent to the default before you delete it.
+- Pull request conversations keep their own read-only permissions. Repositories a PAT covers use the PAT's own scopes.
+
+From the CLI, use `nori-sessions access github-permissions list`, `set` and `reset`. `set` replaces the whole list:
+
+```bash
+nori-sessions access github-permissions set --agent deployer --permissions contents=write,pull_requests=write,workflows=write
+```
+
 Signed commits. nori-git commit and nori-git publish publish commits that GitHub signs. nori-git status shows pending ones. Require signed commits on every push, in the same settings, is off by default. When on, sessions refuse to push unverified commits and print the command that publishes them. A script that commits in a temporary worktree and pushes to another branch should run nori-git publish --to BRANCH in place of git push origin HEAD:refs/heads/BRANCH.
 
 Stacked branches. nori-git publish signs only the commits that are new to GitHub. Commits another branch there already holds stay as they are, signed or not, so a stacked pull request shares history with its parent. Where a GitHub branch rule requires signatures, it signs those too.
