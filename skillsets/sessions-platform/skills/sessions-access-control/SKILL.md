@@ -129,7 +129,7 @@ To withdraw access, choose Remove beside the email on each agent and Disallow an
 
 Settings → Security → Channel reach governs which Slack channels the agent can use. With Public channels it has joined, starting in Slack Connect doesn't open your other public channels, but shared automations that run as a standalone session can use every channel the bot is in. Check the agent's own channel assignments, automation permissions and temporary admin access too. Everyone in the thread can see results posted there.
 
-The same setting covers Discord. Unless it is Originating channel only, every session can read, but not post in, the Discord channels and threads everyone in the server can view, and never a private one. A thread in a channel shared through Slack Connect gets no Discord access. An agent whose integration list leaves Discord out reads only the Discord thread it was asked in.
+The same setting covers Discord. Unless it is Originating channel only, every session can read the Discord channels and threads everyone in the server can view, and never a private one. It can post there, or message a linked member, only while everyone directing the turn is a linked member of your organization or the turn comes from an automation. An approved !admin window opens those channels at Originating channel only until it ends. A thread in a channel shared through Slack Connect gets no Discord access. An agent whose integration list leaves Discord out reads only the Discord thread it was asked in.
 
 In an Open Discord server, anyone there can direct the agent, including what it reads and posts in the Slack channels this setting allows. Choose Members only to limit that to your organization.
 
