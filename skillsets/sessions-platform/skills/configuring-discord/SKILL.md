@@ -21,6 +21,8 @@ Run nori-sessions integrations discord-install or select Check again under Integ
 
 Sessions read other channels only where @everyone has View Channel and Read Message History (and Connect, for voice and stage channels) and the bot has them too. On a server that hides its channels behind a role, such as a verified role, few or none qualify. Private channels stay out at every Channel reach setting.
 
+Servers connected before Nori could pin messages show Pin Messages as missing. Only nori-discord pin and unpin need it. Re-authorize when convenient.
+
 Recheck after each fix. Even at ready, verify the intended channel’s overrides and parent read access separately. The report checks channel overrides only for onboarding and automation destinations. From a conversation started in that Discord thread, verify access with {{skills_dir}}/nori-discord/SKILL.md.
 
 ## Link a personal account
