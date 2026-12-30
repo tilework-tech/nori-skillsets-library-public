@@ -31,7 +31,7 @@ Open the preview link in your browser. If asked to sign in, check the organizati
 
 Opening the machine's shell or controlling its browser requires permission to direct the chat (../sessions-access-control/SKILL.md), including access to its agent. Even admins can have preview access alone. Chat readers can view permitted text files on a live machine, in the chat file viewer or with nori-sessions transcripts machine-file. Only text files under the workspace and the Antigravity artifact folder are readable, up to 512 KiB. Nori resolves symlinks first and blocks secret files and folders such as .env, .ssh, .aws, .git, .nori, credentials.json, *.pem and *.key. Keep secrets out of ordinary files too.
 
-Preview sign-in controls incoming requests. Outgoing requests follow the sandbox and network (../sessions-environments/SKILL.md) settings. A machine may be able to send data to internet services even when the preview requires login. Some deployments restrict which domains an agent can contact. Ask the operator which destinations are allowed before working with sensitive data.
+Preview sign-in controls incoming requests. Outgoing requests follow the sandbox and network (../sessions-environments/SKILL.md) settings. A machine may be able to send data to internet services even when the preview requires login. Some deployments restrict which domains an agent can contact. With Nori Enterprise in your own cloud, your firewall rules and egress proxy apply to agent machines, and on-prem deployments support egress controls. Ask the operator which destinations are allowed before working with sensitive data.
 
 ## Preview and live browser
 

@@ -93,7 +93,7 @@ Does Nori mark up tokens? How much does it cost? No. Nori never sells or bills m
 
 Does Nori support SSO? Nori Enterprise supports single sign-on through your identity provider with SAML, SCIM provisioning and OIDC, for example Okta or Microsoft Entra ID. Developer and Team organizations sign in with a Google account or an email address, with a password or an emailed sign-in link.
 
-Can I self-host Nori or run it in my own cloud? Yes, with Nori Enterprise. It deploys the full stack, control plane included, into your own AWS VPC, Azure VNet or on-prem environment. Code, credentials and session data stay inside your perimeter, and agents use your model accounts, LLM gateway and compute. It is not a self-service setting. See <https://noriagentic.com/enterprise-coding-agents-self-hosted>.
+Can I self-host Nori or run it in my own cloud? Yes, with Nori Enterprise. It deploys the full stack, control plane included, into your own AWS VPC, Google Cloud (GCP) VPC, Azure VNet or on-prem environment. Code, credentials and session data stay inside your perimeter, and agents use your model accounts, LLM gateway and compute. On-prem deployments support egress controls, so you decide which destinations agent machines can reach. Nori engineers plan air-gapped on-prem deployments with you. It is not a self-service setting. See <https://noriagentic.com/enterprise-coding-agents-self-hosted>.
 
 Does Nori offer a source code license? Enterprise customers can license Nori's source under restricted terms to extend it themselves. An enterprise deployment includes integration services. Terms are available on request.
 

@@ -29,7 +29,7 @@ Under Machine sizes, admins choose which sizes to offer. On hosted Nori the defa
 
 ## Can Nori run in my own cloud?
 
-Yes. Each hosted organization gets its own single-tenant Nori server at <org>.norisessions.com, and every conversation runs in its own sandbox. For code, credentials and session data inside your own boundary, Nori Enterprise deploys Nori into your cloud, for example an AWS VPC with one private EC2 instance per conversation. Nori engineers plan this deployment with you; it is not a self-serve setting. See <https://noriagentic.com/enterprise-coding-agents-self-hosted>. For network and credential controls, see security (../sessions-security/SKILL.md).
+Yes. Each hosted organization gets its own single-tenant Nori server at <org>.norisessions.com, and every conversation runs in its own sandbox. For code, credentials and session data inside your own boundary, Nori Enterprise deploys Nori on-prem or into your own AWS, Google Cloud (GCP) or Azure account, for example an AWS VPC with one private EC2 instance per conversation. Nori engineers plan this deployment with you, air-gapped on-prem networks included; it is not a self-serve setting. See <https://noriagentic.com/enterprise-coding-agents-self-hosted>. For network and credential controls, see security (../sessions-security/SKILL.md).
 
 ## Fleet settings and defaults
 

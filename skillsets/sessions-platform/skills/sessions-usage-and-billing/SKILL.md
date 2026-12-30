@@ -116,7 +116,7 @@ The limit resets each billing period. Reaching it or turning extra machines off 
 
 ## Enterprise, on-prem and self-hosted
 
-Nori Enterprise runs on-prem or in your own AWS or Azure account, with integration services and SAML, SCIM and OIDC included. Source licensing is available on request. Pricing for these deployments is custom. For Enterprise on hosted Nori, an owner can see the price under Change plan. See <https://noriagentic.com/enterprise> and book a call at <https://noriagentic.com/book-a-demo>. A pilot team can start on hosted Jiro meanwhile.
+Nori Enterprise runs on-prem or in your own AWS, Google Cloud (GCP) or Azure account, with integration services and SAML, SCIM and OIDC included. Source licensing is available on request. Pricing for these deployments is custom, set per deployment. For Enterprise on hosted Nori, an owner can see the price under Change plan. See <https://noriagentic.com/enterprise> and book a call at <https://noriagentic.com/book-a-demo>. A pilot team can start on hosted Jiro meanwhile.
 
 ## Common questions
 
