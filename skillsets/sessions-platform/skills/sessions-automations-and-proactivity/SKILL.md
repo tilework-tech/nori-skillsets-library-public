@@ -300,6 +300,8 @@ Admins can manage automations, agents, projects, channel bindings and fleet, wor
 - nori-sessions config export writes the current configuration.
 - nori-sessions config diff -f <directory> validates the files and previews every change, access warning and conflict.
 - nori-sessions config apply -f <directory> shows the same preview and asks for confirmation before writing.
+- Both list resources: the live ID of each agent, project and automation the files declare.
+- nori-sessions triggers get --config-key <key> shows the live automation behind a YAML key.
 - nori-sessions config skill --starter <name> prints a starting point: evergreen, bug-responder, on-call, config-drift or health-repair.
 
 A resource you leave out of the files stays in place. Credentials, webhook secrets and run history stay in Nori.

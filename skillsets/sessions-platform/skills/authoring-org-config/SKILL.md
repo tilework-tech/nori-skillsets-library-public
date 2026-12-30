@@ -22,6 +22,7 @@ Describe the workflow in the user’s words. Load only the starters you need fro
 3. For automations, follow {{skills_dir}}/configuring-triggered-runs/SKILL.md. Check for duplicates and pending proposals. Examples start paused. Set the enabled state, timing and destination before previewing.
 4. Run nori-sessions config diff -f <directory>. Show the changes, access, warnings and expected effects. If the preview changes, review it again. Get approval for the exact preview before applying it.
 5. Run nori-sessions config apply -f <directory> with the approved inputs. Repeat the diff. Verify zero changes and zero warnings.
+6. Take live IDs from resources in the apply or diff output. It maps each declared path, such as automations.nightly-sync, to the ID other commands use. An ID is null in a diff until the resource exists. Read one automation with nori-sessions triggers get --config-key <key>. If the installed version has neither, match the name in nori-sessions triggers list --scope all.
 
 Use coordinatorInstructions to guide every coordinator turn. Omit it to keep current instructions. Set it to null to clear them. Keep working notes in project Docs.
 
@@ -62,6 +63,6 @@ Keep the export in a private temporary file until you review it. Check prompts a
 
 Use one version: 1 YAML document per file. Group related resources. Nori ignores file names and order. Pass the environment directory to -f or repeat -f for individual files. Reference resources in any supplied file or the target org.
 
-Define each agent and automation in full. For settings and projects, include only the fields you want to update. Nori leaves omitted resources in place. Compare keys in a fresh export with Git to find live resources missing from the repository.
+Define each agent and automation in full. For settings and projects, include only the fields you want to update. Nori leaves omitted resources in place. Compare keys in a fresh export with Git to find live resources missing from the repository. To remove an automation, delete it from the YAML first, then run nori-sessions triggers delete --id <id>. Applying YAML that still declares it creates it again with a new ID.
 
 Treat edits to admin-run automations as privileged changes. Preserve runAsAdmin unless you intend to change the execution policy. Review the warnings. Apply with an authorized account. --yes skips only the CLI prompt. Nori still checks authorization.

@@ -42,6 +42,14 @@ Never include secrets, tokens, passwords, environment variable values, private k
 nori-sessions help-request --kind bug --title 'Session restore fails on every resume' --text 'Session restore fails on every resume. Resuming this conversation at 14:02 UTC returned "workspace_unrestorable" twice; a fresh session starts fine. Expected the checkpoint from 13:40 UTC to restore. Tried: resuming from the web dashboard instead of Slack (same error).'
 ```
 
+For text with quotes, code fences or several lines, pass it through a file or stdin so the shell cannot change it:
+
+```bash
+nori-sessions help-request --kind bug --title 'Setup script fails' --text-file - <<'REPORT'
+The setup script can't parse "$HOME" since 09:00 UTC.
+REPORT
+```
+
 After filing, tell the user in one line that you reported it to Nori and continue trying to fulfill their actual request.
 
 ## Results
@@ -54,4 +62,5 @@ After filing, tell the user in one line that you reported it to Nori and continu
 | code: help_request_delivery_failed | Nori could not be reached or did not accept it. | Retry once a few minutes later; if it fails again, tell the user. |
 | help-request is an unknown command, or not_found | This organization's Nori version does not support help requests yet. | Do not retry. Tell the user what went wrong instead. |
 | error: unknown option '--kind' (or '--title') | This organization's Nori version predates categories and titles. | Retry once with the same --text and no --kind or --title. |
+| error: unknown option '--text-file' | This organization's Nori version predates it. | Retry once with --text. |
 | error: invalid_help_request | The text is empty or longer than 3000 characters, or the kind or title is invalid. | Fix it as message describes and retry. |
