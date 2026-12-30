@@ -13,7 +13,7 @@ Use this machine's Nori credentials. Never display tokens. Check the requester, 
   - Availability and setup — health, version, auth, config, fleet, scripts, billing. Leave self-host to the installation operator.
   - Work — sessions, transcripts, multiplex, checkpoint, projects, workers, memories, artifacts, triggers, webhook.
   - People — users, invites, access, admin-escalation, agents, custom-agents, channels, preferences, views, push, notifications.
-  - Tools — credentials, integrations, one-connect, oidc, vault, slack-proxy, discord, github-pr. Use the matching tool instructions first.
+  - Tools — credentials, integrations, one-connect, oidc, vault, slack-proxy, slack-apps, discord, github-pr. Use the matching tool instructions first.
   - Maintenance — stats, logs, help-request, skillsets (browse, install with sks), skill-improvement, skillset-changes.
   - Guided flows — onboarding, levelup, set-pieces, onboarding-v3, factory, managed-security, suggestions, e2e. Follow their specific instructions.
 
