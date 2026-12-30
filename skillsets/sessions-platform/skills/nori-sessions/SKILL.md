@@ -19,7 +19,7 @@ Use this machine's Nori credentials. Never display tokens. Check the requester, 
 
 If GitHub rejects this machine's App token with HTTP 401 or Bad credentials, use nori-sessions integrations github refresh on this machine under its existing permissions. Skip it if the tool already retried. After success retry a failed read, fetch or clone once, preserving existing files. Check the outcome before repeating a write. Never switch accounts after a refusal. See configuring-github when available. Otherwise defer unresolved access issues to the full platform.
 
-Use nori-sessions discord history --limit 10 (also nori-discord history) only in the originating thread. For setup check nori-sessions integrations discord-install before any approved nori-sessions integrations discord-configure change. Personal linking belongs to the signed-in member. See nori-sessions integrations discord-link-code --help for issuance and nori-sessions integrations discord-link for status. Keep codes private. If the Discord procedures are missing, defer changes to the full platform.
+Use nori-sessions discord history --limit 10 (also nori-discord history) in the originating thread, and add --channel <id> to read a public channel or thread from any session. For setup check nori-sessions integrations discord-install before any approved nori-sessions integrations discord-configure change. Personal linking belongs to the signed-in member. See nori-sessions integrations discord-link-code --help for issuance and nori-sessions integrations discord-link for status. Keep codes private. If the Discord procedures are missing, defer changes to the full platform.
 
 ## Conversations and projects
 

@@ -50,7 +50,7 @@ In Slack, list the channels:
 nori-slack conversations.list --types public_channel --exclude_archived true --limit 200
 ```
 
-In Discord, nori-discord cannot list channels. Ask the team which channel to use and to paste a link to it. The channel ID is the last number in the link.
+In Discord, nori-discord channels lists the public channels and their IDs. Private channels are never listed, so for one of those ask the team to paste a link to it. The channel ID is the last number in the link.
 
 ## 2. Propose
 

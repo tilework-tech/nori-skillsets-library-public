@@ -19,6 +19,8 @@ Run nori-sessions integrations discord-install or select Check again under Integ
 - pick_server or a missing selection — Confirm the exact listed server and ID. nori-sessions integrations set-discord-server --guild-id <guild-id> saves the selection and reconnects.
 - missing_permissions — Check View Channels, Send Messages, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads, Manage Channels, Read Message History, Add Reactions and Attach Files. Fix specific gaps without granting Administrator.
 
+Sessions read other channels only where @everyone has View Channel and Read Message History (and Connect, for voice and stage channels) and the bot has them too. On a server that hides its channels behind a role, such as a verified role, few or none qualify. Private channels stay out at every Channel reach setting.
+
 Recheck after each fix. Even at ready, verify the intended channel’s overrides and parent read access separately. The report checks channel overrides only for onboarding and automation destinations. From a conversation started in that Discord thread, verify access with {{skills_dir}}/nori-discord/SKILL.md.
 
 ## Link a personal account
