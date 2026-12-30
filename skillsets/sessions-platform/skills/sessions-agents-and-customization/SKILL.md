@@ -140,7 +140,8 @@ In web chat, open the model picker. When more than one account can serve a model
 |---|---|
 | Before the first message | Pick the model and source in the model picker |
 | Mid-chat, web | Pick another source and confirm Switch token provider, or send !account <id>. !account default returns to the default |
-| Mid-chat, new model | !provider <id> <model> <accountId> |
+| Mid-chat, web, new model | !provider <id> <model> <accountId> |
+| Mid-chat, Slack | Send !provider and press Switch on the card for your account or token provider |
 | CLI | --account <id> on nori-sessions sessions acquire, sessions queue or projects coordinator acquire |
 
 nori-sessions integrations accounts list --all-scopes shows account IDs. The chat keeps its account across resumes. If the account is removed, disabled or belongs to someone who left, Nori refuses to run on it. In a project, a personal account lets other project members run on it.
@@ -152,7 +153,7 @@ To switch model or provider mid-chat:
 | Web chat | /model or the model picker | /provider or /harness |
 | Slack, GitHub | !model <name> | !provider <id> |
 
-!provider accepts claude or anthropic, and codex, chatgpt or openai. Discord has no model or provider commands. On the web, the new harness starts on the same machine with the history, so files stay. In Slack or GitHub, the switch releases the machine. Save work to a remote first, including local commits.
+!provider accepts claude or anthropic, and codex, chatgpt or openai. Discord has no model or provider commands. On the web, the new harness starts on the same machine with the history, so files stay. In GitHub, the switch releases the machine. In Slack it does too, unless only the account changes or the thread already used that provider. Save work to a remote first, including local commits.
 
 ## Save your own defaults
 

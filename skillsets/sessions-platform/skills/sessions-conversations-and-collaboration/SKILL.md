@@ -90,7 +90,11 @@ Slack reserves /, so thread commands start with !.
 | !done (!release) | End the conversation and release the machine |
 | !fleet-status, !free-oldest | Fleet capacity; free the oldest idle machine |
 
-!provider moves the thread to a fresh machine with only a summary and the last 12,000 characters of thread messages. Push your work to a remote branch first. !catchup replays the last 40 turns. In Slack, replies over 12,000 characters are split, and the agent can download attached files up to 100 MB each.
+!provider lists the default providers and a card for each of your own accounts and token providers. Only you can switch to yours; after that, every prompt in the thread runs on it, whoever sends it.
+
+Changing only the account, or returning to a provider the thread already used, keeps the files and history. Any other provider moves the thread to a fresh machine with only a summary and the last 12,000 characters of thread messages, so push your work to a remote branch first.
+
+!catchup replays the last 40 turns. In Slack, replies over 12,000 characters are split, and the agent can download attached files up to 100 MB each.
 
 ## Bind a Slack channel
 
