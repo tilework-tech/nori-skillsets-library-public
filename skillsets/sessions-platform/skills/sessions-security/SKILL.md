@@ -47,7 +47,7 @@ In web chat, the side panel's Preview and Browser tabs show the machine:
 
 Ports 2019, 8080–8089, 6901 and 9222 are reserved for the machine's own services and are never previewed. To pin an app, link /port/<N>/. In Slack or Discord, !urls lists the chat, shell and browser links and every exposed port.
 
-Agents start the browser with nori-browser. Every agent and script on the machine shares one browser and its live view. nori-browser --cdp-url prints the endpoint for Playwright's chromium.connectOverCDP(). When a login, 2FA code, CAPTCHA or consent screen needs a person, the agent asks you and ends its turn. Take over in Browser, then reply. Sign-ins stay in the browser profile for the rest of the session.
+Agents start the browser with nori-browser. Every agent and script on the machine shares one browser and its live view. nori-browser --cdp-url prints the endpoint for Playwright's chromium.connectOverCDP(). Whenever the agent hits a human gate — signing in, a 2FA code, a CAPTCHA or human verification, or a consent screen — it flags the gate, ends its turn, and offers to try going through it for you (for up to 5 minutes if you approve) or lets you take over in Browser and reply. If the agent’s attempt fails, it returns to you to handle it in Browser. Sign-ins stay in the browser profile for the rest of the session.
 
 ## What needs approval?
 
