@@ -1,6 +1,6 @@
 ---
 name: remote-browser-cdp-kvm
-description: Use when a task needs a real logged-in browser driven programmatically AND may hit human-only walls (login, CAPTCHA, SSO, 2FA, visual sign-off), especially when the human is remote. Provides a shared long-lived Chrome over CDP, small repeatable per-task "verbs" that each do one action + capture a screenshot (so single tasks can be handed to cheap subagents), and a phone/tailnet KVM escape hatch for the human-in-the-loop steps.
+description: Use when a task needs a real logged-in browser driven programmatically AND may hit human gates (login, CAPTCHA, SSO, 2FA, visual sign-off), especially when the human is remote. Provides a shared long-lived Chrome over CDP, small repeatable per-task "verbs" that each do one action + capture a screenshot (so single tasks can be handed to cheap subagents), and a phone/tailnet KVM escape hatch for the human-in-the-loop steps.
 ---
 
 <system-reminder> If the runtime provides a managed browser (for example `nori-browser`) or its instructions forbid launching your own browser or installing display/VNC software, use `{{skills_dir}}/using-a-web-browser/SKILL.md` instead and skip this workflow. </system-reminder>
@@ -11,7 +11,7 @@ description: Use when a task needs a real logged-in browser driven programmatica
 1. Ensure the shared browser is up (`bcdp launch`); bootstrap deps on first run.
 2. Decompose the browser goal into a sequence of single-task verbs, each with an explicit screenshot output path.
 3. Delegate each browser task to a worker subagent (a cheap/fast model) via whatever mechanism your harness provides. Do NOT reason through the DOM in the orchestrator.
-4. For any human-only step (login / CAPTCHA / SSO / 2FA / visual approval), start the KVM, hand the human the tailnet URL, wait, then verify the resulting state.
+4. <system-requirement> Whenever you hit a human gate (login, CAPTCHA or human verification, SSO, 2FA, or visual approval), flag it to the user and offer to try going through the gate for them (or let them handle it via KVM). If the user approves you trying, attempt to go through the gate for up to 5 minutes; if it fails after that (or if they choose to handle it), start the KVM, hand the human the tailnet URL, wait, then verify the resulting state. </system-requirement>
 5. Read the returned screenshots, keep only the conclusions. Never let raw DOM / page text / worker transcripts accumulate in the orchestrator's context.
 6. Tear down the KVM when done; leave the browser running for reuse.
 </required>
@@ -123,9 +123,11 @@ context and speed while parallelising/serialising cheap browser tasks.
 
 # Human-in-the-loop (KVM over tailnet)
 
-Some steps have no automated path: interactive login, a reCAPTCHA image
-challenge, an SSO consent screen, a 2FA prompt, or "look at this and approve".
-When you hit one:
+When you hit a human gate — interactive login, a CAPTCHA or human verification,
+an SSO consent screen, a 2FA prompt, or "look at this and approve" — flag it to
+the user and offer to try going through it for them (for up to 5 minutes if
+approved). If they prefer to handle it themselves, or your attempt fails after
+5 minutes, hand it off over the KVM:
 
 1. `node .../scripts/bcdp.mjs kvm start`, which verifies the shared browser,
    starts the screencast control on `127.0.0.1:$BCDP_KVM_PORT`, and prints a
