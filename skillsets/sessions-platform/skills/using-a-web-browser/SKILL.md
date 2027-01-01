@@ -56,3 +56,14 @@ await browser.close();
 - Older hosted worker images print connection instructions even with --cdp-url. On those images, pass the control address from those instructions to connectOverCDP.
 - Every page and tab is visible in the live view, so keep work in one tab when the user is watching.
 - page.pdf() works on this browser too.
+
+# Using the user's local browser
+
+When a task needs the user's own local Chrome (for example, corporate VPN access, residential IP, passkeys, or a machine without a built-in browser) and the organization has the `local-browser-bridge` feature enabled:
+
+1. Run `nori-sessions local-browser start` (defaults to `--mode dedicated`, an isolated profile at `~/.nori/local-browser-profile`; pass `--mode attach` only if the user asks to attach to an existing Chrome 144+ window via `chrome://inspect/#remote-debugging`).
+2. Share the returned `command` (`curl '<scriptUrl>' | bash`) with the user and end your turn so they can run it locally. Never poll in an open turn.
+   - If `isSharedConversation` is `true`, warn the user that anyone who can prompt this conversation can drive the connected browser while the bridge is open.
+3. Once the user replies, verify connection with `nori-sessions local-browser status`.
+4. Obtain the loopback CDP endpoint with `nori-browser --local --cdp-url` (or run `nori-sessions local-browser proxy` directly on older worker images).
+5. Drive the connected browser with Playwright's `chromium.connectOverCDP(endpoint)` using the same pattern above. Disconnect when done with `nori-sessions local-browser stop` (closing the local browser window, pressing Ctrl+C, or releasing the session also closes the bridge automatically).

@@ -49,6 +49,8 @@ Ports 2019, 8080–8089, 6901 and 9222 are reserved for the machine's own servic
 
 Agents start the browser with nori-browser. Every agent and script on the machine shares one browser and its live view. nori-browser --cdp-url prints the endpoint for Playwright's chromium.connectOverCDP(). Whenever the agent hits a human gate — signing in, a 2FA code, a CAPTCHA or human verification, or a consent screen — it flags the gate, ends its turn, and offers to try going through it for you (for up to 5 minutes if you approve) or lets you take over in Browser and reply. If the agent’s attempt fails, it returns to you to handle it in Browser. Sign-ins stay in the browser profile for the rest of the session.
 
+Where the local browser bridge is enabled for your organization, anyone who can prompt a conversation can also pair their own local Chrome through the Browser tab (Connect local browser) or `nori-sessions local-browser start`. Traffic stays encrypted over WebSockets through your organization's own Nori server — never a third-party relay — and defaults to an isolated local Chrome profile (`~/.nori/local-browser-profile`). Because Chrome DevTools Protocol exposes every tab and local/VPN origin in that browser profile to whoever can prompt the chat, shared conversations show a warning before pairing. Closing the browser window, pressing Ctrl+C, shutting down the computer, or releasing the session disconnects the bridge automatically.
+
 ## What needs approval?
 
 In auto mode, Nori can approve tool requests such as shell commands and file edits without stopping for each one. “Show me the proposed changes and wait for approval” is an instruction the agent can miss. For a read-only inspection, use credentials that can't make changes.

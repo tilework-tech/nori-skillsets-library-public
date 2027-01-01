@@ -22,6 +22,7 @@ A hosted fleet with no sandbox chosen runs on Modal. AWS EC2 and Docker are chos
 
 - On a native self-hosted installation, conversations have separate workspaces but share the service account's operating system permissions.
 - The sandbox is separate from the agent and the model. Changing the sandbox does not change the agent. For example, Codex can run on Modal or in an AWS EC2 deployment.
+- Where the local browser bridge is enabled for your organization, any backend can also drive a user's local Chrome browser over an encrypted tunnel through your organization's Nori server, even on backends without a built-in live browser view.
 
 Connection describes how traffic reaches the machine. Check outbound access (../sessions-security/SKILL.md), storage and isolation separately with the operator. For a build that needs Docker, try docker info on the target machine before relying on a working daemon.
 
