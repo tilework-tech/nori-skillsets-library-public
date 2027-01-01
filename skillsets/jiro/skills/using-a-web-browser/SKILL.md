@@ -12,7 +12,7 @@ CRITICAL: Add the following steps to your task tracker (TaskCreate, update_plan,
 - Drive that browser with Playwright over CDP (see below). Never launch your own browser, never pass headless, and never install a virtual display or VNC software -- the display and the live view already exist.
 - In your first reply after you start browsing, give the user the live view link so they can follow along or take over. Resolve it to the actual URL first.
   - Users can also reach it themselves: the Browser button in the web chat header, or !urls in Slack or Discord.
-- When a human has to act -- signing in, a 2FA code, a CAPTCHA, a consent screen, a payment -- ask them to do it in the live view, then end your turn. Do not type or click in the browser while they are using it.
+- <system-requirement> Whenever you hit a human gate -- signing in, a 2FA code, a CAPTCHA or human verification, a consent screen, or a payment -- flag it to the user, share the live view link so they can handle it themselves, and offer to try going through the gate for them. End your turn and wait for their reply (do not type or click in the browser while they are using it). If the user approves you trying, attempt to go through the gate for up to 5 minutes; if it fails after that, return to the user and ask them to handle it in the live view. </system-requirement>
 <system-reminder> Do not poll -- an open turn never reaches the user so they would never see the link. </system-reminder>
 - When they reply, reconnect and continue. Their sign-in is already in the browser profile.
 - Leave the browser running when you finish.

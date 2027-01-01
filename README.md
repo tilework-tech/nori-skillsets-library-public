@@ -30,7 +30,7 @@ These skillsets are not published by CI. Each was added by pull request and rele
 | Skillset | Notes |
 |---|---|
 | `high-autonomy` | Converted from v1 `public/high-autonomy` 2.0.12, with skill and subagent dependencies bundled at the versions v1 installs |
-| `jiro` | Converted from v1 `public/jiro` 1.0.5, with its pinned skill and subagent dependencies bundled |
+| `jiro` | 1.0.6 (based on v1 `public/jiro` 1.0.5, with unified human-gate handling in `remote-browser-cdp-kvm` and `using-a-web-browser`) |
 | `selberg-conversation-alpha` | Experimental. Spoken ElevenLabs clips for the agent's questions in Slack. Inert without `ELEVENLABS_API_KEY` and `SELBERG_CONVERSATION_MODE=on` |
 | `high-autonomy-selberg` | `high-autonomy` plus the `stating-claims` skill: big answers open with a numbered 🟢/🟠/❓/💥 claims list; reply `check 2, 4` to verify |
 | `administrative` | Converted from v1 `public/administrative` 1.0.17. Non-coding work: slides, video, images, transcription, newsletters. Skill and subagent dependencies bundled at the versions v1 installs |
