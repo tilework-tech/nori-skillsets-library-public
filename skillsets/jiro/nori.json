@@ -1,6 +1,6 @@
 {
   "name": "jiro",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "type": "skillset",
-  "description": "Add reviewing-with-swipe-cards"
+  "description": "Unify human gate and CAPTCHA handling in remote-browser-cdp-kvm and using-a-web-browser"
 }
