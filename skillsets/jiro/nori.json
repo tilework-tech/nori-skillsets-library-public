@@ -1,6 +1,0 @@
-{
-  "name": "jiro",
-  "version": "1.0.6",
-  "type": "skillset",
-  "description": "Unify human gate and CAPTCHA handling in remote-browser-cdp-kvm and using-a-web-browser"
-}
